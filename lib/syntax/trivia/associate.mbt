@@ -71,7 +71,7 @@ pub fn Table::get(self : Table, loc : @basic.Location?) -> Associated {
           if self.seen.contains(k) {
             empty_assoc
           } else {
-            self.seen.add(k)
+            self.seen.insert(k)
             a
           }
       }
@@ -94,7 +94,7 @@ pub fn Locations::new() -> Locations {
 
 ///|
 pub fn Locations::mark(self : Locations, loc : @basic.Location) -> Unit {
-  self.marked.add(key_of(loc))
+  self.marked.insert(key_of(loc))
 }
 
 ///|

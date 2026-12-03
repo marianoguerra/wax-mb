@@ -315,7 +315,7 @@ fn check_field(
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) => {
       check_limits(
         ctx,

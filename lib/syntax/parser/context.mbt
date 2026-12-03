@@ -45,7 +45,7 @@ let parenthesized : Set[(Int32, Int32)] = Set([], capacity=64)
 ///|
 /// Record that `i` was written inside parentheses.
 fn mark_parenthesized(i : Instr[Location]) -> Instr[Location] {
-  parenthesized.add((i.info.start.cnum, i.info.end.cnum))
+  parenthesized.insert((i.info.start.cnum, i.info.end.cnum))
   i
 }
 
@@ -102,7 +102,7 @@ suberror SyntaxError {
     message~ : String,
     hint~ : String?,
     /// A machine-applicable repair, when the message names an exact one.
-    fix~ : @basic.Edit?
+    fix~ : @basic.Edit?,
   )
 }
 

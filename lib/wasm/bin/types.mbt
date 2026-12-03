@@ -183,7 +183,7 @@ pub(all) enum Instruction {
     BlockType,
     Array[Instruction],
     Array[(Int32, Array[Instruction])],
-    Array[Instruction]?
+    Array[Instruction]?,
   )
 
   // Parametric instructions

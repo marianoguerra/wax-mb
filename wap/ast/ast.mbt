@@ -270,7 +270,7 @@ pub(all) enum Expr {
     to~ : Node,
     inclusive~ : Bool,
     by~ : Node?,
-    body~ : Array[Node]
+    body~ : Array[Node],
   )
   /// `for x in xs:`
   ForIn(label~ : String?, var_~ : String, seq~ : Node, body~ : Array[Node])
@@ -345,7 +345,7 @@ pub(all) enum Decl {
   ImportHost(
     module_~ : String,
     funcs~ : Array[FnDecl],
-    consts~ : Array[ConstDecl]
+    consts~ : Array[ConstDecl],
   )
   Const(ConstDecl)
   TypeD(name~ : String, def~ : TypeDef, is_pub~ : Bool, span~ : Span)

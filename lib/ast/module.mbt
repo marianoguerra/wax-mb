@@ -36,12 +36,12 @@ pub(all) enum ImportKind {
     address_type~ : AddressType,
     limits~ : (UInt64, UInt64?)?,
     page_size_log2~ : Int32?,
-    shared~ : Bool
+    shared~ : Bool,
   )
   Table(
     address_type~ : AddressType,
     reftype~ : RefType,
-    limits~ : (UInt64, UInt64?)?
+    limits~ : (UInt64, UInt64?)?,
   )
 }
 
@@ -110,14 +110,14 @@ pub(all) enum ModuleField[Info] {
     typ~ : Ident?,
     sign~ : FuncType?,
     body~ : (Label?, Array[Instr[Info]]),
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   Global(
     name~ : Ident,
     mut_~ : Bool,
     typ~ : ValType?,
     def~ : Instr[Info],
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   Tag(name~ : Ident, typ~ : Ident?, sign~ : FuncType?, attributes~ : Attributes)
   Memory(
@@ -127,13 +127,13 @@ pub(all) enum ModuleField[Info] {
     page_size_log2~ : Int32?,
     shared~ : Bool,
     data~ : Array[MemData[Info]],
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   Data(
     name~ : Ident?,
     mode~ : DataMode[Info],
     init~ : Array[DataElem],
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   Table(
     name~ : Ident,
@@ -141,26 +141,26 @@ pub(all) enum ModuleField[Info] {
     reftype~ : RefType,
     limits~ : (UInt64, UInt64?)?,
     init~ : Instr[Info]?,
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   Elem(
     name~ : Ident,
     reftype~ : RefType,
     mode~ : ElemMode[Info],
     init~ : Array[Instr[Info]],
-    attributes~ : Attributes
+    attributes~ : Attributes,
   )
   /// A single import, `import "module" fn f();`.
   Import(
     module_~ : Annotated[Bytes, Location],
-    decl~ : Annotated[ImportDecl, Location]
+    decl~ : Annotated[ImportDecl, Location],
   )
   /// A grouped import block: several imports sharing one module name. Kept
   /// distinct from a run of single imports because the text form is
   /// authoritative for import layout, and the binary encoder reproduces it.
   ImportGroup(
     module_~ : Annotated[Bytes, Location],
-    decls~ : Array[Annotated[ImportDecl, Location]]
+    decls~ : Array[Annotated[ImportDecl, Location]],
   )
   /// A module-level inner attribute, `#![module = "name"]`. Attached to the
   /// whole module rather than to a field.
@@ -176,7 +176,7 @@ pub(all) enum ModuleField[Info] {
     else_fields~ : Annotated[
       Array[Annotated[ModuleField[Info], Location]],
       Location,
-    ]?
+    ]?,
   )
 }
 

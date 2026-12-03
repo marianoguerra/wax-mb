@@ -92,7 +92,7 @@ fn Ctx::modulefield_desc(
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) =>
       self.attr_prefix(attributes, () => {
         self.p.hvbox(() => {

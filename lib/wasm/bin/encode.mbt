@@ -84,7 +84,7 @@ fn BinaryWriter::write_byte(self : BinaryWriter, b : Int32) -> Unit {
 
 ///|
 fn BinaryWriter::write_bytes(self : BinaryWriter, bytes : Bytes) -> Unit {
-  self.buf.write_bytes(bytes[:])
+  self.buf.write_bytesview(bytes[:])
 }
 
 ///|

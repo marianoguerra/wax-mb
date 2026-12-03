@@ -14,7 +14,7 @@ test "wap source compiles to wasm" {
         println("wap: " + r.message)
       }
       for r in d.wax {
-        println("wax: " + r.loc.to_string())
+        println("wax: " + Show::to_string(r.loc))
       }
       fail("should have compiled")
     }
@@ -33,7 +33,7 @@ test "names are mangled with the module, and exports are not" {
     Ok(w) => w
     Err(d) => {
       for r in d.wax {
-        println("wax: " + r.loc.to_string())
+        println("wax: " + Show::to_string(r.loc))
       }
       fail("should have compiled")
     }

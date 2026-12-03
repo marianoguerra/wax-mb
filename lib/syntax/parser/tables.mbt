@@ -207,7 +207,7 @@ fn decl_sign(
 fn u64_of_int_literal(p : (Position, Position), n : String) -> UInt64 {
   let cleaned = n.replace_all(old="_", new="")
   // `parse_uint64` understands the 0x prefix itself when base is 0.
-  @string.parse_uint64(cleaned, base=0) catch {
+  @string.parse_uint64(cleaned, radix=0) catch {
     _ =>
       fail_at(
         loc_of(p),

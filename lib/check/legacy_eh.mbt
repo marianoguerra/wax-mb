@@ -158,7 +158,7 @@ fn handler_diverges(body : Array[@ast.Instr[@basic.Location]]) -> Bool {
         | Throw(_, _)
         | ThrowRef(_),
         ..
-      }
+      },
     ) => true
     _ => false
   }

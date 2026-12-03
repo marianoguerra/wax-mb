@@ -257,7 +257,7 @@ fn Configuring::field(
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) => {
       let (attributes, under) = self.attrs(under, attributes)
       (
@@ -589,7 +589,7 @@ fn record_conditional_aliases(
 ) -> Unit {
   for f in fields {
     match f.desc {
-      TypeAlias(name~, ..) => if under { out.add(name.name) }
+      TypeAlias(name~, ..) => if under { out.insert(name.name) }
       Conditional(then_fields~, else_fields~, ..) => {
         record_conditional_aliases(out, then_fields.desc, true)
         if else_fields is Some(e) {
@@ -1127,7 +1127,7 @@ fn record_configuration_forms(
       (
         UnOpI(
           { desc: Neg, .. },
-          { desc: Int(_) | Float(_), info: (lit, ll), .. }
+          { desc: Int(_) | Float(_), info: (lit, ll), .. },
         ),
         _,
       ) => if lit is [cell] { typed_by(ll, cell, Some(l)) }
@@ -1226,7 +1226,7 @@ fn record_configuration_forms(
     guard callee.desc
       is StructGet(
         recv,
-        { name: "resume" | "resume_throw" | "resume_throw_ref" | "switch", .. }
+        { name: "resume" | "resume_throw" | "resume_throw_ref" | "switch", .. },
       ) else {
       return None
     }
@@ -1298,7 +1298,7 @@ fn record_configuration_forms(
       // A select ascribed an alias is typed with it (see the lowering); the
       // walk reaches the ascription first.
       Cast({ desc: Select(_, _, _), info: (_, sl), .. }, Ascribed(Alias(_))) =>
-        ascribed_selects.add((sl.start.cnum, sl.end.cnum))
+        ascribed_selects.insert((sl.start.cnum, sl.end.cnum))
       // A select choosing between two values of unreachable code takes its
       // type from its use, which may differ between configurations, but an
       // untyped select accepts them whatever the use: recorded apart, it

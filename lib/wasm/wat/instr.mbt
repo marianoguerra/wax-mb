@@ -181,7 +181,7 @@ fn mnemonic_text(
     is InlineSignature(
       ft,
       CallIndirect(_, tab)
-      | ReturnCallIndirect(_, tab) as inner
+      | ReturnCallIndirect(_, tab) as inner,
     ) {
     let head = if inner is CallIndirect(_, _) {
       "call_indirect"

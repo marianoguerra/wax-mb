@@ -111,7 +111,7 @@ fn plan_body_runs(
   let runs = [choose_run(ctx, instrs, base, None)]
   let covered : Set[(IfKey, Bool)] = Set([])
   for k, s in runs[0].select {
-    covered.add((k, s))
+    covered.insert((k, s))
   }
   let sides : Array[(IfKey, Bool)] = []
   fn collect(l : Array[@ast.Instr[@basic.Location]]) -> Unit {
@@ -138,7 +138,7 @@ fn plan_body_runs(
     let run = choose_run(ctx, instrs, base, Some(side))
     guard @cond.is_satisfiable(run.assumption) else { continue }
     for k, s in run.select {
-      covered.add((k, s))
+      covered.insert((k, s))
     }
     runs.push(run)
   }

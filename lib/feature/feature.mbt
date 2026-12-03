@@ -85,17 +85,17 @@ pub fn configure(specs : Array[(Feature, Bool)]) -> Set {
   let explicitly_off : @sorted_set.SortedSet[Feature] = @sorted_set.SortedSet([])
   for f in all {
     if f.enabled_by_default() {
-      enabled.add(f)
+      enabled.insert(f)
     }
   }
   for spec in specs {
     let (f, on) = spec
     if on {
-      enabled.add(f)
+      enabled.insert(f)
       explicitly_off.remove(f)
     } else {
       enabled.remove(f)
-      explicitly_off.add(f)
+      explicitly_off.insert(f)
     }
   }
   { enabled, explicitly_off, used: @sorted_set.SortedSet([]), }
@@ -136,13 +136,13 @@ pub fn Set::explicitly_disabled(self : Set, f : Feature) -> Bool {
 /// Check `explicitly_disabled` first: declaring what the command line turned
 /// off is a conflict, not an override.
 pub fn Set::declare_feature(self : Set, f : Feature) -> Unit {
-  self.enabled.add(f)
+  self.enabled.insert(f)
 }
 
 ///|
 /// Record that a feature is used -- whether or not it is enabled.
 pub fn Set::mark_used(self : Set, f : Feature) -> Unit {
-  self.used.add(f)
+  self.used.insert(f)
 }
 
 ///|

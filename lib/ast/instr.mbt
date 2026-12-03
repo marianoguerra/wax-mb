@@ -25,20 +25,20 @@ pub(all) enum InstrDesc[Info] {
     label~ : Label?,
     cond~ : Instr[Info],
     step~ : Instr[Info]?,
-    block~ : Body[Info]
+    block~ : Body[Info],
   )
   If(
     label~ : Label?,
     typ~ : FuncType,
     cond~ : Instr[Info],
     if_block~ : Body[Info],
-    else_block~ : Body[Info]?
+    else_block~ : Body[Info]?,
   )
   TryTable(
     label~ : Label?,
     typ~ : FuncType,
     catches~ : Array[Catch],
-    block~ : Body[Info]
+    block~ : Body[Info],
   )
   /// The deprecated legacy exception handler (`try_legacy`), compiling to the
   /// legacy try/catch instructions.
@@ -47,7 +47,7 @@ pub(all) enum InstrDesc[Info] {
     typ~ : FuncType,
     block~ : Body[Info],
     catches~ : Array[(Ident, Body[Info])],
-    catch_all~ : Body[Info]?
+    catch_all~ : Body[Info]?,
   )
   /// The structured `try { ... } catch { tag => { ... } ... }`, lowered to
   /// try_table plus a block ladder. Arms are honest trailing code in clause
@@ -57,7 +57,7 @@ pub(all) enum InstrDesc[Info] {
     label~ : Label?,
     typ~ : FuncType,
     block~ : Body[Info],
-    arms~ : Array[TryCatchArm[Info]]
+    arms~ : Array[TryCatchArm[Info]],
   )
 
   // -- leaves ---------------------------------------------------------------
@@ -141,12 +141,12 @@ pub(all) enum InstrDesc[Info] {
     index~ : Instr[Info],
     cases~ : Array[Label],
     default~ : Label,
-    arms~ : Array[(Label, Body[Info])]
+    arms~ : Array[(Label, Body[Info])],
   )
   Match(
     scrutinee~ : Instr[Info],
     arms~ : Array[(MatchPattern, Body[Info])],
-    default~ : Body[Info]
+    default~ : Body[Info],
   )
   BrOnNull(Label, Instr[Info])
   BrOnNonNull(Label, Instr[Info])

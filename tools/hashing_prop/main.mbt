@@ -82,16 +82,18 @@ fn main raise {
     } else {
       case_index * 53 % 257
     }
-    let bytes = @quickcheck.int_range(0, 256)
+    let bytes = @quickcheck.int_range(0, 256, inclusive=false)
       .array_with_size(length)
       .sample(size=length, seed=seed + case_index.to_uint64())
-    let case_seed = @quickcheck.int_range(-0x7fffffff, 0x7fffffff).sample(
-      seed=seed + 1000 + case_index.to_uint64(),
-    )
-    let word = @quickcheck.int_range(-0x7fffffff, 0x7fffffff).sample(
+    let case_seed = @quickcheck.int_range(
+      -0x7fffffff,
+      0x7fffffff,
+      inclusive=false,
+    ).sample(seed=seed + 1000 + case_index.to_uint64())
+    let word = @quickcheck.int_range(-0x7fffffff, 0x7fffffff, inclusive=false).sample(
       seed=seed + 2000 + case_index.to_uint64(),
     )
-    let word2 = @quickcheck.int_range(-0x7fffffff, 0x7fffffff).sample(
+    let word2 = @quickcheck.int_range(-0x7fffffff, 0x7fffffff, inclusive=false).sample(
       seed=seed + 3000 + case_index.to_uint64(),
     )
     let expected = murmur3(bytes, case_seed)

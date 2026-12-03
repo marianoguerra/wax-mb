@@ -651,7 +651,7 @@ fn Lowering::field(
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) => {
       // Unwritten limits are DERIVED from the inline data: the memory has to be
       // big enough to hold what is put in it, and at least one page even when

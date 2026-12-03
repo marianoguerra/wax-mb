@@ -387,7 +387,7 @@ pub fn[A] Tbl::mark_reference(
   if origin is Ignored {
     return
   }
-  if !self.used_pairs.add_and_check((name, origin)) {
+  if !self.used_pairs.insert_and_check((name, origin)) {
     return
   }
   match self.used.get(name) {

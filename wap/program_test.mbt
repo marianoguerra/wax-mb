@@ -69,7 +69,7 @@ test "three modules become one wasm module, with the names prefixed" {
         println("WAP: " + r.message)
       }
       for r in d.wax {
-        println("WAX@" + r.loc.to_string())
+        println("WAX@" + Show::to_string(r.loc))
       }
       fail("the program should have compiled")
     }

@@ -32,7 +32,7 @@ fn append_utf8(scalar : Int32, out : Array[Int32]) -> Unit {
 ///|
 fn valid_utf8_case(case_index : Int32, seed : UInt64) -> Array[Int32] {
   let count = case_index % 9
-  let raw = @quickcheck.int_range(0, 0x110000)
+  let raw = @quickcheck.int_range(0, 0x110000, inclusive=false)
     .array_with_size(count)
     .sample(size=count, seed~)
   let bytes : Array[Int32] = []
@@ -59,7 +59,7 @@ fn emit_utf8_cases(
       valid_utf8_case(case_index, seed + case_index.to_uint64())
     } else {
       let length = case_index * 17 % 31
-      @quickcheck.int_range(0, 256)
+      @quickcheck.int_range(0, 256, inclusive=false)
       .array_with_size(length)
       .sample(size=length, seed=seed + case_index.to_uint64())
     }
@@ -419,7 +419,7 @@ fn main raise {
     return
   }
   let seed : UInt64 = 0x5354444c49425631
-  let traces = @quickcheck.int_range(-1000000, 1000001)
+  let traces = @quickcheck.int_range(-1000000, 1000001, inclusive=false)
     .array_with_size(48)
     .samples(count=24, size=48, seed~)
   let out = StringBuilder()

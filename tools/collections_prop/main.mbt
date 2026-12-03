@@ -281,7 +281,7 @@ fn main raise {
   let count = if benchmark { 0 } else { 2 }
   let steps = 32
   let seed : UInt64 = 0x5eedc011ec7105
-  let traces = @quickcheck.int_range(-1000000, 1000001)
+  let traces = @quickcheck.int_range(-1000000, 1000001, inclusive=false)
     .array_with_size(steps)
     .samples(count~, size=steps, seed~)
   let out = StringBuilder()

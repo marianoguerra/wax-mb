@@ -2319,7 +2319,7 @@ fn Lowering::legacy_try_table(
         | ReturnCall(_)
         | ReturnCallRef(_)
         | ReturnCallIndirect(_, _)
-        | InlineSignature(_, ReturnCallIndirect(_, _))
+        | InlineSignature(_, ReturnCallIndirect(_, _)),
       ) => true
       _ => false
     }

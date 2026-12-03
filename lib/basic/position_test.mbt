@@ -36,7 +36,7 @@ test "positions compare by offset within a file" {
   let a : @basic.Position = { fname: "m.wax", lnum: 1, bol: 0, cnum: 4, }
   let b : @basic.Position = { fname: "m.wax", lnum: 2, bol: 10, cnum: 12, }
   assert_true(a < b)
-  assert_eq(a.compare(a), 0)
+  assert_eq(Compare::compare(a, a), 0)
 }
 
 ///|
@@ -73,14 +73,14 @@ test "location JSON style is switchable for snapshot tests" {
   }
   let loc : @basic.Location = { start: p(1, 0, 4), end: p(1, 0, 9), }
   @basic.show_loc.protect(Hidden, () => {
-    json_inspect(loc.to_json(), content=Json::null())
+    json_inspect(ToJson::to_json(loc), content=Json::null())
   })
   @basic.show_loc.protect(Str, () => {
-    json_inspect(loc.to_json(), content="1:5-1:10")
+    json_inspect(ToJson::to_json(loc), content="1:5-1:10")
   })
   // JSON carries 0-based columns, matching the reference's --error-format=json
   @basic.show_loc.protect(Json, () => {
-    json_inspect(loc.to_json(), content={
+    json_inspect(ToJson::to_json(loc), content={
       "file": "m.wax",
       "start": { "line": 1, "column": 4 },
       "end": { "line": 1, "column": 9 },

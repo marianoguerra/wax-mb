@@ -576,7 +576,7 @@ fn Specializer::field(
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) =>
       Memory(
         name~,

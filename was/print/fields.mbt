@@ -82,7 +82,7 @@ fn Out::field(self : Out, f : @ast.ModuleField[@basic.Location]) -> Unit {
       page_size_log2~,
       shared~,
       data~,
-      attributes~
+      attributes~,
     ) => {
       let at = match address_type {
         I32 => "i32"

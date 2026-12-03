@@ -101,7 +101,7 @@ test "a mis-normalized group is rejected" {
   catch {
     e =>
       inspect(
-        e.to_string(),
+        Show::to_string(e),
         content="back-reference 3 is outside a rec group of 1",
       )
   } noraise {
@@ -120,7 +120,7 @@ test "a mis-normalized group is rejected" {
   catch {
     e =>
       inspect(
-        e.to_string(),
+        Show::to_string(e),
         content="reference to type 0, which is not defined yet",
       )
   } noraise {

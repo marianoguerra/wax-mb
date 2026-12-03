@@ -156,7 +156,7 @@ fn cast_prologue(
     (
       Ref({ typ: Extern | NoExtern, .. }),
       Value(
-        Ref({ typ: Eq | I31 | Struct | Array | Type(_) | Exact(_) | None_, .. })
+        Ref({ typ: Eq | I31 | Struct | Array | Type(_) | Exact(_) | None_, .. }),
       ),
     )
     | (
@@ -212,7 +212,7 @@ fn Lowering::cast_instruction(
           | Exact(_)
           | None_,
           ..
-        }
+        },
       ),
       Value(Ref({ typ: Extern, .. })),
     ) => out.push(ExternConvertAny)

@@ -330,7 +330,7 @@ test "an inline block type is an error, not an empty one" {
   try @wasm_bin.encode(one_func([Block(MultiValue([I32, I32]), [])])) catch {
     e =>
       inspect(
-        e.to_string(),
+        Show::to_string(e),
         content="block type is still inline; intern it as a type index before encoding",
       )
   } noraise {

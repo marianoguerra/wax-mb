@@ -548,7 +548,7 @@ pub fn Checker::statement(
       for label in labels {
         let params = branch_target(ctx, label)
         if label_in_scope(ctx, label) && !seen.contains(label.name) {
-          seen.add(label.name)
+          seen.insert(label.name)
           bound.push(params)
           bound_at.push(label.loc)
         }
