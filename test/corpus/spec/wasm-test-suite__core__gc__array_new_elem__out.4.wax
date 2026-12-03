@@ -1,0 +1,9 @@
+type arr = [mut &?array];
+type t = fn() -> i32;
+#[export]
+fn run() -> i32 {
+    let a: &?arr = [ elem_2 @ 0; 1];
+    let b: &?arr = [ elem_2 @ 0; 1];
+    a[0] == b[0];
+}
+elem elem_2: &?array = [[arr|..; 0]];

@@ -164,11 +164,31 @@ pub fn finalize_inferred(
   location~ : @basic.Location? = None,
 ) -> (Array[@infer.Cell[@infer.InferredType]], @ast.FuncType) {
   if typ.results.is_empty() {
+    // A narrow read reaching the block's end uncast would take the i32 default
+    // below, which the language does not allow.
+    let narrow = match (inferred, location) {
+      (Some(ty), Some(location)) =>
+        if ty.get() is (Int8 | Int16) {
+          narrow_block_result_needs_signedness(ctx.diagnostics, location)
+          true
+        } else {
+          false
+        }
+      _ => false
+    }
     guard inferred.bind(c => {
         resolve_omitted_valtype(ctx.type_context, ctx.diagnostics, c)
       })
       is Some(iv) else {
       return ([], typ)
+    }
+    if narrow {
+      // Reported: the block keeps the i32 it would have defaulted to, and its
+      // value is poison, so a cast on it does not report again.
+      return (
+        [@infer.Cell::make(@infer.InferredType::Error)],
+        { ..typ, results: [declared_form(iv)], },
+      )
     }
     if location is Some(location) {
       report_exact_mismatches(

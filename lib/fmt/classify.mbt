@@ -2,6 +2,21 @@
 // brace.
 
 ///|
+/// An `if` printed as `a && b` or `a || b`: marked so, and still of that shape.
+fn[Info] logical_view(
+  i : @ast.Instr[Info],
+) -> (@ast.Logical, @ast.Instr[Info], @ast.Instr[Info])? {
+  match i.desc {
+    If(logical=Some(op), ..) =>
+      match @ast.logical_shape(op, i) {
+        Some((a, b)) => Some((op, a, b))
+        None => None
+      }
+    _ => None
+  }
+}
+
+///|
 /// The precedence an instruction produces.
 fn[Info] get_prec(i : @ast.Instr[Info]) -> Prec {
   // A hint attribute is parsed at the LOOSEST precedence -- it takes the whole
@@ -9,6 +24,11 @@ fn[Info] get_prec(i : @ast.Instr[Info]) -> Prec {
   // must be parenthesised however tightly its own desc would bind.
   if !i.hints.is_empty() {
     return Instruction
+  }
+  match logical_view(i) {
+    Some((LogicalAnd, _, _)) => return ShortAnd
+    Some((LogicalOr, _, _)) => return ShortOr
+    None => ()
   }
   match i.desc {
     Block(..)
@@ -83,6 +103,9 @@ fn[Info] get_prec(i : @ast.Instr[Info]) -> Prec {
 ///|
 /// Whether this instruction is one of the brace-delimited forms.
 fn[Info] is_block(i : @ast.Instr[Info]) -> Bool {
+  if logical_view(i) is Some(_) {
+    return false
+  }
   match i.desc {
     Block(..)
     | Loop(..)
@@ -115,6 +138,11 @@ fn[Info] starts_with_block_prec(prec : Prec, i : @ast.Instr[Info]) -> Bool {
   if prec.rank() > actual.rank() {
     // It will be parenthesised, so it starts with `(`.
     return false
+  }
+  match logical_view(i) {
+    Some((LogicalAnd, a, _)) => return starts_with_block_prec(ShortAnd, a)
+    Some((LogicalOr, a, _)) => return starts_with_block_prec(ShortOr, a)
+    None => ()
   }
   match i.desc {
     Block(..)

@@ -1,0 +1,1 @@
+{"severity":"warning","file":"test/corpus/spec/wasm-test-suite__core__gc__array_init_elem__out.5.wax","startLine":2,"startColumn":5,"endLine":2,"endColumn":6,"startOffset":31,"endOffset":32,"message":"The type 't' is never used.","warning":"unused-field","hint":null,"related":[]}

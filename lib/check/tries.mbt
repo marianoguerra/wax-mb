@@ -146,6 +146,10 @@ fn Checker::trycatch_node(
     Some(out)
   }
 
+  // Each arm but the last runs on into the next one.
+  for k in 0..<(arms.length() - 1) {
+    register_arm_exit(ctx, arms[k].arm_body, arms[k + 1].arm_body.info)
+  }
   let checked : Array[@ast.TryCatchArm[@typing_env.InferredAnnotation]] = []
   for k, arm in arms {
     let exits = if k + 1 < entries.length() {
@@ -222,4 +226,22 @@ fn Checker::arm_entry_types(
     out.push(Ref({ nullable: false, typ: Exn, }))
   }
   out
+}
+
+///|
+/// Record where `body`, an arm that is not the last one, ends: its closing
+/// brace and its last statement, either of which a stack error about the value
+/// it leaves for the `next` arm is reported at, and its whole span, which the
+/// block it ends carries in a `match` lowering.
+fn register_arm_exit(
+  ctx : @typing_env.ModuleContext,
+  body : @basic.Annotated[Array[@ast.Instr[@basic.Location]], @basic.Location],
+  next : @basic.Location,
+) -> Unit {
+  let key = (l : @basic.Location) => (l.start.cnum, l.end.cnum)
+  ctx.arm_exits[key(body.info)] = next
+  ctx.arm_exits[key(loc_last_char(body.info))] = next
+  if body.desc.last() is Some(last) {
+    ctx.arm_exits[key(last.info)] = next
+  }
 }

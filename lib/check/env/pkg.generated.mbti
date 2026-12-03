@@ -87,6 +87,8 @@ pub struct ModuleContext {
   read_locals : Array[Int32]
   local_decls : Array[@ast.Ident]
   used_labels : Array[Int32]
+  loop_labels : Array[Int32]
+  arm_exits : Map[(Int32, Int32), @basic.Location]
   conditional_alias_names : @set.Set[String]
   preserved_bodies : Map[(Int32, Int32), Array[@ast.Instr[@basic.Location]]]
   deferred_lints : Array[() -> Unit]

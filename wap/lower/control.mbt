@@ -242,6 +242,7 @@ fn Lowering::conditional_from(
             cond=self.expr(c, None),
             if_block={ desc: self.body(body), info: at, },
             else_block~,
+            logical=None,
           ),
           at,
         ),

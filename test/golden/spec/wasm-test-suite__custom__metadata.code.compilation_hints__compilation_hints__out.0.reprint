@@ -1,0 +1,9 @@
+type ft = fn(i32) -> i32;
+type t = fn(&?ft, i32) -> i32;
+fn a(x: i32) -> i32 {
+    x;
+}
+#[export]
+fn go(f: &?ft, x: i32) -> i32 {
+    f(x);
+}

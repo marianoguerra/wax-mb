@@ -1,0 +1,9 @@
+type t = fn();
+fn f() {
+    match (null : &?func) {
+        null => {
+            unreachable;
+        }
+        _ => {}
+    }
+}

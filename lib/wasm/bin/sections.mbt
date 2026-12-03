@@ -106,7 +106,7 @@ fn encode_import_desc(w : BinaryWriter, desc : ImportDesc) -> Unit {
     Func(type_idx, exact) => {
       // The EXACT marker rides in the kind byte rather than beside the index.
       w.write_byte(if exact { 0x20 } else { 0x00 })
-      w.write_s32(type_idx)
+      w.write_u32(type_idx)
     }
     Table(tt) => {
       w.write_byte(0x01)
@@ -136,7 +136,7 @@ fn encode_function_section(mod : Module) -> Bytes raise EncodeError {
   section_body(w => {
     w.write_u32(mod.funcs.length())
     for type_idx in mod.funcs {
-      w.write_s32(type_idx)
+      w.write_u32(type_idx)
     }
   })
 }
@@ -185,7 +185,7 @@ fn encode_tag_section(mod : Module) -> Bytes raise EncodeError {
     w.write_u32(mod.tags.length())
     for tag in mod.tags {
       w.write_byte(0x00) // the exception attribute
-      w.write_s32(tag.type_idx)
+      w.write_u32(tag.type_idx)
     }
   })
 }
@@ -221,7 +221,7 @@ fn encode_export_section(mod : Module) -> Bytes raise EncodeError {
         Tag(i) => (0x04, i)
       }
       w.write_byte(kind)
-      w.write_s32(idx)
+      w.write_u32(idx)
     }
   })
 }
@@ -229,7 +229,7 @@ fn encode_export_section(mod : Module) -> Bytes raise EncodeError {
 ///|
 fn encode_start_section(mod : Module) -> Bytes raise EncodeError {
   match mod.start {
-    Some(func_idx) => section_body(w => w.write_s32(func_idx))
+    Some(func_idx) => section_body(w => w.write_u32(func_idx))
     None => b""
   }
 }

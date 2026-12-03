@@ -171,6 +171,7 @@ pub fn[Info] InstrDesc::to_json(self : InstrDesc[Info]) -> Json {
             Neg => "-"
             Pos => "+"
             Not => "!"
+            BitNot => "~"
           },
         ),
         "operand": v.to_json(),

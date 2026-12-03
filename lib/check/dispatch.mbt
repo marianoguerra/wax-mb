@@ -375,7 +375,7 @@ pub fn Checker::statement(
       self.block_construct(i, label, typ, block, loop_=false)
     Loop(label~, typ~, block~) =>
       self.block_construct(i, label, typ, block, loop_=true)
-    If(label~, typ~, cond~, if_block~, else_block~) => {
+    If(label~, typ~, cond~, if_block~, else_block~, ..) => {
       // The condition is checked FIRST, on the enclosing stack, because it is
       // consumed before the block is entered -- it is not part of the block's
       // parameters.
@@ -449,6 +449,7 @@ pub fn Checker::statement(
           cond=cond_,
           if_block={ desc: then_, info: if_block.info, },
           else_block=else_,
+          logical=logical_of(i),
         ),
         info: annotate(results, loc),
         hints: i.hints,
@@ -713,16 +714,40 @@ pub fn Checker::statement(
       // A select's two branch values join exactly as the values reaching a
       // block's exit do, so this is the same fold -- including the pinning of a
       // flexible literal against whatever it is chosen alongside.
-      let ty = match
-        join_value_types(
-          ty1,
-          ty2,
-          inferred_lub(ctx.type_context, ctx.diagnostics),
-        ) {
-        Some(r) => r
-        None => {
-          select_type_mismatch(ctx.diagnostics, loc, a.info, b.info, ty1, ty2)
-          @infer.Cell::make(@infer.InferredType::Error)
+      // A narrow read as a branch is missing its cast, which is what to
+      // report rather than the failed join it causes.
+      let narrow = (
+        b : @ast.Instr[@basic.Location],
+        typed : @ast.Instr[@typing_env.InferredAnnotation],
+        ty : @infer.Cell[@infer.InferredType],
+      ) => {
+        if ty.get() is (Int8 | Int16) {
+          narrow_read_needs_signedness(
+            ctx.diagnostics,
+            typed.info.1,
+            is_atomic=atomic_narrow_load_width(ctx, b) is Some(_),
+          )
+          true
+        } else {
+          false
+        }
+      }
+      let narrow2 = narrow(a, a_, ty1)
+      let narrow3 = narrow(b, b_, ty2)
+      let ty = if narrow2 || narrow3 {
+        @infer.Cell::make(@infer.InferredType::Error)
+      } else {
+        match
+          join_value_types(
+            ty1,
+            ty2,
+            inferred_lub(ctx.type_context, ctx.diagnostics),
+          ) {
+          Some(r) => r
+          None => {
+            select_type_mismatch(ctx.diagnostics, loc, a.info, b.info, ty1, ty2)
+            @infer.Cell::make(@infer.InferredType::Error)
+          }
         }
       }
       ascribe_conditional_select(ctx, {
@@ -964,7 +989,19 @@ pub fn Checker::statement(
           } else {
             @infer.Cell::make(@infer.InferredType::Error)
           }
-          let redundant = self.bind(init.info, binding, ty)
+          // A parenthesized list of one-value expressions gives each name
+          // its own initializer.
+          let own_init = match init.desc {
+            Sequence(l) if l.length() == bindings.length() => Some(l[k])
+            _ => None
+          }
+          let redundant = self.bind(
+            init.info,
+            binding,
+            ty,
+            init=own_init,
+            index=Some(k + 1),
+          )
           // The next name, or the initializer, bounds this one's `: t`.
           if ctx.suggest && redundant && binding.0 is Some(name) {
             let boundary = if k + 1 < bindings.length() {
@@ -987,11 +1024,22 @@ pub fn Checker::statement(
     }
     Let(bindings, None) => {
       // No initializer: each annotated name declares a local at its zero value.
-      // An unannotated one has no type to take and declares nothing at all.
+      // An unannotated name has no type to take: it is reported, and bound as
+      // poison so its uses do not report it unbound. A `_` has no value to
+      // discard (reported once per `let`).
       for binding in bindings {
-        if binding.0 is Some(name) && binding.1 is Some(typ) {
-          declare_local(ctx, name, typ)
+        match binding {
+          (Some(name), Some(typ)) => declare_local(ctx, name, typ)
+          (Some(name), None) => {
+            local_without_type(ctx.diagnostics, name.loc, name.name)
+            ctx.locals[name.name] = (None, name.loc)
+            mark_initialized(ctx, name.name)
+          }
+          (None, _) => ()
         }
+      }
+      if bindings.iter().any(b => b.0 is None) {
+        discard_without_value(ctx.diagnostics, loc)
       }
       {
         desc: Let(bindings, None),
@@ -1341,9 +1389,6 @@ pub fn Checker::statement(
       // operand, so without the poison one unlowerable value reports once per
       // cast in the chain.
       let mut cast_failed = false
-      if ctx.warn_unused {
-        lint_conversion(ctx, loc, target, operand)
-      }
       // `e as t` for a value type: the result IS the target, and a reference
       // target is worth linting -- it can be impossible or pointless before it
       // is ever run. The second component says the cast names no instruction.
@@ -1368,9 +1413,16 @@ pub fn Checker::statement(
           // effect, and this is a question about the operand's type, not a
           // constraint on it. Pinning here changed the bytes of two files
           // whose operand is polymorphic dead code.
-          if want is Some(w) &&
-            !subtype(ctx.type_context.subtyping_info(), natural, w, pin=false) {
-            cont_cast_not_ascription(ctx.diagnostics, loc)
+          if want is Some(w) {
+            if subtype(ctx.type_context.subtyping_info(), natural, w, pin=false) {
+              cont_cast(
+                ctx.diagnostics,
+                loc,
+                ascription_of_cast(ctx, loc, operand.info).map(a => a.0),
+              )
+            } else {
+              cont_cast_not_ascription(ctx.diagnostics, loc)
+            }
           }
         }
         // Settle a still-flexible operand at the type the cast names, BEFORE
@@ -1383,6 +1435,12 @@ pub fn Checker::statement(
               ctx.diagnostics,
               operand.info,
               @infer.Cell::make(natural_before),
+              signedness=match missing_signedness(ctx, natural_before, v) {
+                // An atomic narrow load has no sign-extending form.
+                Some((Extend, t)) if atomic_narrow_load_width(ctx, operand)
+                  is Some(_) => Some((ZeroExtend, t))
+                s => s
+              },
             )
             failed = true
           }
@@ -1397,6 +1455,14 @@ pub fn Checker::statement(
             natural_before,
             w.get(),
             operand_location=Some(operand.info),
+            // An ascription is no replacement for a cast of a hole, which
+            // types the value it captures, nor for one of a table element,
+            // which a call through it absorbs into a `call_indirect`.
+            upcast_fixable=match operand.desc {
+              Hole => false
+              ArrayGet({ desc: Get(t), .. }, _) => !table_receiver(ctx, t)
+              _ => true
+            },
           )
         }
         (
@@ -1437,7 +1503,7 @@ pub fn Checker::statement(
         Ascribed(_) => @infer.Cell::make(@infer.InferredType::Error)
         // `e as i32_s` and friends: a numeric conversion, whose result is the
         // named numeric type and nothing else.
-        Signed(typ~, signage~, ..) => {
+        Signed(typ~, signage~) => {
           // An atomic narrow load has no sign-extending form -- only the
           // zero-extending `_u` instructions exist -- so reject `as iN_s` on
           // one outright, naming the spelling to use, rather than quietly
@@ -2011,7 +2077,12 @@ pub fn Checker::statement(
         is Some((source, residual)) else {
         return self.abandoned()
       }
-      ref_ty.set(source.get())
+      // On the operand's NODE, not in its cell: what the operand is made of
+      // keeps its own type (the `null` of `(null : &?none)` stays a
+      // `ref.null none`).
+      let retyped = below.copy()
+      retyped.push(source)
+      let operand_ = { ..operand_, info: annotate(retyped, operand_.info.1), }
       let result = if bound {
         if params.length() > 0 {
           params[0:params.length() - 1].to_owned()
@@ -2040,13 +2111,18 @@ pub fn Checker::statement(
       // to the source for the same reason as in the non-failing form -- the
       // instruction names both types, and a source narrower than the target is
       // not a well-formed pair.
-      let residual = match
+      let (source, residual) = match
         conditional_cast_types(ctx, operand.info, ref_ty, target, widen=true) {
-        Some((source, r)) => {
-          ref_ty.set(source.get())
-          r
+        Some((source, r)) => (Some(source), r)
+        None => (None, @infer.Cell::make(@infer.InferredType::Error))
+      }
+      let operand_ = match source {
+        Some(source) => {
+          let retyped = below.copy()
+          retyped.push(source)
+          { ..operand_, info: annotate(retyped, operand_.info.1), }
         }
-        None => @infer.Cell::make(@infer.InferredType::Error)
+        None => operand_
       }
       let params = branch_target(ctx, label)
       if label_in_scope(ctx, label) {
@@ -2095,7 +2171,26 @@ pub fn Checker::statement(
         Null,
         scrutinee,
       )
-      let lowered = @ast.lower_match(loc, labels~, scrutinee~, arms~, default~)
+      // Every arm runs on into the next one, the last into the default.
+      for k, arm in arms {
+        register_arm_exit(
+          ctx,
+          arm.1,
+          if k + 1 < arms.length() {
+            arms[k + 1].1.info
+          } else {
+            default.info
+          },
+        )
+      }
+      let lowered = @ast.lower_match(
+        loc,
+        labels~,
+        scrutinee~,
+        arms~,
+        default~,
+        arm_info=Some(l => l),
+      )
       // In the current stack, as for `Dispatch` above: the escape block's
       // fall-through -- the no-match path through the default -- is the match's
       // value and belongs to the enclosing block.
@@ -2276,6 +2371,7 @@ pub fn Checker::statement(
         recv.info,
         meth,
         expression_type(ctx, recv_.info),
+        call=Some((loc, recv)),
       )
       {
         desc: Call(
@@ -2669,10 +2765,15 @@ pub fn Checker::statement(
       // The surface spelling `c.resume(x) on (...)`, where the handlers are
       // written outside the call. They belong to the resume, so the only thing
       // to check here is that there IS one.
-      if !(inner.desc is Resume(_, _, _)) &&
-        !(inner.desc is ResumeThrow(_, _, _, _)) &&
-        !(inner.desc is ResumeThrowRef(_, _, _)) &&
-        !self.is_resume_call(inner) {
+      let resumes = (e : @ast.Instr[@basic.Location]) => {
+        e.desc is Resume(_, _, _) ||
+        e.desc is ResumeThrow(_, _, _, _) ||
+        e.desc is ResumeThrowRef(_, _, _) ||
+        self.is_resume_call(e)
+      }
+      // A chain of misplaced clauses is reported once, by its innermost one:
+      // every level of the chain starts at the same operand.
+      if !resumes(inner) && !(inner.desc is On(inner2, _) && !resumes(inner2)) {
         on_clause_context(ctx.diagnostics, loc)
       }
       // The handlers belong to the resume, so they are handed to it -- the raw
@@ -2810,22 +2911,13 @@ pub fn Checker::statement(
         expression_type(ctx, desc_.info),
       )
       let ty = match target {
-        Some(rt) => {
-          if internalize(ctx.type_context, ctx.diagnostics, Ref(rt)) is Some(w) {
-            lint_ref_cast(
-              ctx,
-              loc,
-              is_test=false,
-              expression_type(ctx, value_.info).get(),
-              w.get(),
-              operand_location=Some(value.info),
-            )
-          }
+        Some(rt) =>
+          // Not linted as a reference cast is: the descriptor comparison is
+          // a check an ascription could not replace.
           match internalize(ctx.type_context, ctx.diagnostics, Ref(rt)) {
             Some(c) => c
             None => @infer.Cell::make(@infer.InferredType::Error)
           }
-        }
         None => @infer.Cell::make(@infer.InferredType::Error)
       }
       {
@@ -3249,6 +3341,7 @@ fn Checker::bind(
   binding : (@ast.Ident?, @wasm_types.ValType[@ast.Ident]?),
   value : @infer.Cell[@infer.InferredType],
   init~ : @ast.Instr[@basic.Location]? = None,
+  index~ : Int32? = None,
 ) -> Bool {
   let ctx = self.ctx
   match binding.1 {
@@ -3273,38 +3366,26 @@ fn Checker::bind(
       !(typ is Alias(_)) && standalone is Some(v) && valtype_equal(ctx, v, ity)
     }
     None => {
-      // A packed AGGREGATE read bound (or dropped: the name may be anonymous)
-      // without a signedness. WebAssembly has no unsigned-by-default
-      // `array.get`/`struct.get` on a packed element or field, so the i32
-      // default the omitted annotation gives it below has no lowering. The
-      // cell is still resolved below so the report does not cascade.
-      if init is Some(init) &&
-        value.get() is (Int8 | Int16) &&
-        packed_aggregate_source(init) {
-        packed_read_needs_signedness(ctx.diagnostics, location)
+      // A narrow read bound (or dropped: the name may be anonymous) without a
+      // signedness, whatever carried it here (directly, or through a block, a
+      // branch, a hole or a tuple): its `Int8`/`Int16` type would take the i32
+      // default below, which the language does not allow (and which a packed
+      // read has no lowering for). `init` only refines the hint for an atomic
+      // load. The cell is still resolved below so the report does not cascade.
+      if value.get() is (Int8 | Int16) {
+        narrow_read_needs_signedness(
+          ctx.diagnostics,
+          location,
+          is_atomic=init is Some(init) &&
+            atomic_narrow_load_width(ctx, init) is Some(_),
+          index~,
+        )
       }
       if binding.0 is Some(name) {
         bind_local(ctx, name, bound_value_type(ctx, location, value))
       }
       false
     }
-  }
-}
-
-///|
-/// Whether a value's own printed form is a packed AGGREGATE read -- an array
-/// or struct access on an `i8`/`i16` element or field.
-///
-/// Only those require an explicit signedness: a narrow MEMORY load carries the
-/// same `Int8`/`Int16` cell but legitimately defaults to the unsigned read, so
-/// the cell alone cannot make the distinction. Shallow on purpose: a
-/// `Labelled` wrapper is looked through, an exotic join that keeps a packed
-/// type is left to the compiled module's own validation.
-fn packed_aggregate_source(i : @ast.Instr[@basic.Location]) -> Bool {
-  match i.desc {
-    ArrayGet(_, _) | StructGet(_, _) => true
-    Labelled(_, e) => packed_aggregate_source(e)
-    _ => false
   }
 }
 
@@ -3951,6 +4032,10 @@ fn Checker::call(
   Bool,
 ) {
   let ctx = self.ctx
+  // The operand evaluated after the arguments: for a call through a table,
+  // the index (the table read and the cast happen at the call); otherwise the
+  // function reference itself.
+  lint_call_order(ctx, late_operand(ctx, callee), args)
   // The callee is typed FIRST, because its function type is what the arguments
   // are checked against -- but it is EMITTED LAST, after them, since `call_ref`
   // takes the reference off the top of the stack. So its reads of locals are
@@ -5350,10 +5435,26 @@ fn Checker::desc_branch(
         Some(c) => c
         None => @infer.Cell::make(@infer.InferredType::Error)
       }
-      let residual = match
-        conditional_cast_types(ctx, value.info, value_ty, rt) {
-        Some((_, r)) => r
-        None => @infer.Cell::make(@infer.InferredType::Error)
+      // The operand keeps its own type (the descriptor already fixes the
+      // target's exactness), so the residual is measured from it, not from
+      // the supertype it shares with the target as a `br_on_cast`'s is. The
+      // two must still share one: a failed lub means different hierarchies.
+      let residual = match value_ty.get() {
+        Valtype({ typ: Ref(actual), .. }) => {
+          if val_lub(ctx.type_context, Ref(rt), Ref(actual)) is None {
+            invalid_cast(ctx.diagnostics, value.info, value_ty)
+          }
+          internalize(
+            ctx.type_context,
+            ctx.diagnostics,
+            Ref(diff_ref_type(actual, rt)),
+          ).unwrap_or(@infer.Cell::make(@infer.InferredType::Error))
+        }
+        _ =>
+          match conditional_cast_types(ctx, value.info, value_ty, rt) {
+            Some((_, r)) => r
+            None => @infer.Cell::make(@infer.InferredType::Error)
+          }
       }
       if on_success {
         (cast_to, residual)
@@ -5425,6 +5526,7 @@ fn Checker::unary_intrinsic(
   location : @basic.Location,
   meth : @ast.Ident,
   ty : @infer.Cell[@infer.InferredType],
+  call~ : (@basic.Location, @ast.Instr[@basic.Location])? = None,
 ) -> @infer.Cell[@infer.InferredType] {
   let ctx = self.ctx
   let i32c = () => @infer.valtype_cell(@infer.i32_valtype)
@@ -5453,6 +5555,40 @@ fn Checker::unary_intrinsic(
     (Valtype({ typ: I64, .. }), "from_bits") => f64c()
     (Valtype({ typ: F32, .. }), "to_bits") => i32c()
     (Valtype({ typ: F64, .. }), "to_bits") => i64c()
+    // The trapping truncations: a float receiver, of either width, and the
+    // integer result the name gives. An abstract numeric receiver is a float
+    // here, as for the float unary operators below.
+    (
+      Number
+      | Float
+      | Unknown
+      | LargeInt
+      | Valtype({ typ: F32 | F64, .. }),
+      "trunc_i32_s"
+      | "trunc_i32_u"
+      | "trunc_i64_s"
+      | "trunc_i64_u",
+    ) => {
+      match ty.get() {
+        Number | Unknown | LargeInt => ty.set(Float)
+        _ => ()
+      }
+      let (target, signage) : (@ast.NumType, @wasm_types.Signage) = match
+        meth.name {
+        "trunc_i32_s" => (I32, Signed)
+        "trunc_i32_u" => (I32, Unsigned)
+        "trunc_i64_s" => (I64, Signed)
+        _ => (I64, Unsigned)
+      }
+      if ctx.warn_unused && call is Some((call_loc, recv)) {
+        lint_conversion(ctx, call_loc, target, signage, recv)
+      }
+      if target is I32 {
+        i32c()
+      } else {
+        i64c()
+      }
+    }
     // An abstract numeric receiver defaults like any other operation. A value
     // already committed to the INTEGER family is not coerced: `to_bits` on an
     // integer is meaningless, and coercing its shared cell to f64 would make

@@ -239,6 +239,46 @@ fn binop(
 }
 
 ///|
+/// `a && b` is `if a => i32 { b } else { 0 }`, and `a || b` is
+/// `if a => i32 { 1 } else { b }`. The blocks and the constant are synthesized,
+/// located at the operand or the operator, and recorded for no comment.
+fn logical(
+  sloc : (Position, Position),
+  oploc : (Position, Position),
+  op : @ast.Logical,
+  i : Instr[Location],
+  j : Instr[Location],
+) -> Instr[Location] {
+  fn constant(v : String) -> Annotated[Array[Instr[Location]], Location] {
+    let info = loc_of(oploc)
+    {
+      desc: [{ desc: Int(v), info, hints: @ast.no_hints, expected: None, }],
+      info,
+    }
+  }
+
+  let operand : Annotated[Array[Instr[Location]], Location] = {
+    desc: [j],
+    info: j.info,
+  }
+  let (if_block, else_block) = match op {
+    LogicalAnd => (operand, constant("0"))
+    LogicalOr => (constant("1"), operand)
+  }
+  with_loc(
+    sloc,
+    If(
+      label=None,
+      typ={ params: [], results: [I32], },
+      cond=i,
+      if_block~,
+      else_block=Some(else_block),
+      logical=Some(op),
+    ),
+  )
+}
+
+///|
 fn unop(
   sloc : (Position, Position),
   oploc : (Position, Position),

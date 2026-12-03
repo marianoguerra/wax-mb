@@ -1,4 +1,3 @@
-[bytes| 0; 100]             // New array: 100 elements, all 0
-[bytes| ..; 100]            // New array: 100 elements, default value
-[bytes| 1, 2, 3, 4]         // New array with specific values
-[bytes| seg @ 0; 100]       // New array from a segment (offset, count)
+fn make(x: i32, y: i32) -> &point {
+    {x, y: y + 1};              // same as {x: x, y: y + 1}
+}

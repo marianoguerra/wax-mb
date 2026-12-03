@@ -63,6 +63,7 @@ fn unop_text(op : @ast.UnOp) -> String {
     Neg => "-"
     Pos => "+"
     Not => "!"
+    BitNot => "~"
   }
 }
 
@@ -387,7 +388,7 @@ fn on_text(clauses : Array[@ast.OnClause]) -> String {
 fn cast_text(ct : @ast.CastType) -> String {
   match ct {
     Value(v) => valtype(v)
-    Signed(typ~, signage~, ..) =>
+    Signed(typ~, signage~) =>
       (match typ {
         I32 => "i32"
         I64 => "i64"

@@ -277,6 +277,7 @@ fn unbound_name(
   kind : String,
   name : String,
   suggestions~ : Array[String] = [],
+  hint~ : @message.Message? = None,
 ) -> Unit {
   if ctx.in_recovery() {
     return
@@ -288,7 +289,62 @@ fn unbound_name(
     .sep(@message.text(kind))
     .sep(@message.ident(name))
     .sep(@message.text("is not bound.")),
-    hint=did_you_mean(suggestions),
+    hint=match hint {
+      Some(_) => hint
+      None => did_you_mean(suggestions)
+    },
+  )
+}
+
+///|
+/// The integer spellings of a float-only operator, for the hint of
+/// `binop_type_mismatch`.
+pub struct IntegerForms {
+  base : String
+  tail : String
+  division : Bool
+}
+
+///|
+/// The hint for a name glued to a signed or unsigned operator: in `x /scale`
+/// the lexer reads `/s` followed by `cale`. `base` is the operator without its
+/// suffix (`/`, `<`, ...), `whole` the name the user likely meant.
+fn glued_operator_hint(
+  base : String,
+  suffix : String,
+  whole : String,
+) -> @message.Message {
+  @message.text(if base == "/" { "To divide by" } else { "To compare with" })
+  .sep(@message.ident(whole))
+  .seq(
+    @message.text(", put a space after the operator:").sep(
+      @message.code(base + " " + whole),
+    ),
+  )
+  .seq(
+    @message.text(". Without it,")
+    .sep(@message.code(base + suffix))
+    .sep(@message.text("is read as one operator.")),
+  )
+}
+
+///|
+/// An active element segment whose element type does not fit the table it
+/// initializes.
+fn elem_table_type_mismatch(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  elem : @infer.Cell[@infer.InferredType],
+  table : @infer.Cell[@infer.InferredType],
+) -> Unit {
+  ctx.report(
+    location,
+    Error,
+    @message.text("This element segment's type")
+    .sep(@message.lazy_type(() => @infer.to_string(elem)))
+    .sep(@message.text("does not fit the element type"))
+    .sep(@message.lazy_type(() => @infer.to_string(table)))
+    .sep(@message.text("of the table it initializes.")),
   )
 }
 
@@ -316,7 +372,24 @@ fn unknown_value_type(
       .seq(@message.text(".")),
     )
   } else {
-    did_you_mean(suggestions)
+    match name {
+      // The conversion targets once written `as i32_s_strict`.
+      "i32_s_strict" | "i32_u_strict" | "i64_s_strict" | "i64_u_strict" => {
+        let base = name.clamped_view(end=5).to_owned()
+        Some(
+          @message.text(
+            "A conversion that traps when the float is out of range is written as a method:",
+          )
+          .sep(@message.code("f.trunc_" + base + "()"))
+          .seq(
+            @message.text(". The conversion")
+            .sep(@message.code("as " + base))
+            .sep(@message.text("saturates instead.")),
+          ),
+        )
+      }
+      _ => did_you_mean(suggestions)
+    }
   }
   ctx.report(
     location,
@@ -647,10 +720,28 @@ fn binop_type_mismatch(
   location : @basic.Location,
   ty1 : @infer.Cell[@infer.InferredType],
   ty2 : @infer.Cell[@infer.InferredType],
+  integer_forms~ : IntegerForms? = None,
 ) -> Unit {
+  // Set when the operator is a float-only one (`/`, `<`, ...) applied to
+  // integers: its integer forms are `base + "s" + tail` and
+  // `base + "u" + tail` (`/s=` for `/=`).
+  let hint = integer_forms.map(f => {
+    @message.text(
+      if f.division {
+        "Integer division is signed or unsigned: write"
+      } else {
+        "Integers are compared as signed or unsigned: write"
+      },
+    )
+    .sep(@message.code(f.base + "s" + f.tail))
+    .sep(@message.text("or"))
+    .sep(@message.code(f.base + "u" + f.tail))
+    .seq(@message.text("."))
+  })
   ctx.report(
     location,
     Error,
+    hint~,
     @message.text("This operator cannot be applied to operands of types")
     .sep(@message.lazy_type(() => @infer.to_string(ty1)))
     .sep(@message.text("and"))
@@ -786,6 +877,131 @@ fn splice_non_struct(
 }
 
 ///|
+/// A subtype's field at a position its supertype already has, named
+/// differently (`inherited` is the supertype's name for it).
+fn renamed_field(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  inherited : @ast.Ident,
+  supertype : @ast.Ident,
+) -> Unit {
+  ctx.report(
+    location,
+    Error,
+    @message.text("This field is the field")
+    .sep(@message.ident(inherited.name))
+    .sep(@message.text("of"))
+    .sep(@message.ident(supertype.name))
+    .seq(
+      @message.text(
+        ", so it must keep that name: a field has one name in all the subtypes of a type.",
+      ),
+    ),
+    related=[
+      {
+        loc: inherited.loc,
+        message: @message.text("The supertype names it here."),
+      },
+    ],
+    hint=Some(
+      @message.text("Name it")
+      .sep(@message.ident(inherited.name))
+      .seq(
+        @message.text(", or write")
+        .sep(@message.code(".."))
+        .sep(@message.text("to inherit the supertype's fields.")),
+      ),
+    ),
+  )
+}
+
+///|
+/// What the stack errors at the end of an arm of a `match` or `try` that runs
+/// on into the arm after it (`next`) share.
+fn arm_exit_related(next : @basic.Location) -> Array[@diagnostic.Label] {
+  [{ loc: next, message: @message.text("This next arm runs after it."), }]
+}
+
+///|
+fn arm_exit_hint() -> @message.Message? {
+  Some(
+    @message.text(
+      "End the arm with 'return' or a branch if it should not run on into the next arm.",
+    ),
+  )
+}
+
+///|
+fn arm_exit_missing(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  next : @basic.Location,
+  expected : Int32,
+) -> Unit {
+  if ctx.in_recovery() {
+    return
+  }
+  ctx.report(
+    location,
+    Error,
+    @message.text(
+      "This arm can finish, and then runs on into the next arm, which takes",
+    )
+    .sep(
+      if expected == 1 {
+        @message.text("a value")
+      } else {
+        @message.int(expected).sep(@message.text("values"))
+      },
+    )
+    .sep(@message.text("that this arm does not leave.")),
+    related=arm_exit_related(next),
+    hint=arm_exit_hint(),
+  )
+}
+
+///|
+fn arm_exit_mismatch(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  next : @basic.Location,
+  provided : @infer.Cell[@infer.InferredType],
+  expected : @infer.Cell[@infer.InferredType],
+) -> Unit {
+  ctx.report(
+    location,
+    Error,
+    @message.text("This arm can finish with this value, of type")
+    .sep(@message.lazy_type(() => @infer.to_string(provided)))
+    .seq(
+      @message.text(", and then runs on into the next arm, which takes").sep(
+        @message.lazy_type(() => @infer.to_string(expected)),
+      ),
+    )
+    .seq(@message.text(".")),
+    related=arm_exit_related(next),
+    hint=arm_exit_hint(),
+  )
+}
+
+///|
+fn arm_exit_leftover(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  next : @basic.Location,
+) -> Unit {
+  ctx.report(
+    location,
+    Error,
+    @message.text(
+      "This arm can finish with this value, and then runs on into the next arm, which takes nothing.",
+    ),
+    related=arm_exit_related(next),
+    hint=arm_exit_hint(),
+  )
+}
+
+///|
 /// A `descriptor` or `describes` clause naming a type outside the group.
 ///
 /// The two types have to name each other, and a reference out of the group
@@ -825,10 +1041,56 @@ fn descriptor_not_reciprocal(
 }
 
 ///|
-/// A packed (`i8`/`i16`) array or field read whose signedness was never
-/// resolved: WebAssembly has no unsigned-by-default read of a packed value, so
-/// the value cannot take the `i32` default an omitted annotation would give it.
-fn packed_read_needs_signedness(
+/// A narrow (`i8`/`i16`) read whose signedness was never resolved: a packed
+/// array element or struct field, or a narrow memory load.
+///
+/// Every such read needs an explicit `as iN_s`/`as iN_u`, so the value cannot
+/// take the `i32` default an omitted annotation would give it. For a packed
+/// read WebAssembly has no unsigned-by-default form to fall back on anyway. An
+/// atomic narrow load only zero-extends, so its hint names `as iN_u` alone.
+/// `index` numbers the value among several bound together.
+fn narrow_read_needs_signedness(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  is_atomic~ : Bool,
+  index~ : Int32? = None,
+) -> Unit {
+  let hint = if is_atomic {
+    @message.text("An atomic load only zero-extends: write")
+    .sep(@message.code("as i32_u"))
+    .seq(@message.text("."))
+  } else {
+    @message.text("Write")
+    .sep(@message.code("as i32_s"))
+    .sep(@message.text("to sign-extend, or"))
+    .sep(@message.code("as i32_u"))
+    .sep(@message.text("to zero-extend."))
+  }
+  ctx.report(
+    location,
+    Error,
+    match index {
+      None =>
+        @message.text("An 8- or 16-bit read must say whether it is signed.")
+      Some(k) =>
+        @message.text("Value")
+        .sep(@message.int(k))
+        .sep(
+          @message.text(
+            "of this expression is an 8- or 16-bit read, which must say whether it is signed.",
+          ),
+        )
+    },
+    hint=Some(hint),
+  )
+}
+
+///|
+/// The same, for a block whose omitted result type would be inferred from such
+/// a read: the block cannot carry an `i8`/`i16` result, so the cast goes on
+/// the read inside it. The hint names only `as i32_u`, which every narrow read
+/// accepts (an atomic one has no `as i32_s`).
+fn narrow_block_result_needs_signedness(
   ctx : @diagnostic.Context,
   location : @basic.Location,
 ) -> Unit {
@@ -836,8 +1098,59 @@ fn packed_read_needs_signedness(
     location,
     Error,
     @message.text(
-      "This value is read from a packed (i8/i16) array or field; specify the sign extension with 'as i32_s' or 'as i32_u'.",
+      "This block's value is an 8- or 16-bit read, which must say whether it is signed.",
     ),
+    hint=Some(
+      @message.text("Cast the read inside the block, for instance with")
+      .sep(@message.code("as i32_u"))
+      .seq(@message.text(".")),
+    ),
+  )
+}
+
+///|
+/// A `let` without an initializer declares each name at its zero value, so it
+/// needs the name's type; an unannotated name has none to take. Not reported
+/// in recovery mode: an initializer dropped at a sync boundary (`let x = ;`)
+/// leaves exactly this shape.
+fn local_without_type(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  name : String,
+) -> Unit {
+  if ctx.in_recovery() {
+    return
+  }
+  ctx.report(
+    location,
+    Error,
+    @message.text("The local variable")
+    .sep(@message.ident(name))
+    .sep(@message.text("has neither a type nor an initial value.")),
+    hint=Some(
+      @message.text("Give it a type, as in")
+      .sep(@message.code("let " + name + ": i32;"))
+      .seq(@message.text(", or an initial value.")),
+    ),
+  )
+}
+
+///|
+/// A `_` binding discards the value it is given; without an initializer there
+/// is none. Not reported in recovery mode, as above.
+fn discard_without_value(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+) -> Unit {
+  if ctx.in_recovery() {
+    return
+  }
+  ctx.report(
+    location,
+    Error,
+    @message.text("There is no value here for")
+    .sep(@message.code("_"))
+    .sep(@message.text("to discard.")),
   )
 }
 
@@ -1403,6 +1716,71 @@ fn redundant_cast(
 }
 
 ///|
+/// A reference cast `e as t` that always succeeds, the value's type being a
+/// subtype of `t` already. `ascription` is the ascription to write instead, as
+/// written from the source, if available.
+fn upcast_warning(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  ascription : String?,
+  edit~ : @diagnostic.Edit? = None,
+) -> Unit {
+  ctx.report(
+    location,
+    Warning,
+    edit~,
+    @message.text(
+      "This cast always succeeds, since the value already has this type or a subtype of it, yet it still runs a check.",
+    ),
+    warning=Some(Upcast),
+    universal=true,
+    hint=Some(
+      match ascription {
+        Some(a) =>
+          @message.text("Write the ascription")
+          .sep(@message.code(a))
+          .sep(
+            @message.text(
+              "instead, which states the type without a check, or remove the cast if the type is not needed.",
+            ),
+          )
+        None =>
+          @message.text(
+            "Write an ascription '(e : t)' instead, which states the type without a check, or remove the cast if the type is not needed.",
+          )
+      },
+    ),
+  )
+}
+
+///|
+/// `as` on a continuation whose type is already a subtype of the target: a
+/// continuation has no runtime type, so it is stated with an ascription.
+fn cont_cast(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  ascription : String?,
+) -> Unit {
+  ctx.report(
+    location,
+    Error,
+    @message.text("A continuation cannot be cast: it carries no runtime type."),
+    hint=Some(
+      match ascription {
+        Some(a) =>
+          @message.text("To use it at this type, write the ascription")
+          .sep(@message.code(a))
+          .seq(@message.text(", which states the type without a cast."))
+        None =>
+          @message.text(
+            "To use it at this type, write an ascription '(e : t)', which states the type without a cast.",
+          )
+      },
+    ),
+  )
+}
+
+///|
 /// A non-null assertion on something that is not a reference.
 fn expected_ref(ctx : @diagnostic.Context, location : @basic.Location) -> Unit {
   ctx.report(location, Error, @message.text("Expected reference."))
@@ -1530,10 +1908,45 @@ fn invalid_cast(
   ctx : @diagnostic.Context,
   location : @basic.Location,
   ty : @infer.Cell[@infer.InferredType],
+  signedness~ : (Signedness, String)? = None,
 ) -> Unit {
+  let hint = signedness.map(s => {
+    let (kind, t) = s
+    let spell = (suffix : String) => @message.code("as " + t + suffix)
+    match kind {
+      Convert =>
+        @message.text("Write")
+        .sep(spell("_s"))
+        .sep(@message.text("if the integer is signed, or"))
+        .sep(spell("_u"))
+        .sep(@message.text("if it is unsigned."))
+      Trunc =>
+        @message.text("Write")
+        .sep(spell("_s"))
+        .sep(@message.text("for a signed result, or"))
+        .sep(spell("_u"))
+        .sep(@message.text("for an unsigned one. Both saturate when"))
+        .sep(@message.text("the float is out of range; to trap instead, call"))
+        .sep(@message.code("trunc_" + t + "_s()"))
+        .sep(@message.text("or"))
+        .sep(@message.code("trunc_" + t + "_u()"))
+        .seq(@message.text("."))
+      Extend =>
+        @message.text("Write")
+        .sep(spell("_s"))
+        .sep(@message.text("to sign-extend, or"))
+        .sep(spell("_u"))
+        .sep(@message.text("to zero-extend."))
+      ZeroExtend =>
+        @message.text("An atomic load only zero-extends: write")
+        .sep(spell("_u"))
+        .seq(@message.text("."))
+    }
+  })
   ctx.report(
     location,
     Error,
+    hint~,
     @message.text("This value of type")
     .sep(@message.lazy_type(() => @infer.to_string(ty)))
     .sep(@message.text("cannot be cast to the target type.")),
@@ -2676,14 +3089,64 @@ fn hole_in_control_operand(
 ///
 /// Anchored at the VALUE, not at the hole: the hole is the intent, the value is
 /// what makes it unencodable, and moving the value is the fix.
-fn before_hole(ctx : @diagnostic.Context, location : @basic.Location) -> Unit {
+fn before_hole(
+  ctx : @diagnostic.Context,
+  location : @basic.Location,
+  late~ : (LateOperand, @basic.Location, Bool)? = None,
+) -> Unit {
+  guard late is Some((kind, operand, bare)) else {
+    ctx.report(
+      location,
+      Error,
+      @message.text("This expression occurs before a hole")
+      .sep(@message.code("_"))
+      .seq(@message.text(".")),
+    )
+    return
+  }
+  let (what, others) = match kind {
+    Callee => ("the function called", "the arguments")
+    Continuation => ("the continuation", "the arguments")
+    Descriptor => ("the descriptor", "the fields")
+  }
   ctx.report(
     location,
     Error,
-    @message.text("This expression occurs before a hole")
+    @message.text("This expression is evaluated before the hole")
     .sep(@message.code("_"))
-    .seq(@message.text(".")),
+    .seq(@message.text(", although it is written after it.")),
+    related=[
+      {
+        loc: operand,
+        message: @message.text(
+          if bare {
+            "This hole stands for"
+          } else {
+            "This is"
+          },
+        )
+        .sep(@message.text(what))
+        .seq(
+          @message.text(", which is evaluated after").sep(@message.text(others)),
+        )
+        .seq(@message.text(".")),
+      },
+    ],
+    hint=Some(
+      @message.text("Bind that value to a local first, with")
+      .sep(@message.code("let"))
+      .seq(@message.text(", and use the local in place of the hole.")),
+    ),
   )
+}
+
+///|
+/// An operand WebAssembly takes after the others, although it is written
+/// before them.
+priv enum LateOperand {
+  Callee
+  Continuation
+  Descriptor
 }
 
 ///|
@@ -2791,4 +3254,14 @@ fn let_in_conditional(
       "A let binding is not allowed inside a conditional annotation; declare the local before the conditional.",
     ),
   )
+}
+
+///|
+/// The signed spelling a plain numeric cast lacks, for the hint of
+/// `invalid_cast`.
+priv enum Signedness {
+  Convert
+  Trunc
+  Extend
+  ZeroExtend
 }

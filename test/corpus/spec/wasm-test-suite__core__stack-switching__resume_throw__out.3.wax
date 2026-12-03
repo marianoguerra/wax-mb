@@ -1,0 +1,20 @@
+type f = fn();
+type k = cont f;
+fn handler() {
+    'h: do {
+        try {
+            suspend e1();
+        } catch [exn -> 'h]
+    }
+}
+#[export]
+fn throw_handled() {
+    ('h: do &k {
+         k::new(handler).resume() on [e1 -> 'h];
+         unreachable;
+     }.resume_throw(
+         exn(),
+     ));
+}
+tag exn: f ;
+tag e1: f ;

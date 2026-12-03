@@ -1,0 +1,8 @@
+type t = fn(i32);
+fn test(x: i32) {
+    let x_2: i32;
+    #[likely]
+    x_2 == x;
+    return;
+}
+memory m: i32 [1, 1];

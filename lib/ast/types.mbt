@@ -92,6 +92,18 @@ pub(all) enum UnOp {
   Neg
   Pos
   Not
+  /// `~x`, the bitwise complement: `x ^ -1`.
+  BitNot
+}
+
+///|
+/// The short-circuit operators, each an `if` written in another way: `a && b`
+/// is `if a => i32 { b } else { 0 }` and `a || b` is
+/// `if a => i32 { 1 } else { b }`.
+#derive(Eq, Debug)
+pub(all) enum Logical {
+  LogicalAnd
+  LogicalOr
 }
 
 ///|
@@ -133,9 +145,10 @@ pub(all) enum CastType {
   Value(ValType)
   /// `&fn(...)`, a function reference.
   Func(nullable~ : Bool, sign~ : FuncType)
-  /// A numeric conversion that states signedness, e.g. `i32_s`. `strict` marks
-  /// the trapping form, which rejects out-of-range values instead of saturating.
-  Signed(typ~ : NumType, signage~ : Signage, strict~ : Bool)
+  /// A numeric conversion that states signedness, e.g. `i32_s`. A float-to-int
+  /// conversion written this way saturates; the trapping form is a method,
+  /// `f.trunc_i32_s()`.
+  Signed(typ~ : NumType, signage~ : Signage)
   /// The parenthesized type ascription `(e : t)`: a static assertion that
   /// `e`'s type is a subtype of `t`, with result type `t`. Never lowers to an
   /// instruction, and -- unlike a cast -- an ascribed bare hole claims no
@@ -164,18 +177,13 @@ pub fn NumType::to_str(self : NumType) -> String {
 }
 
 ///|
-/// Render a signed numeric cast type, e.g. `i32_s` or `i64_u_strict`.
-pub fn format_signed_type(
-  typ : NumType,
-  signage : Signage,
-  strict : Bool,
-) -> String {
+/// Render a signed numeric cast type, e.g. `i32_s`.
+pub fn format_signed_type(typ : NumType, signage : Signage) -> String {
   let s = match signage {
     Signed => "s"
     Unsigned => "u"
   }
-  let suffix = if strict { "_strict" } else { "" }
-  "\{typ.to_str()}_\{s}\{suffix}"
+  "\{typ.to_str()}_\{s}"
 }
 
 ///|

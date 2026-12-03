@@ -7,7 +7,7 @@ fn h() {
         ('h: do {
              try {
                  throw e0();
-             } catch [ e0 & -> 'h]
+             } catch [e0 & -> 'h]
          });
 }
 tag e0: ff ;

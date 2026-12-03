@@ -32,13 +32,17 @@ let group_table : Array[(String, Array[Warning])] = [
       CastAlwaysFails,
       EagerSelect,
       Precedence,
+      ArmFallthrough,
+      LoopRunsOnce,
+      CallOrder,
+      BitwiseCondition,
       UnusedField,
       UnusedImport,
       UnusedLabel,
       ConfusableUnicode,
     ],
   ),
-  ("redundant", [RedundantOperation, UnnecessaryMut]),
+  ("redundant", [RedundantOperation, UnnecessaryMut, Upcast]),
   ("naming", [NamingConflict, ReservedWordRename, GeneratedName]),
   ("suggestion", [CompoundAssignment, FieldPunning, RedundantAnnotation]),
 ]
@@ -63,7 +67,10 @@ pub(all) struct Policy {
 ///
 /// The from-wasm renaming warnings are noisy round-trip notices, and
 /// redundant-operation and the suggestion group are optimisation and style
-/// hints common in generated code -- all hidden unless `-W` asks for them.
+/// hints common in generated code -- all hidden unless `-W` asks for them;
+/// `bitwise-condition` too, as it cannot tell a flag variable holding 0 or 1
+/// from any other value; and `nullable-access`, an opt-in check for code that
+/// wants every access through a nullable reference to be tested first.
 /// Everything else is shown.
 pub let default_policy : Policy = {
   level: w => {
@@ -74,7 +81,9 @@ pub let default_policy : Policy = {
       | RedundantOperation
       | CompoundAssignment
       | FieldPunning
-      | RedundantAnnotation => Hidden
+      | RedundantAnnotation
+      | BitwiseCondition
+      | NullableAccess => Hidden
       _ => Displayed
     }
   },

@@ -183,7 +183,14 @@ fn HoleOrder::walk(
   }
   for child in operands(node) {
     if !self.reported && self.value_loc is Some(loc) && count_holes(child) > 0 {
-      self.report_at(child.info.1, () => before_hole(self.ctx.diagnostics, loc))
+      let late = late_kind(node, child)
+      self.report_at(child.info.1, () => {
+        before_hole(
+          self.ctx.diagnostics,
+          loc,
+          late=late.map(kind => (kind, child.info.1, child.desc is Hole)),
+        )
+      })
       self.reported = true
     }
     self.walk(child)
@@ -355,7 +362,16 @@ fn[I] hole_operands(
     // its operands really are popped, whatever their emission order.
     Call(f, args) | TailCall(f, args) =>
       if intrinsic(f) {
-        []
+        // A stack-switching method is the one intrinsic with a late operand:
+        // its receiver, the continuation, is taken after the arguments.
+        match f.desc {
+          StructGet(recv, m) if is_cont_late_method(m.name) => {
+            let out = args.copy()
+            out.push(recv)
+            out
+          }
+          _ => []
+        }
       } else {
         let out = args.copy()
         out.push(f)
@@ -441,5 +457,46 @@ fn sole_type(
     types[0].get()
   } else {
     @infer.InferredType::Error
+  }
+}
+
+///|
+/// The stack-switching methods, whose receiver is taken after the arguments.
+fn is_cont_late_method(name : String) -> Bool {
+  name is ("resume" | "resume_throw" | "resume_throw_ref" | "switch")
+}
+
+///|
+/// Why `child`, an operand of `node`, is evaluated after the operands written
+/// after it, when it is one WebAssembly takes last: the callee of a call
+/// through a function reference, the continuation of a stack-switching
+/// method or of a `bind`, the descriptor of a struct allocation.
+fn late_kind(
+  node : @ast.Instr[@typing_env.InferredAnnotation],
+  child : @ast.Instr[@typing_env.InferredAnnotation],
+) -> LateOperand? {
+  let same = (a : @ast.Instr[@typing_env.InferredAnnotation]) => {
+    physical_equal(a, child)
+  }
+  match node.desc {
+    Call(f, _) | TailCall(f, _) =>
+      match f.desc {
+        StructGet(recv, m) if f.info.0.length() == 0 &&
+          is_cont_late_method(m.name) =>
+          if same(recv) {
+            Some(Continuation)
+          } else {
+            None
+          }
+        _ => if same(f) { Some(Callee) } else { None }
+      }
+    ContBind(_, _, l) =>
+      if l.last() is Some(c) && same(c) {
+        Some(Continuation)
+      } else {
+        None
+      }
+    StructDesc(d, _) => if same(d) { Some(Descriptor) } else { None }
+    _ => None
   }
 }

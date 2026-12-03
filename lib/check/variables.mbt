@@ -279,9 +279,52 @@ pub fn type_get(
         "variable",
         idx.name,
         suggestions=get_suggestions(ctx, idx.name),
+        hint=glued_operator(ctx, idx).map(g => {
+          glued_operator_hint(g.0, g.1, g.2)
+        }),
       )
       @infer.Cell::make(Error)
     }
+  }
+}
+
+///|
+/// For `x /scale`, which the lexer reads as `x /s cale`: when the unbound name
+/// `idx` directly follows a suffixed `/`, `<`, `<=`, `>` or `>=`, and putting
+/// the suffix letter back in front of it gives a bound name, the operator
+/// without its suffix, the suffix, and that name. Read from the source text;
+/// `None` when it is unavailable. The probe marks nothing used.
+fn glued_operator(
+  ctx : @typing_env.ModuleContext,
+  idx : @ast.Ident,
+) -> (String, String, String)? {
+  guard ctx.diagnostics.source() is Some(src) else { return None }
+  fn at(k : Int32) -> UInt16? {
+    if k >= 0 && k < src.length() {
+      Some(src[k])
+    } else {
+      None
+    }
+  }
+
+  let s = idx.loc.start.cnum
+  guard at(s - 1) is Some('s' | 'u' as c) else { return None }
+  let suffix = if c == 's' { "s" } else { "u" }
+  let base = match (at(s - 2), at(s - 3)) {
+    (Some('/'), _) => Some("/")
+    (Some('='), Some('<')) => Some("<=")
+    (Some('='), Some('>')) => Some(">=")
+    (Some('<'), prev) if prev != Some('<') => Some("<")
+    (Some('>'), prev) if prev != Some('>') => Some(">")
+    _ => None
+  }
+  let whole = suffix + idx.name
+  let bound = ctx.locals.contains(whole) ||
+    ctx.globals.find_no_mark(whole) is Some(_) ||
+    ctx.functions.find_no_mark(whole) is Some(_)
+  match base {
+    Some(base) if bound => Some((base, suffix, whole))
+    _ => None
   }
 }
 

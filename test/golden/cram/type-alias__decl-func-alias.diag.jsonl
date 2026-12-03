@@ -1,0 +1,2 @@
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-func-alias.wax","startLine":2,"startColumn":3,"endLine":2,"endColumn":4,"startOffset":56,"endOffset":57,"message":"The function 'k' is never used.","warning":"unused-field","hint":null,"related":[]}
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-func-alias.wax","startLine":3,"startColumn":3,"endLine":3,"endColumn":4,"startOffset":79,"endOffset":80,"message":"The function 'j' is never used.","warning":"unused-field","hint":null,"related":[]}

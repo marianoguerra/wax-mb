@@ -3705,6 +3705,7 @@ test "an if consumes its condition and needs an else to produce a value" {
           } else {
             None
           },
+          logical=None,
         ),
         10,
       ),
@@ -5207,12 +5208,7 @@ test "a cast produces its target and a test produces an answer" {
 
   // A numeric cast produces exactly the named type.
   inspect(
-    typed(
-      Cast(
-        instr(Float("1.5"), 4),
-        Signed(typ=I32, signage=Signed, strict=false),
-      ),
-    ),
+    typed(Cast(instr(Float("1.5"), 4), Signed(typ=I32, signage=Signed))),
     content="i32 | 0",
   )
   // A reference cast produces the target reference.
@@ -8219,10 +8215,7 @@ test "an instruction method pins the receiver it is called on" {
   // `to_bits` on an integer is meaningless, and moving its cell to f64 would
   // make the operation below it lower against the wrong operand.
   inspect(
-    call(
-      Cast(instr(Int("1"), 20), Signed(typ=I32, signage=Signed, strict=false)),
-      "to_bits",
-    ),
+    call(Cast(instr(Int("1"), 20), Signed(typ=I32, signage=Signed)), "to_bits"),
     content="any from i32 | This operation cannot be applied to a value of type 'i32'.",
   )
   // `length` on something that is not an array.
@@ -9136,14 +9129,7 @@ test "an expression is effectless only when nothing it does can be observed" {
   // A numeric cast is total; a SATURATING float-to-int is too, but the strict
   // form lowers to `trunc` and traps out of range.
   inspect(pure(Cast(one, Value(I64))), content="true")
-  inspect(
-    pure(Cast(one, Signed(typ=I32, signage=Signed, strict=false))),
-    content="true",
-  )
-  inspect(
-    pure(Cast(one, Signed(typ=I32, signage=Signed, strict=true))),
-    content="false",
-  )
+  inspect(pure(Cast(one, Signed(typ=I32, signage=Signed))), content="true")
   // A reference cast may trap.
   inspect(
     pure(Cast(one, Value(Ref({ nullable: false, typ: Any, })))),

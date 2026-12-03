@@ -161,6 +161,8 @@ fn Checker::cont_method_call(
 ) -> @ast.Instr[@typing_env.InferredAnnotation] {
   let ctx = self.ctx
   let (tag, rest) = self.cont_method_tag(meth, args)
+  // After the tag is taken out: it names a tag, not a value evaluated.
+  lint_call_order(ctx, recv, rest)
   // The RECEIVER is typed first, out of emission order: its continuation
   // signature is what says what the value operands should be, and an operand
   // that needs that -- a block whose result was omitted, a construction with no
@@ -1076,8 +1078,8 @@ fn Checker::annotated_block_operand(
   let desc : @ast.InstrDesc[@basic.Location] = match operand.desc {
     Block(label~, typ~, block~) => Block(label~, typ=fill(typ), block~)
     Loop(label~, typ~, block~) => Loop(label~, typ=fill(typ), block~)
-    If(label~, typ~, cond~, if_block~, else_block~) =>
-      If(label~, typ=fill(typ), cond~, if_block~, else_block~)
+    If(label~, typ~, cond~, if_block~, else_block~, logical~) =>
+      If(label~, typ=fill(typ), cond~, if_block~, else_block~, logical~)
     TryTable(label~, typ~, catches~, block~) =>
       TryTable(label~, typ=fill(typ), catches~, block~)
     Try(label~, typ~, block~, catches~, catch_all~) =>

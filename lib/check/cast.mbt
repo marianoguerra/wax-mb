@@ -47,6 +47,7 @@ pub fn lint_ref_cast(
   operand : @infer.InferredType,
   target : @infer.InferredType,
   operand_location~ : @basic.Location? = None,
+  upcast_fixable~ : Bool = true,
 ) -> Unit {
   let info = ctx.type_context.subtyping_info()
   let operand_traps = match operand_location {
@@ -93,7 +94,28 @@ pub fn lint_ref_cast(
       if !related && !(op.nullable && tgt.nullable) {
         always_fails()
       } else if @type_store.ref_subtype(info, op, tgt) {
-        redundant_cast(ctx.diagnostics, location, is_test~)
+        match operand_location {
+          // A reference cast that always succeeds still runs a check; the
+          // ascription states the type without one.
+          Some(operand_loc) if !is_test && upcast_fixable => {
+            let ascription = ascription_of_cast(ctx, location, operand_loc)
+            upcast_warning(
+              ctx.diagnostics,
+              location,
+              // Quoted in the hint only when it reads on one short line.
+              match ascription {
+                Some((a, _)) if a.length() <= 40 && !a.contains("\n") => Some(a)
+                _ => None
+              },
+              edit=match ascription {
+                Some((_, replacement)) if ctx.suggest =>
+                  Some({ loc: location, new_text: replacement, })
+                _ => None
+              },
+            )
+          }
+          _ => redundant_cast(ctx.diagnostics, location, is_test~)
+        }
       }
     }
     (
@@ -470,5 +492,85 @@ fn signed_cast(
     // the notable ones -- a signedness names an integer/float conversion, and
     // neither pair crosses the families.
     _ => false
+  }
+}
+
+///|
+/// The ascription `(e : t)` that states the type a cast `e as t` at `cast_loc`
+/// names, as written in the source, with `operand_loc` the span of `e`; `None`
+/// when the source is unavailable or not of that shape. Returns the
+/// ascription, and the text to replace the cast's span with.
+fn ascription_of_cast(
+  ctx : @typing_env.ModuleContext,
+  cast_loc : @basic.Location,
+  operand_loc : @basic.Location,
+) -> (String, String)? {
+  guard source_between(ctx, operand_loc.start.cnum, operand_loc.end.cnum)
+    is Some(op) else {
+    return None
+  }
+  guard source_between(ctx, cast_loc.start.cnum, cast_loc.end.cnum)
+    is Some(whole) else {
+    return None
+  }
+  guard whole.length() > op.length() && whole.has_prefix(op) else {
+    return None
+  }
+  let rest = ocaml_trim(whole.clamped_view(start=op.length()).to_owned())
+  guard rest.has_prefix("as ") else { return None }
+  let target = ocaml_trim(rest.clamped_view(start=3).to_owned())
+  let inner = op + " : " + target
+  // Without the parentheses when the cast already sits in some.
+  let parenthesized = match ctx.diagnostics.source() {
+    Some(src) => {
+      let s = cast_loc.start.cnum
+      let e = cast_loc.end.cnum
+      s > 0 && e < src.length() && src[s - 1] == '(' && src[e] == ')'
+    }
+    None => false
+  }
+  let full = "(" + inner + ")"
+  Some((full, if parenthesized { inner } else { full }))
+}
+
+///|
+/// OCaml's `String.trim`: strips space, tab, newline, form feed and carriage
+/// return from both ends.
+fn ocaml_trim(s : String) -> String {
+  fn ws(c : UInt16) -> Bool {
+    c == 32 || c == 9 || c == 10 || c == 12 || c == 13
+  }
+
+  let mut a = 0
+  let mut b = s.length()
+  while a < b && ws(s[a]) {
+    a = a + 1
+  }
+  while b > a && ws(s[b - 1]) {
+    b = b - 1
+  }
+  s[a:b].to_owned()
+}
+
+///|
+/// The signed spelling a plain numeric cast `e as t` that was rejected lacks,
+/// for its error's hint: a conversion between integer and float, or a
+/// widening of an `i32` or a packed value, lowers to a signed or an unsigned
+/// instruction, so it is written `as t_s` or `as t_u`. Pure: it only reads
+/// the operand's type.
+fn missing_signedness(
+  ctx : @typing_env.ModuleContext,
+  operand : @infer.InferredType,
+  target : @wasm_types.ValType[@ast.Ident],
+) -> (Signedness, String)? {
+  match (operand, ctx.type_context.unalias(target)) {
+    (Int | Valtype({ internal: I32 | I64, .. }), F32) => Some((Convert, "f32"))
+    (Int | Valtype({ internal: I32 | I64, .. }), F64) => Some((Convert, "f64"))
+    (Float | Valtype({ internal: F32 | F64, .. }), I32) => Some((Trunc, "i32"))
+    (Float | Valtype({ internal: F32 | F64, .. }), I64) => Some((Trunc, "i64"))
+    (Int8 | Int16, I32) => Some((Extend, "i32"))
+    (Int8 | Int16 | Valtype({ internal: I32, .. }), I64) =>
+      Some((Extend, "i64"))
+    _ => None
   }
 }

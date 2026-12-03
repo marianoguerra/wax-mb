@@ -131,6 +131,9 @@ fn constant_instruction(
         required()
       }
     // `ref.null`.
+    // An ascription lowers to its operand alone, so it is constant when the
+    // operand is (`(null : &?k)`, the typed null of a continuation).
+    Cast(inner, Ascribed(_)) => constant_instruction(ctx, inner)
     Cast(inner, Value(Ref({ nullable: true, .. }))) if inner.desc is Null =>
       false
     // `ref.i31`, whose operand is the i32 it boxes.

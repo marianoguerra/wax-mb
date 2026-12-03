@@ -44,7 +44,13 @@ fn warn_unused_in_function(ctx : @typing_env.ModuleContext) -> Unit {
   }
   for name in ctx.label_decls {
     if !ctx.used_labels.contains(name.loc.start.cnum) && !intentional(name.name) {
-      unused_label(ctx.diagnostics, name.loc, name.name)
+      // A loop nothing branches to runs once: say that, rather than only that
+      // its label is unused.
+      if ctx.loop_labels.contains(name.loc.start.cnum) {
+        loop_runs_once(ctx.diagnostics, name.loc, labelled=true)
+      } else {
+        unused_label(ctx.diagnostics, name.loc, name.name)
+      }
     }
   }
 }

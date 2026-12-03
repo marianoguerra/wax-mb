@@ -98,6 +98,7 @@
 %token DOT "."
 %token DOTDOT ".."
 %token BANG "!"
+%token TILDE "~"
 
 %token PLUS "+"
 %token PLUSPLUS "++"
@@ -122,8 +123,10 @@
 %token PERCENTUEQUAL "%u="
 
 %token AMPERSAND "&"
+%token AMPERSANDAMPERSAND "&&"
 %token AMPERSANDEQUAL "&="
 %token PIPE "|"
+%token PIPEPIPE "||"
 %token PIPEEQUAL "|="
 %token CARET "^"
 %token CARETEQUAL "^="
@@ -191,6 +194,8 @@
 %right prec_branch
 %right ":=" "="
 %right "?" ":"
+%left "||"
+%left "&&"
 // UPSTREAM BUG WORKAROUND. The reference declares this level %nonassoc, so
 // `1 < 2 < 3` is a syntax error while `1 < (2 < 3)` is fine. MoonYacc PANICS
 // when a %nonassoc conflict actually arises -- "RuntimeError: unreachable",
@@ -855,6 +860,7 @@ blockinstr -> Instr[Location]
           cond=$3,
           if_block=$5,
           else_block=$6,
+          logical=None,
         ),
       )
     }
@@ -1010,6 +1016,8 @@ plaininstr -> Instr[Location]
   | expression "." ident "=" expression {
       with_loc($sloc, StructSet($1, $3, $5))
     }
+  | expression "&&" expression { logical($sloc, $loc($2), LogicalAnd, $1, $3) }
+  | expression "||" expression { logical($sloc, $loc($2), LogicalOr, $1, $3) }
   | expression "+" expression { binop($sloc, $loc($2), Add, $1, $3) }
   | expression "-" expression { binop($sloc, $loc($2), Sub, $1, $3) }
   | expression "*" expression { binop($sloc, $loc($2), Mul, $1, $3) }
@@ -1053,6 +1061,7 @@ plaininstr -> Instr[Location]
   | "!" expression %prec prec_unary { unop($sloc, $loc($1), Not, $2) }
   | "+" expression %prec prec_unary { unop($sloc, $loc($1), Pos, $2) }
   | "-" expression %prec prec_unary { unop($sloc, $loc($1), Neg, $2) }
+  | "~" expression %prec prec_unary { unop($sloc, $loc($1), BitNot, $2) }
   | expression "!" { with_loc($sloc, NonNull($1)) }
   | expression "[" index_expression "]" "=" expression {
       with_loc($sloc, ArraySet($1, $3, $6))

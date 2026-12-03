@@ -1,2 +1,2 @@
-{point| x: 10, y: 20}       // all fields given
-{point| ..}                 // every field defaulted
+val is &type    // Test if val is of type (returns i32)
+val as &type    // Cast val to type (trap on failure)

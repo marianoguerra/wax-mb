@@ -1,0 +1,1 @@
+{"severity":"warning","file":"test/corpus/spec/wasm-tools-suite__gc__type-subtyping__out.1.wax","startLine":6,"startColumn":5,"endLine":6,"endColumn":7,"startOffset":173,"endOffset":175,"message":"The type 'e5' is never used.","warning":"unused-field","hint":null,"related":[]}

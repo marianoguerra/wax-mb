@@ -1,0 +1,10 @@
+#![feature = "custom-descriptors"]
+rec {
+    type a = descriptor b { };
+    type b = describes a { };
+}
+type t = fn() -> &?any;
+fn f() -> &?any 'l: {
+    unreachable;
+    br_on_cast 'l descriptor(_ as &?b) _;
+}

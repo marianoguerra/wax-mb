@@ -7,5 +7,5 @@
     type r = &?eq;
 }
 fn f(x: r, y: r, c: i32) {
-    _ = c?x!:y!;
+    _ = c ? x! : y!;
 }

@@ -1,2 +1,2 @@
-val is &type    // Test if val is of type (returns i32)
-val as &type    // Cast val to type (trap on failure)
+null            // Null reference (requires type context)
+(null : &?t)    // Null reference of type &?t, where the context does not give it

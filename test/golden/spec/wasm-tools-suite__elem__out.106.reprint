@@ -1,0 +1,13 @@
+#![module = "m"]
+type t = fn(i32) -> &?extern;
+type t_2 = fn(i32, &?extern);
+#[export]
+fn get(i: i32) -> &?extern {
+    t[i];
+}
+#[export]
+fn set(i: i32, x: &?extern) {
+    t[i] = x;
+}
+#[export = "table"]
+table t: &?extern [2];

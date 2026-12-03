@@ -1,0 +1,52 @@
+#[export]
+fn f(x: i32, y: i32, z: i32) -> i32 {
+    let r: i32;
+    // a value && as the condition of an if with no else
+    if
+        if x => i32 {
+            y;
+        } else {
+            0;
+        } {
+        r = 1;
+    }
+    // nested, the inner condition a value &&
+    if
+        x
+            && if y {
+                   z;
+               } else {
+                   0;
+               } {
+        r = 2;
+    }
+    // the outer label targeted
+    'o: if x {
+        if y {
+            br_if 'o z;
+            r = 3;
+        }
+    }
+    // the inner if with an else
+    if x {
+        if y {
+            r = 4;
+        } else {
+            r = 5;
+        }
+    }
+    // the inner if hinted
+    if x {
+        #[unlikely]
+        if y {
+            r = 6;
+        }
+    }
+    // a constant condition
+    if 1 {
+        if y {
+            r = 7;
+        }
+    }
+    r;
+}

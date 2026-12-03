@@ -1,0 +1,55 @@
+#![feature = "custom-descriptors"]
+type f = fn() -> i32;
+rec {
+    type t1 = open descriptor t2 { f: i32 };
+    type t2 = open describes t1 { f: &f };
+    type t1sub: t1 = open descriptor t2sub { .., f_2: f32 };
+    type t2sub: t2 = open describes t1sub { .., f_2: &f };
+}
+type t = fn();
+type t_2 = fn(&!t2);
+type t_3 = fn() -> &!t2;
+type t_4 = fn(&t1, &?!t2) -> &?!t1;
+type t_5 = fn(&?t1sub, &?t2) -> &?t1;
+import "" {
+    #[import = "rtt1"]
+    const g1: &!t2;
+    #[import = "rtt1sub"]
+    const g1sub: &!t2sub;
+}
+fn f_impl() -> i32 {
+    unreachable;
+}
+fn f() {
+    _ = { descriptor(g1)| f: 3 };
+    _ = { descriptor(g1)| .. };
+    _ = { descriptor(g1sub)| .. };
+}
+fn f_2() {
+    let l_any = g1;
+    let l_struct: &?struct = g1;
+    let l_t2: &t2 = g1;
+    let l_t2_e = g1;
+    l_struct = g1sub;
+    l_t2 = g1sub;
+    l_t2_e = l_any as &?t2 as &!t2;
+}
+fn f_3() {
+    let x: &!t2 = { f: f_impl };
+}
+fn f_4(rtt: &!t2) {
+    rtt = { descriptor(rtt)| .. }.descriptor;
+}
+fn f_5() -> &!t2 {
+    unreachable;
+    (_ as &?!t1).descriptor;
+}
+fn f_6(i: &t1, desc: &?!t2) -> &?!t1 {
+    i as ?descriptor(desc);
+}
+fn f_7(i: &?t1sub, desc: &?t2) -> &?t1 'l: {
+    br_on_cast 'l ?descriptor(desc) i;
+}
+fn f_8(i: &?t1sub, desc: &?t2) -> &?t1 'l: {
+    br_on_cast_fail 'l ?descriptor(desc) i;
+}

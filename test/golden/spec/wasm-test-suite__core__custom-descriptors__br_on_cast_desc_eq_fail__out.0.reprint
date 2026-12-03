@@ -1,0 +1,314 @@
+#![feature = "custom-descriptors"]
+rec {
+    type a = open descriptor b { };
+    type b = open describes a { };
+    type c: a = open descriptor d { };
+    type d: b = open describes c { };
+}
+type t = fn(&?any, &?b) -> &any;
+type t_2 = fn(&?any, &?b) -> &?any;
+type t_3 = fn(&?any, &b) -> &any;
+type t_4 = fn(&?any, &b) -> &?any;
+type t_5 = fn(&any, &?b) -> &any;
+type t_6 = fn(&any, &b) -> &any;
+type t_7 = fn(&?any, &?d) -> &any;
+type t_8 = fn(&?any, &?d) -> &?any;
+type t_9 = fn(&?any, &d) -> &any;
+type t_10 = fn(&?any, &d) -> &?any;
+type t_11 = fn(&any, &?d) -> &any;
+type t_12 = fn(&any, &d) -> &any;
+type t_13 = fn(&?any, &?!d) -> &any;
+type t_14 = fn(&?any, &?!d) -> &?any;
+type t_15 = fn(&?any, &!d) -> &any;
+type t_16 = fn(&?any, &!d) -> &?any;
+type t_17 = fn(&any, &?!d) -> &any;
+type t_18 = fn(&any, &!d) -> &any;
+type t_19 = fn(&?any, &?!b) -> &any;
+type t_20 = fn(&?any, &?!b) -> &?any;
+type t_21 = fn(&?any, &!b) -> &any;
+type t_22 = fn(&?any, &!b) -> &?any;
+type t_23 = fn(&any, &?!b) -> &any;
+type t_24 = fn(&any, &!b) -> &any;
+type t_25 = fn(&?any) -> &any;
+type t_26 = fn(&?any) -> &?any;
+type t_27 = fn(&any) -> &any;
+fn f(x: &?any, x_2: &?b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_2(x: &?any, x_2: &?b) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_3(x: &?any, x_2: &b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_4(x: &?any, x_2: &b) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_5(x: &any, x_2: &?b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_6(x: &any, x_2: &?b) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_7(x: &any, x_2: &b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_8(x: &any, x_2: &b) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_9(x: &?any, x_2: &?d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_10(x: &?any, x_2: &?d) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_11(x: &?any, x_2: &d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_12(x: &?any, x_2: &d) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_13(x: &any, x_2: &?d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_14(x: &any, x_2: &?d) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_15(x: &any, x_2: &d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_16(x: &any, x_2: &d) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_17(x: &?any, x_2: &?!d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_18(x: &?any, x_2: &?!d) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_19(x: &?any, x_2: &!d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_20(x: &?any, x_2: &!d) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_21(x: &any, x_2: &?!d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_22(x: &any, x_2: &?!d) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_23(x: &any, x_2: &!d) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_24(x: &any, x_2: &!d) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_25(x: &?any, x_2: &?!b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_26(x: &?any, x_2: &?!b) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_27(x: &?any, x_2: &!b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_28(x: &?any, x_2: &!b) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_29(x: &any, x_2: &?!b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_30(x: &any, x_2: &?!b) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_31(x: &any, x_2: &!b) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_32(x: &any, x_2: &!b) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}
+fn f_33(x: &?any) -> &any 'l: {
+    do &?a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l ?descriptor(_ as &?b) _;
+    }
+    unreachable;
+}
+fn f_34(x: &?any) -> &?any 'l: {
+    do &a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l descriptor(_ as &?b) _;
+    }
+}
+fn f_35(x: &any) -> &any 'l: {
+    do &?a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l ?descriptor(_ as &?b) _;
+    }
+    unreachable;
+}
+fn f_36(x: &any) -> &any 'l: {
+    do &a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l descriptor(_ as &?b) _;
+    }
+}
+fn f_37(x: &?any) -> &any 'l: {
+    do &?!a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l ?descriptor(_ as &?!b) _;
+    }
+    unreachable;
+}
+fn f_38(x: &?any) -> &?any 'l: {
+    do &!a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l descriptor(_ as &?!b) _;
+    }
+}
+fn f_39(x: &any) -> &any 'l: {
+    do &?!a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l ?descriptor(_ as &?!b) _;
+    }
+    unreachable;
+}
+fn f_40(x: &any) -> &any 'l: {
+    do &!a {
+        x;
+        unreachable;
+        br_on_cast_fail 'l descriptor(_ as &?!b) _;
+    }
+}
+fn f_41(x: &?any) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor((null : &?b)) x;
+    }
+    unreachable;
+}
+fn f_42(x: &?any) -> &?any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor((null : &?b)) x;
+    }
+}
+fn f_43(x: &any) -> &any 'l: {
+    do &?a {
+        br_on_cast_fail 'l ?descriptor((null : &?b)) x;
+    }
+    unreachable;
+}
+fn f_44(x: &any) -> &any 'l: {
+    do &a {
+        br_on_cast_fail 'l descriptor((null : &?b)) x;
+    }
+}
+fn f_45(x: &?any) -> &any 'l: {
+    do &?!a {
+        br_on_cast_fail 'l ?descriptor((null : &?!b)) x;
+    }
+    unreachable;
+}
+fn f_46(x: &?any) -> &?any 'l: {
+    do &!a {
+        br_on_cast_fail 'l descriptor((null : &?!b)) x;
+    }
+}
+fn f_47(x: &any) -> &any 'l: {
+    do &?!a {
+        br_on_cast_fail 'l ?descriptor((null : &?!b)) x;
+    }
+    unreachable;
+}
+fn f_48(x: &any) -> &any 'l: {
+    do &!a {
+        br_on_cast_fail 'l descriptor((null : &?!b)) x;
+    }
+}

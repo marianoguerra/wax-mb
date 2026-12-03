@@ -1,0 +1,17 @@
+type f = fn();
+type k = cont f;
+type t = fn(&?extern);
+type t_2 = fn(&?extern) -> &?extern;
+fn never() {
+    unreachable;
+}
+#[export]
+fn throw_never_ref(val: &?extern) -> &?extern {
+    'h: do {
+        try &?extern {
+            k::new(never).resume_throw(exn_ref(val));
+            unreachable;
+        } catch [exn_ref -> 'h]
+    }
+}
+tag exn_ref: t ;

@@ -171,6 +171,9 @@ fn check_field(
           instrs,
         )
         flush_deferred_lints(ctx)
+        if ctx.warn_unused {
+          lint_nullable_access(ctx, checked)
+        }
         warn_unused_in_function(ctx)
         leave_function_scope(ctx)
         checker.select = None
@@ -230,6 +233,9 @@ fn check_field(
       // this function, so their diagnostics stay in source order among the rest
       // rather than all landing at the end of the module.
       flush_deferred_lints(ctx)
+      if ctx.warn_unused {
+        lint_nullable_access(ctx, checked)
+      }
       warn_unused_in_function(ctx)
       leave_function_scope(ctx)
       Some(Func(name~, typ~, sign~, body=(label, checked), attributes~))
@@ -281,7 +287,23 @@ fn check_field(
           let resolved = find(ctx.tables, ctx.diagnostics, tab)
           let o = checker.statement(offset)
           let at = match resolved {
-            Some((a, _)) => address_cell(a)
+            Some((a, table_rt)) => {
+              // The segment's elements are stored in the table, so their type
+              // must fit its element type.
+              if elt is Some(elem) &&
+                internalize(ctx.type_context, ctx.diagnostics, Ref(table_rt))
+                is Some(table) &&
+                elem.get() is Valtype(ev) &&
+                table.get() is Valtype(tv) &&
+                !@type_store.val_subtype(
+                  ctx.type_context.subtyping_info(),
+                  ev.internal,
+                  tv.internal,
+                ) {
+                elem_table_type_mismatch(ctx.diagnostics, tab.loc, elem, table)
+              }
+              address_cell(a)
+            }
             None => i32c()
           }
           want(offset, o, at, field.info)
@@ -454,7 +476,7 @@ pub fn check_module(
   // The module-wide attribute constraints -- one export per name, one start,
   // one module name -- which no single field can answer on its own.
   check_attributes(ctx, fields)
-  let typed = check_fields(ctx, Operands::new(), fields)
+  let typed = check_fields(ctx, Operands::new(arm_exits=ctx.arm_exits), fields)
   // The alias definitions no use resolved still have their errors reported, at
   // the definition.
   check_unused_aliases(ctx.type_context, ctx.diagnostics)

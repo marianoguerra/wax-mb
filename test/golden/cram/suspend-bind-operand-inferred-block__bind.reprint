@@ -9,7 +9,7 @@ fn h(c: &ki) -> &ko {
         'h: do {
             try {
                 throw e0();
-            } catch [ e0 & -> 'h]
+            } catch [e0 & -> 'h]
         },
         c,
     );

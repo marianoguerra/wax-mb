@@ -178,7 +178,11 @@ fn is_unary_method(m : String) -> Bool {
     | "sqrt"
     | "to_bits"
     | "from_bits"
-    | "length" => true
+    | "length"
+    | "trunc_i32_s"
+    | "trunc_i32_u"
+    | "trunc_i64_s"
+    | "trunc_i64_u" => true
     _ => false
   }
 }

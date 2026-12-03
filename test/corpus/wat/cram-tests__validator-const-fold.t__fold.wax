@@ -1,6 +1,6 @@
 #[export]
 fn trap() -> i32 {
-    1e300 as f32 as i32_u_strict;
+    (1e300 as f32).trunc_i32_u();
 }
 #[export]
 fn shift(x: i64) -> i64 {

@@ -145,8 +145,8 @@ test "the splice sentinel cannot collide with a real field" {
 
 ///|
 test "signed cast types render as the reference spells them" {
-  assert_eq(@ast.format_signed_type(I32, Signed, false), "i32_s")
-  assert_eq(@ast.format_signed_type(I64, Unsigned, true), "i64_u_strict")
+  assert_eq(@ast.format_signed_type(I32, Signed), "i32_s")
+  assert_eq(@ast.format_signed_type(I64, Unsigned), "i64_u")
 }
 
 ///|

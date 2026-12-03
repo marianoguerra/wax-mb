@@ -19,7 +19,7 @@
 // expression") needs a second frame to tell them apart. `Deeper` says to
 // extend the key by one more frame.
 //
-// 469 keys from the golden's 568 sentences, 0 dropped
+// 472 keys from the golden's 571 sentences, 0 dropped
 // as unresolvable. A miss retries with the stack the failure REDUCES to, in a
 // second table built the same way (161 keys, 15 dropped): Menhir
 // reports from the state after those reductions, MoonYacc fails before them.
@@ -111,16 +111,16 @@ fn entry_of(key : String) -> Entry? {
     "10" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "116" =>
+    "117" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -135,10 +135,10 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "138" =>
+    "139" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -153,182 +153,182 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "140" =>
+    "141" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "142" =>
+    "143" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "144" =>
+    "145" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "146" =>
+    "147" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "148" =>
+    "149" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
     "15" => Some(Deeper)
-    "150" =>
+    "151" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "152" =>
+    "153" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "154" =>
+    "155" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "156" =>
+    "157" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "158" =>
+    "159" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "160" =>
+    "161" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "162" =>
+    "163" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "164" =>
+    "165" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "166" =>
+    "167" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "168" =>
+    "169" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "170" =>
+    "171" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "172" =>
+    "173" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "174" =>
+    "175" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "176" =>
+    "177" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "178" =>
+    "179" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -343,46 +343,46 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "180" =>
+    "181" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "182" =>
+    "183" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "184" =>
+    "185" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "186" =>
+    "187" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "188" =>
+    "189" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -397,29 +397,29 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "190" =>
+    "191" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "192" =>
+    "193" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "194" =>
+    "195" =>
       Some(
         Msg({
-          signature: "'descriptor' an identifier",
-          text: "Expecting 'descriptor' or an identifier.",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
@@ -427,7 +427,7 @@ fn entry_of(key : String) -> Entry? {
     "197" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -436,13 +436,31 @@ fn entry_of(key : String) -> Entry? {
     "199" =>
       Some(
         Msg({
+          signature: "'descriptor' an identifier",
+          text: "Expecting 'descriptor' or an identifier.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "202" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "204" =>
+      Some(
+        Msg({
           signature: "'&'",
           text: "Expecting a reference type.",
           subject: "",
           opener: "",
         }),
       )
-    "201" =>
+    "206" =>
       Some(
         Msg({
           signature: "'!' '?' 'cont' an identifier",
@@ -451,17 +469,17 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "203" => Some(Deeper)
-    "207" =>
+    "208" => Some(Deeper)
+    "212" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "208" =>
+    "213" =>
       Some(
         Msg({
           signature: "'&' '?' 'descriptor' an identifier",
@@ -470,7 +488,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "211" =>
+    "216" =>
       Some(
         Msg({
           signature: "'('",
@@ -479,22 +497,13 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "212" =>
+    "217" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
-        }),
-      )
-    "216" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'tag' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting ')' or an argument.",
-          subject: "",
-          opener: "This '(' opens the enclosing construct.",
         }),
       )
     "22" =>
@@ -506,7 +515,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "220" =>
+    "221" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'tag' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting ')' or an argument.",
+          subject: "",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "225" =>
       Some(
         Msg({
           signature: "':'",
@@ -515,16 +533,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "221" =>
+    "226" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "224" =>
+    "229" =>
       Some(
         Msg({
           signature: "'&' '(' '{' an identifier",
@@ -533,7 +551,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "227" =>
+    "232" =>
       Some(
         Msg({
           signature: "'catch'",
@@ -542,7 +560,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "228" =>
+    "233" =>
       Some(
         Msg({
           signature: "'{'",
@@ -551,7 +569,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "229" =>
+    "234" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -560,7 +578,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "232" =>
+    "237" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -569,40 +587,13 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "234" =>
+    "239" =>
       Some(
         Msg({
           signature: "'=>'",
           text: "Expecting '=>'.",
           subject: "",
           opener: "",
-        }),
-      )
-    "235" =>
-      Some(
-        Msg({
-          signature: "'{'",
-          text: "Expecting a block.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "236" =>
-      Some(
-        Msg({
-          signature: "';' '_' '}' an identifier",
-          text: "Expecting ';', '_', '}', or a catch clause.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "237" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' a character a float a string an identifier an integer",
-          text: "Assuming that the statement list is complete, expecting '}'.",
-          subject: "this statement list",
-          opener: "This '{' opens the enclosing construct.",
         }),
       )
     "24" =>
@@ -614,56 +605,65 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "246" =>
+    "240" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
+          signature: "'{'",
+          text: "Expecting a block.",
           subject: "",
           opener: "",
         }),
       )
-    "248" =>
+    "241" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'tag' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting ')' or an argument.",
+          signature: "';' '_' '}' an identifier",
+          text: "Expecting ';', '_', '}', or a catch clause.",
           subject: "",
-          opener: "This '(' opens the enclosing construct.",
+          opener: "",
+        }),
+      )
+    "242" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' '~' a character a float a string an identifier an integer",
+          text: "Assuming that the statement list is complete, expecting '}'.",
+          subject: "this statement list",
+          opener: "This '{' opens the enclosing construct.",
         }),
       )
     "251" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "254" =>
+    "253" =>
       Some(
         Msg({
-          signature: "a string",
-          text: "Expecting a string.",
+          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'tag' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting ')' or an argument.",
           subject: "",
-          opener: "",
+          opener: "This '(' opens the enclosing construct.",
         }),
       )
     "256" =>
       Some(
         Msg({
-          signature: "an identifier",
-          text: "Expecting an identifier.",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "258" =>
+    "259" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
+          signature: "a string",
+          text: "Expecting a string.",
           subject: "",
           opener: "",
         }),
@@ -677,16 +677,34 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "260" =>
+    "261" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "an identifier",
+          text: "Expecting an identifier.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "263" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "262" =>
+    "265" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "267" =>
       Some(
         Msg({
           signature: "'&' ';' '_' 'null' an identifier",
@@ -695,7 +713,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "265" =>
+    "270" =>
       Some(
         Msg({
           signature: "'&' ';' '_' 'null' an identifier",
@@ -704,7 +722,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "268" =>
+    "273" =>
       Some(
         Msg({
           signature: "'{'",
@@ -713,7 +731,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "269" =>
+    "274" =>
       Some(
         Msg({
           signature: "'&' ';' '_' 'null' an identifier",
@@ -722,7 +740,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "270" =>
+    "275" =>
       Some(
         Msg({
           signature: "'=>'",
@@ -731,7 +749,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "272" =>
+    "277" =>
       Some(
         Msg({
           signature: "':'",
@@ -740,7 +758,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "273" =>
+    "278" =>
       Some(
         Msg({
           signature: "'&'",
@@ -749,46 +767,10 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "278" =>
-      Some(
-        Msg({
-          signature: "'=>'",
-          text: "Expecting '=>'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "279" =>
-      Some(
-        Msg({
-          signature: "'{'",
-          text: "Expecting a block.",
-          subject: "",
-          opener: "",
-        }),
-      )
     "28" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "280" =>
-      Some(
-        Msg({
-          signature: "'}'",
-          text: "Expecting '}'.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "281" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -797,58 +779,13 @@ fn entry_of(key : String) -> Entry? {
     "283" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'else' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an index expression or case labels.",
+          signature: "'=>'",
+          text: "Expecting '=>'.",
           subject: "",
           opener: "",
         }),
       )
-    "286" =>
-      Some(
-        Msg({
-          signature: "'{'",
-          text: "Expecting '{'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "287" =>
-      Some(
-        Msg({
-          signature: "''' ';' '}'",
-          text: "Expecting ';', '}', or a dispatch arm.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "29" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "290" =>
-      Some(
-        Msg({
-          signature: "''' ';' '}'",
-          text: "Expecting ';', '}', or a dispatch arm.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "292" =>
-      Some(
-        Msg({
-          signature: "':'",
-          text: "Expecting ':'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "293" =>
+    "284" =>
       Some(
         Msg({
           signature: "'{'",
@@ -857,7 +794,61 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "294" =>
+    "285" =>
+      Some(
+        Msg({
+          signature: "'}'",
+          text: "Expecting '}'.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "286" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "288" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'else' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an index expression or case labels.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "29" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "291" =>
+      Some(
+        Msg({
+          signature: "'{'",
+          text: "Expecting '{'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "292" =>
+      Some(
+        Msg({
+          signature: "''' ';' '}'",
+          text: "Expecting ';', '}', or a dispatch arm.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "295" =>
       Some(
         Msg({
           signature: "''' ';' '}'",
@@ -869,13 +860,49 @@ fn entry_of(key : String) -> Entry? {
     "297" =>
       Some(
         Msg({
+          signature: "':'",
+          text: "Expecting ':'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "298" =>
+      Some(
+        Msg({
+          signature: "'{'",
+          text: "Expecting a block.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "299" =>
+      Some(
+        Msg({
+          signature: "''' ';' '}'",
+          text: "Expecting ';', '}', or a dispatch arm.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "30" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "302" =>
+      Some(
+        Msg({
           signature: "'''",
           text: "Expecting '''.",
           subject: "",
           opener: "",
         }),
       )
-    "298" =>
+    "303" =>
       Some(
         Msg({
           signature: "']'",
@@ -884,7 +911,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "299" =>
+    "304" =>
       Some(
         Msg({
           signature: "',' ':'",
@@ -893,16 +920,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "30" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "300" =>
+    "305" =>
       Some(
         Msg({
           signature: "''' 'else'",
@@ -911,7 +929,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "302" =>
+    "307" =>
       Some(
         Msg({
           signature: "','",
@@ -920,7 +938,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "303" =>
+    "308" =>
       Some(
         Msg({
           signature: "'do' 'if' 'loop' 'try' 'try_legacy' 'while'",
@@ -929,7 +947,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "306" =>
+    "31" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "311" =>
       Some(
         Msg({
           signature: "'['",
@@ -938,7 +965,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "307" =>
+    "312" =>
       Some(
         Msg({
           signature: "'import' an identifier",
@@ -947,7 +974,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "308" =>
+    "313" =>
       Some(
         Msg({
           signature: "',' '=' ']'",
@@ -956,7 +983,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "309" =>
+    "314" =>
       Some(
         Msg({
           signature: "'(' ',' '=' ']'",
@@ -965,16 +992,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "31" =>
-      Some(
-        Msg({
-          signature: "an identifier",
-          text: "Expecting a tag name.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "310" =>
+    "315" =>
       Some(
         Msg({
           signature: "')' an identifier",
@@ -983,7 +1001,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "312" =>
+    "317" =>
       Some(
         Msg({
           signature: "')' an identifier",
@@ -992,7 +1010,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "314" =>
+    "319" =>
       Some(
         Msg({
           signature: "':'",
@@ -1001,7 +1019,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "315" =>
+    "32" =>
+      Some(
+        Msg({
+          signature: "an identifier",
+          text: "Expecting a tag name.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "320" =>
       Some(
         Msg({
           signature: "a float an integer",
@@ -1010,7 +1037,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "317" =>
+    "322" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -1019,7 +1046,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "321" =>
+    "326" =>
       Some(
         Msg({
           signature: "']'",
@@ -1028,7 +1055,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "323" =>
+    "328" =>
       Some(
         Msg({
           signature: "':'",
@@ -1037,16 +1064,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "325" =>
+    "330" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "327" =>
+    "332" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -1055,26 +1082,26 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "329" =>
+    "334" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting ')' or an expression.",
           subject: "",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "33" =>
+    "34" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting ')' or an expression.",
           subject: "",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "336" => Some(Deeper)
-    "339" =>
+    "341" => Some(Deeper)
+    "344" =>
       Some(
         Msg({
           signature: "'['",
@@ -1083,7 +1110,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "340" =>
+    "345" =>
       Some(
         Msg({
           signature: "''' 'else'",
@@ -1092,16 +1119,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "342" =>
+    "347" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "344" =>
+    "349" =>
       Some(
         Msg({
           signature: "'''",
@@ -1110,7 +1137,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "347" =>
+    "352" =>
       Some(
         Msg({
           signature: "'(' '_' an identifier",
@@ -1119,7 +1146,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "348" =>
+    "353" =>
       Some(
         Msg({
           signature: "')' '_' an identifier",
@@ -1128,7 +1155,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "350" =>
+    "355" =>
       Some(
         Msg({
           signature: "')' '_' an identifier",
@@ -1137,7 +1164,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "353" =>
+    "358" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -1146,8 +1173,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "356" => Some(Deeper)
-    "359" =>
+    "361" => Some(Deeper)
+    "364" =>
       Some(
         Msg({
           signature: "')' ',' ':'",
@@ -1156,16 +1183,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "363" =>
+    "368" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "368" =>
+    "373" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -1174,37 +1201,19 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "370" =>
+    "375" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "372" =>
+    "377" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "38" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '..' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting ']', an array body, or an identifier.",
-          subject: "",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "385" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -1213,16 +1222,25 @@ fn entry_of(key : String) -> Entry? {
     "39" =>
       Some(
         Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
+          signature: "'!' '#' ''' '(' '+' '-' '..' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting ']', an array body, or an identifier.",
+          subject: "",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "390" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "392" =>
+    "397" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -1240,13 +1258,13 @@ fn entry_of(key : String) -> Entry? {
     "40" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting a length expression.",
+          signature: "';'",
+          text: "Expecting ';'.",
           subject: "",
           opener: "",
         }),
       )
-    "402" =>
+    "407" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -1255,25 +1273,34 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "404" =>
+    "409" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "406" =>
+    "41" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting a length expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "411" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "408" =>
+    "413" =>
       Some(
         Msg({
           signature: "'['",
@@ -1282,7 +1309,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "409" =>
+    "414" =>
       Some(
         Msg({
           signature: "'else' 'if' 'import' an identifier",
@@ -1291,7 +1318,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "410" =>
+    "415" =>
       Some(
         Msg({
           signature: "']'",
@@ -1300,7 +1327,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "411" =>
+    "416" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1309,7 +1336,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "413" =>
+    "418" =>
       Some(
         Msg({
           signature: "'('",
@@ -1318,7 +1345,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "414" =>
+    "419" =>
       Some(
         Msg({
           signature: "'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -1327,7 +1354,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "415" =>
+    "420" =>
       Some(
         Msg({
           signature: "'!=' ')' '<' '<=' '=' '>' '>='",
@@ -1336,7 +1363,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "417" =>
+    "422" =>
       Some(
         Msg({
           signature: "')' 'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -1345,7 +1372,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "419" =>
+    "424" =>
       Some(
         Msg({
           signature: "')' 'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -1354,7 +1381,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "42" =>
+    "43" =>
       Some(
         Msg({
           signature: "'..' 'descriptor' '}' an identifier",
@@ -1363,7 +1390,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "426" =>
+    "431" =>
       Some(
         Msg({
           signature: "'(' a string",
@@ -1372,7 +1399,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "429" =>
+    "434" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -1381,7 +1408,52 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "43" =>
+    "435" =>
+      Some(
+        Msg({
+          signature: "an integer",
+          text: "Expecting an integer.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "436" =>
+      Some(
+        Msg({
+          signature: "','",
+          text: "Expecting ','.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "437" =>
+      Some(
+        Msg({
+          signature: "an integer",
+          text: "Expecting an integer.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "438" =>
+      Some(
+        Msg({
+          signature: "','",
+          text: "Expecting ','.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "439" =>
+      Some(
+        Msg({
+          signature: "an integer",
+          text: "Expecting an integer.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "44" =>
       Some(
         Msg({
           signature: "'|'",
@@ -1390,52 +1462,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "430" =>
-      Some(
-        Msg({
-          signature: "an integer",
-          text: "Expecting an integer.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "431" =>
-      Some(
-        Msg({
-          signature: "','",
-          text: "Expecting ','.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "432" =>
-      Some(
-        Msg({
-          signature: "an integer",
-          text: "Expecting an integer.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "433" =>
-      Some(
-        Msg({
-          signature: "','",
-          text: "Expecting ','.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "434" =>
-      Some(
-        Msg({
-          signature: "an integer",
-          text: "Expecting an integer.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "435" =>
+    "440" =>
       Some(
         Msg({
           signature: "')'",
@@ -1444,7 +1471,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "438" =>
+    "443" =>
       Some(
         Msg({
           signature: "'!=' '(' ')' '<' '<=' '=' '>' '>='",
@@ -1453,16 +1480,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "44" =>
-      Some(
-        Msg({
-          signature: "'..' '}' an identifier",
-          text: "Expecting '..', '}', or a structure field.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "442" =>
+    "447" =>
       Some(
         Msg({
           signature: "'!=' '(' ')' '<' '<=' '=' '>' '>='",
@@ -1471,7 +1489,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "443" =>
+    "448" =>
       Some(
         Msg({
           signature: "']'",
@@ -1480,7 +1498,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "444" =>
+    "449" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1489,7 +1507,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "455" =>
+    "45" =>
+      Some(
+        Msg({
+          signature: "'..' '}' an identifier",
+          text: "Expecting '..', '}', or a structure field.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "460" =>
       Some(
         Msg({
           signature: "'=>'",
@@ -1498,7 +1525,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "456" =>
+    "461" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1507,7 +1534,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "457" =>
+    "462" =>
       Some(
         Msg({
           signature: "'}'",
@@ -1516,7 +1543,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "459" =>
+    "464" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -1525,7 +1552,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "466" =>
+    "471" =>
       Some(
         Msg({
           signature: "'->' '{'",
@@ -1534,7 +1561,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "468" =>
+    "473" =>
       Some(
         Msg({
           signature: "'&' '(' an identifier",
@@ -1543,7 +1570,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "471" =>
+    "476" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -1552,7 +1579,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "480" =>
+    "485" =>
       Some(
         Msg({
           signature: "'&' '(' '{' an identifier",
@@ -1561,7 +1588,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "482" =>
+    "487" =>
       Some(
         Msg({
           signature: "'catch'",
@@ -1570,7 +1597,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "483" =>
+    "488" =>
       Some(
         Msg({
           signature: "'[' '{'",
@@ -1579,7 +1606,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "484" =>
+    "489" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -1588,7 +1615,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "487" =>
+    "492" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -1597,7 +1624,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "489" =>
+    "494" =>
       Some(
         Msg({
           signature: "'&' '=>'",
@@ -1606,16 +1633,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "49" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "490" =>
+    "495" =>
       Some(
         Msg({
           signature: "'=>'",
@@ -1624,7 +1642,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "491" =>
+    "496" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1633,20 +1651,11 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "493" =>
+    "498" =>
       Some(
         Msg({
           signature: "'{'",
           text: "Expecting a block.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "494" =>
-      Some(
-        Msg({
-          signature: "';' '_' '}' an identifier",
-          text: "Expecting ';', '_', '}', or a catch arm.",
           subject: "",
           opener: "",
         }),
@@ -1654,8 +1663,8 @@ fn entry_of(key : String) -> Entry? {
     "499" =>
       Some(
         Msg({
-          signature: "'&' '=>'",
-          text: "Expecting '&' or '=>'.",
+          signature: "';' '_' '}' an identifier",
+          text: "Expecting ';', '_', '}', or a catch arm.",
           subject: "",
           opener: "",
         }),
@@ -1669,7 +1678,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "500" =>
+    "50" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "504" =>
+      Some(
+        Msg({
+          signature: "'&' '=>'",
+          text: "Expecting '&' or '=>'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "505" =>
       Some(
         Msg({
           signature: "'=>'",
@@ -1678,7 +1705,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "501" =>
+    "506" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1687,7 +1714,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "503" =>
+    "508" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1696,7 +1723,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "504" =>
+    "509" =>
       Some(
         Msg({
           signature: "'}'",
@@ -1705,7 +1732,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "505" =>
+    "510" =>
       Some(
         Msg({
           signature: "']' '_' an identifier",
@@ -1714,7 +1741,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "507" =>
+    "512" =>
       Some(
         Msg({
           signature: "']' '_' an identifier",
@@ -1723,38 +1750,11 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "509" =>
+    "514" =>
       Some(
         Msg({
           signature: "'&' '->'",
           text: "Expecting '&' or '->'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "510" =>
-      Some(
-        Msg({
-          signature: "'->'",
-          text: "Expecting '->'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "511" =>
-      Some(
-        Msg({
-          signature: "'''",
-          text: "Expecting '''.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "513" =>
-      Some(
-        Msg({
-          signature: "'''",
-          text: "Expecting '''.",
           subject: "",
           opener: "",
         }),
@@ -1762,22 +1762,13 @@ fn entry_of(key : String) -> Entry? {
     "515" =>
       Some(
         Msg({
-          signature: "'&' '->'",
-          text: "Expecting '&' or '->'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "516" =>
-      Some(
-        Msg({
           signature: "'->'",
           text: "Expecting '->'.",
           subject: "",
           opener: "",
         }),
       )
-    "517" =>
+    "516" =>
       Some(
         Msg({
           signature: "'''",
@@ -1786,7 +1777,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "519" =>
+    "518" =>
       Some(
         Msg({
           signature: "'''",
@@ -1798,8 +1789,26 @@ fn entry_of(key : String) -> Entry? {
     "520" =>
       Some(
         Msg({
-          signature: "',' ']'",
-          text: "Expecting ',' or ']'.",
+          signature: "'&' '->'",
+          text: "Expecting '&' or '->'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "521" =>
+      Some(
+        Msg({
+          signature: "'->'",
+          text: "Expecting '->'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "522" =>
+      Some(
+        Msg({
+          signature: "'''",
+          text: "Expecting '''.",
           subject: "",
           opener: "",
         }),
@@ -1807,13 +1816,31 @@ fn entry_of(key : String) -> Entry? {
     "524" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'''",
+          text: "Expecting '''.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "525" =>
+      Some(
+        Msg({
+          signature: "',' ']'",
+          text: "Expecting ',' or ']'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "529" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a condition expression.",
           subject: "",
           opener: "",
         }),
       )
-    "528" =>
+    "533" =>
       Some(
         Msg({
           signature: "'&' '(' an identifier",
@@ -1822,7 +1849,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "532" =>
+    "537" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1831,7 +1858,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "535" =>
+    "540" =>
       Some(
         Msg({
           signature: "'&' '(' '{' an identifier",
@@ -1840,16 +1867,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "538" =>
+    "543" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a condition expression.",
           subject: "",
           opener: "",
         }),
       )
-    "540" =>
+    "545" =>
       Some(
         Msg({
           signature: "'('",
@@ -1858,16 +1885,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "541" =>
+    "546" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a statement.",
           subject: "",
           opener: "",
         }),
       )
-    "546" =>
+    "551" =>
       Some(
         Msg({
           signature: "'{'",
@@ -1876,7 +1903,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "549" =>
+    "554" =>
       Some(
         Msg({
           signature: "'&' '(' '{' an identifier",
@@ -1885,26 +1912,26 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "55" => Some(Deeper)
-    "551" =>
+    "556" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "554" =>
+    "559" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "558" =>
+    "56" => Some(Deeper)
+    "563" =>
       Some(
         Msg({
           signature: "'!' '?' 'cont' 'fn' an identifier",
@@ -1913,16 +1940,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "56" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting a parenthesized expression or an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "560" =>
+    "565" =>
       Some(
         Msg({
           signature: "'('",
@@ -1931,7 +1949,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "561" =>
+    "566" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -1940,7 +1958,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "563" =>
+    "568" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -1949,7 +1967,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "567" =>
+    "57" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting a parenthesized expression or an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "572" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -1958,7 +1985,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "569" =>
+    "574" =>
       Some(
         Msg({
           signature: "')' ',' ':'",
@@ -1967,34 +1994,34 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "571" =>
+    "576" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '->' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '->' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting '->', an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "578" =>
+    "583" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the parenthesized expression is complete, expecting ')'.",
           subject: "this parenthesized expression",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "579" =>
+    "584" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' ')' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting ')' or an expression.",
           subject: "",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "582" =>
+    "587" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -2003,25 +2030,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "584" =>
+    "589" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Assuming that the structure field is complete, expecting ',' or '}'.",
           subject: "this structure field",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "585" => Some(Deeper)
-    "587" =>
-      Some(
-        Msg({
-          signature: "'}'",
-          text: "Expecting '}'.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
+    "590" => Some(Deeper)
     "592" =>
       Some(
         Msg({
@@ -2034,22 +2052,22 @@ fn entry_of(key : String) -> Entry? {
     "597" =>
       Some(
         Msg({
+          signature: "'}'",
+          text: "Expecting '}'.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "602" =>
+      Some(
+        Msg({
           signature: "'}' an identifier",
           text: "Expecting '}' or a structure field.",
           subject: "",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "60" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "600" =>
+    "605" =>
       Some(
         Msg({
           signature: "',' ':' '|' '}'",
@@ -2058,7 +2076,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "601" =>
+    "606" =>
       Some(
         Msg({
           signature: "'..' '}' an identifier",
@@ -2067,7 +2085,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "602" =>
+    "607" =>
       Some(
         Msg({
           signature: "'}'",
@@ -2076,28 +2094,10 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "611" =>
+    "61" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting a length expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "613" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '#' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the array body is complete, expecting ']'.",
-          subject: "this array body",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "614" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -2106,7 +2106,7 @@ fn entry_of(key : String) -> Entry? {
     "616" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a length expression.",
           subject: "",
           opener: "",
@@ -2115,31 +2115,58 @@ fn entry_of(key : String) -> Entry? {
     "618" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '..' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting ']' or an array body.",
-          subject: "",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "621" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '#' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '#' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the array body is complete, expecting ']'.",
           subject: "this array body",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "63" =>
+    "619" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "621" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting a length expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "623" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '..' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting ']' or an array body.",
+          subject: "",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "626" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '#' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the array body is complete, expecting ']'.",
+          subject: "this array body",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "64" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a then-branch.",
           subject: "",
           opener: "",
         }),
       )
-    "637" =>
+    "643" =>
       Some(
         Msg({
           signature: "'if'",
@@ -2148,7 +2175,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "638" =>
+    "644" =>
       Some(
         Msg({
           signature: "'('",
@@ -2157,7 +2184,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "639" =>
+    "645" =>
       Some(
         Msg({
           signature: "'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -2166,7 +2193,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "640" =>
+    "646" =>
       Some(
         Msg({
           signature: "'!=' '(' ')' '<' '<=' '=' '>' '>='",
@@ -2175,7 +2202,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "641" =>
+    "647" =>
       Some(
         Msg({
           signature: "']'",
@@ -2184,7 +2211,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "643" =>
+    "649" =>
       Some(
         Msg({
           signature: "',' '=' ']'",
@@ -2193,7 +2220,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "649" =>
+    "655" =>
       Some(
         Msg({
           signature: "a string",
@@ -2202,16 +2229,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "65" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "650" =>
+    "656" =>
       Some(
         Msg({
           signature: "'#' 'const' 'fn' 'let' 'memory' 'table' 'tag' '{'",
@@ -2220,7 +2238,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "652" =>
+    "658" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2229,7 +2247,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "653" =>
+    "659" =>
       Some(
         Msg({
           signature: "':'",
@@ -2238,7 +2256,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "654" =>
+    "66" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "660" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -2247,7 +2274,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "656" =>
+    "662" =>
       Some(
         Msg({
           signature: "';' '['",
@@ -2256,7 +2283,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "658" =>
+    "664" =>
       Some(
         Msg({
           signature: "an integer",
@@ -2265,7 +2292,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "659" =>
+    "665" =>
       Some(
         Msg({
           signature: "',' ']'",
@@ -2274,7 +2301,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "660" =>
+    "666" =>
       Some(
         Msg({
           signature: "an integer",
@@ -2283,7 +2310,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "661" =>
+    "667" =>
       Some(
         Msg({
           signature: "']'",
@@ -2292,8 +2319,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "664" => Some(Deeper)
-    "665" =>
+    "670" => Some(Deeper)
+    "671" =>
       Some(
         Msg({
           signature: "';' '['",
@@ -2302,8 +2329,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "667" => Some(Deeper)
-    "668" =>
+    "673" => Some(Deeper)
+    "674" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2312,7 +2339,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "669" =>
+    "675" =>
       Some(
         Msg({
           signature: "':'",
@@ -2321,16 +2348,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "67" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an index expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "670" =>
+    "676" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2339,7 +2357,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "672" =>
+    "678" =>
       Some(
         Msg({
           signature: "';' '{'",
@@ -2348,7 +2366,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "677" =>
+    "68" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an index expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "683" =>
       Some(
         Msg({
           signature: "an integer",
@@ -2357,8 +2384,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "678" => Some(Deeper)
-    "684" =>
+    "684" => Some(Deeper)
+    "690" =>
       Some(
         Msg({
           signature: "':'",
@@ -2367,7 +2394,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "685" =>
+    "691" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -2376,7 +2403,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "686" =>
+    "692" =>
       Some(
         Msg({
           signature: "';'",
@@ -2385,7 +2412,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "689" =>
+    "695" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'fn' 'let' 'memory' 'table' 'tag' '}'",
@@ -2394,7 +2421,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "690" =>
+    "696" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2403,7 +2430,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "692" =>
+    "698" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2412,7 +2439,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "695" =>
+    "701" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -2421,7 +2448,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "697" =>
+    "703" =>
       Some(
         Msg({
           signature: "''' '->' '{'",
@@ -2430,7 +2457,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "699" =>
+    "705" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2439,17 +2466,17 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "70" =>
+    "707" => Some(Deeper)
+    "71" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "701" => Some(Deeper)
-    "705" =>
+    "711" =>
       Some(
         Msg({
           signature: "'->' ';'",
@@ -2458,7 +2485,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706" =>
+    "712" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2467,7 +2494,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "709" =>
+    "715" =>
       Some(
         Msg({
           signature: "'!' an identifier",
@@ -2476,8 +2503,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "715" => Some(Deeper)
-    "716" =>
+    "721" => Some(Deeper)
+    "722" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'fn' 'let' 'memory' 'table' 'tag' '}'",
@@ -2486,7 +2513,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "719" =>
+    "725" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'fn' 'let' 'memory' 'table' 'tag' '}'",
@@ -2495,7 +2522,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "72" =>
+    "73" =>
       Some(
         Msg({
           signature: "'['",
@@ -2504,7 +2531,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "726" =>
+    "732" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2513,7 +2540,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "727" =>
+    "733" =>
       Some(
         Msg({
           signature: "':'",
@@ -2522,7 +2549,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "728" =>
+    "734" =>
       Some(
         Msg({
           signature: "'&'",
@@ -2531,7 +2558,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "729" =>
+    "735" =>
       Some(
         Msg({
           signature: "'=' '@'",
@@ -2540,7 +2567,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "730" =>
+    "736" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2549,7 +2576,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "731" =>
+    "737" =>
       Some(
         Msg({
           signature: "'['",
@@ -2558,58 +2585,22 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "732" =>
+    "738" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a constant expression.",
           subject: "",
           opener: "",
         }),
       )
-    "734" =>
+    "740" =>
       Some(
         Msg({
           signature: "'='",
           text: "Expecting '='.",
           subject: "",
           opener: "",
-        }),
-      )
-    "735" =>
-      Some(
-        Msg({
-          signature: "'['",
-          text: "Expecting '['.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "736" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting ']' or an expression.",
-          subject: "",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "738" =>
-      Some(
-        Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "74" =>
-      Some(
-        Msg({
-          signature: "']' an identifier",
-          text: "Expecting ']' or an on-clause.",
-          subject: "",
-          opener: "This '[' opens the enclosing construct.",
         }),
       )
     "741" =>
@@ -2624,7 +2615,7 @@ fn entry_of(key : String) -> Entry? {
     "742" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting ']' or an expression.",
           subject: "",
           opener: "This '[' opens the enclosing construct.",
@@ -2639,7 +2630,43 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "746" =>
+    "747" =>
+      Some(
+        Msg({
+          signature: "'['",
+          text: "Expecting '['.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "748" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' ']' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting ']' or an expression.",
+          subject: "",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "75" =>
+      Some(
+        Msg({
+          signature: "']' an identifier",
+          text: "Expecting ']' or an on-clause.",
+          subject: "",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "750" =>
+      Some(
+        Msg({
+          signature: "';'",
+          text: "Expecting ';'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "752" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2648,7 +2675,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "747" =>
+    "753" =>
       Some(
         Msg({
           signature: "':'",
@@ -2657,7 +2684,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "748" =>
+    "754" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -2666,7 +2693,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "750" =>
+    "756" =>
       Some(
         Msg({
           signature: "';' '=' '['",
@@ -2675,16 +2702,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "751" =>
+    "757" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "76" =>
+    "766" =>
+      Some(
+        Msg({
+          signature: "';' '=' '['",
+          text: "Expecting ';', '=', or memory limits.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "77" =>
       Some(
         Msg({
           signature: "']' an identifier",
@@ -2693,16 +2729,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "760" =>
-      Some(
-        Msg({
-          signature: "';' '=' '['",
-          text: "Expecting ';', '=', or memory limits.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "768" =>
+    "774" =>
       Some(
         Msg({
           signature: "'_' an identifier",
@@ -2711,7 +2738,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "770" =>
+    "776" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2720,7 +2747,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "771" =>
+    "777" =>
       Some(
         Msg({
           signature: "'['",
@@ -2729,16 +2756,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "772" =>
+    "778" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a constant expression.",
           subject: "",
           opener: "",
         }),
       )
-    "774" =>
+    "780" =>
       Some(
         Msg({
           signature: "';' '='",
@@ -2747,7 +2774,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "777" =>
+    "783" =>
       Some(
         Msg({
           signature: "'[' a string",
@@ -2756,7 +2783,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "779" =>
+    "785" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2765,16 +2792,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "78" =>
-      Some(
-        Msg({
-          signature: "'->'",
-          text: "Expecting '->'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "780" =>
+    "786" =>
       Some(
         Msg({
           signature: "':'",
@@ -2783,7 +2801,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "781" =>
+    "787" =>
       Some(
         Msg({
           signature: "'+' '-' ']' 'inf' 'nan' a float an identifier an integer",
@@ -2792,7 +2810,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "783" =>
+    "789" =>
       Some(
         Msg({
           signature: "'+' '-' ']' 'inf' 'nan' a float an identifier an integer",
@@ -2801,17 +2819,17 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "787" => Some(Deeper)
     "79" =>
       Some(
         Msg({
-          signature: "''' an identifier",
-          text: "Expecting ''' or an identifier.",
+          signature: "'->'",
+          text: "Expecting '->'.",
           subject: "",
           opener: "",
         }),
       )
-    "790" =>
+    "793" => Some(Deeper)
+    "796" =>
       Some(
         Msg({
           signature: "'inf' 'nan' a float an integer",
@@ -2820,37 +2838,10 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "794" =>
-      Some(
-        Msg({
-          signature: "'('",
-          text: "Expecting '('.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "795" =>
-      Some(
-        Msg({
-          signature: "')' '+' '-' 'inf' 'nan' a float an integer",
-          text: "Expecting ')' or a number.",
-          subject: "",
-          opener: "This '(' opens the enclosing construct.",
-        }),
-      )
-    "797" =>
-      Some(
-        Msg({
-          signature: "')' '+' '-' 'inf' 'nan' a float an integer",
-          text: "Expecting ')' or a number.",
-          subject: "",
-          opener: "",
-        }),
-      )
     "8" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a statement or an expression.",
           subject: "",
           opener: "",
@@ -2859,13 +2850,49 @@ fn entry_of(key : String) -> Entry? {
     "80" =>
       Some(
         Msg({
+          signature: "''' an identifier",
+          text: "Expecting ''' or an identifier.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "800" =>
+      Some(
+        Msg({
+          signature: "'('",
+          text: "Expecting '('.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "801" =>
+      Some(
+        Msg({
+          signature: "')' '+' '-' 'inf' 'nan' a float an integer",
+          text: "Expecting ')' or a number.",
+          subject: "",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "803" =>
+      Some(
+        Msg({
+          signature: "')' '+' '-' 'inf' 'nan' a float an integer",
+          text: "Expecting ')' or a number.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "81" =>
+      Some(
+        Msg({
           signature: "',' ']'",
           text: "Expecting ',' or ']'.",
           subject: "",
           opener: "",
         }),
       )
-    "806" =>
+    "812" =>
       Some(
         Msg({
           signature: "'++' ';'",
@@ -2874,7 +2901,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "808" =>
+    "814" =>
       Some(
         Msg({
           signature: "'[' a string",
@@ -2883,7 +2910,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "811" =>
+    "817" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
@@ -2892,8 +2919,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "812" => Some(Deeper)
-    "814" =>
+    "818" => Some(Deeper)
+    "820" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2902,7 +2929,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "815" =>
+    "821" =>
       Some(
         Msg({
           signature: "':'",
@@ -2911,7 +2938,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "816" =>
+    "822" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -2920,7 +2947,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "82" =>
+    "827" =>
+      Some(
+        Msg({
+          signature: "'data' '}'",
+          text: "Expecting '}' or a data item.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "83" =>
       Some(
         Msg({
           signature: "'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -2929,16 +2965,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "821" =>
-      Some(
-        Msg({
-          signature: "'data' '}'",
-          text: "Expecting '}' or a data item.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "824" =>
+    "830" =>
       Some(
         Msg({
           signature: "'_' an identifier",
@@ -2947,7 +2974,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "826" =>
+    "832" =>
       Some(
         Msg({
           signature: "'['",
@@ -2956,16 +2983,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "827" =>
+    "833" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a constant expression.",
           subject: "",
           opener: "",
         }),
       )
-    "829" =>
+    "835" =>
       Some(
         Msg({
           signature: "';' '='",
@@ -2974,22 +3001,13 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "831" =>
+    "837" =>
       Some(
         Msg({
           signature: "'data' '}'",
           text: "Expecting '}' or a data item.",
           subject: "",
           opener: "",
-        }),
-      )
-    "836" =>
-      Some(
-        Msg({
-          signature: "'data' '}'",
-          text: "Expecting '}' or a data item.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
         }),
       )
     "842" =>
@@ -3001,7 +3019,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "847" =>
+    "848" =>
       Some(
         Msg({
           signature: "'data' '}'",
@@ -3010,7 +3028,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "861" =>
+    "853" =>
+      Some(
+        Msg({
+          signature: "'data' '}'",
+          text: "Expecting '}' or a data item.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "867" =>
       Some(
         Msg({
           signature: "':' '='",
@@ -3019,25 +3046,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "863" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting a constant expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "866" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting a constant expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
     "869" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting a constant expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "872" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting a constant expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "875" =>
       Some(
         Msg({
           signature: "''' '->' '{'",
@@ -3046,7 +3073,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "870" =>
+    "876" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3055,16 +3082,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "871" =>
+    "877" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' '~' a character a float a string an identifier an integer",
           text: "Assuming that the statement list is complete, expecting '}'.",
           subject: "this statement list",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "878" =>
+    "884" =>
       Some(
         Msg({
           signature: "'!' '['",
@@ -3073,7 +3100,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "879" =>
+    "885" =>
       Some(
         Msg({
           signature: "'['",
@@ -3082,7 +3109,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "880" =>
+    "886" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -3091,7 +3118,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "881" =>
+    "887" =>
       Some(
         Msg({
           signature: "'=' ']'",
@@ -3100,16 +3127,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "883" =>
+    "889" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an attribute expression.",
           subject: "",
           opener: "",
         }),
       )
-    "886" =>
+    "892" =>
       Some(
         Msg({
           signature: "'else' 'if' 'import' an identifier",
@@ -3118,7 +3145,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "887" =>
+    "893" =>
       Some(
         Msg({
           signature: "']'",
@@ -3127,7 +3154,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "888" =>
+    "894" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3136,47 +3163,20 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "889" =>
-      Some(
-        Msg({
-          signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
-          text: "Expecting ';', '}', or a module field.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "892" =>
-      Some(
-        Msg({
-          signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
-          text: "Expecting ';', '}', or a module field.",
-          subject: "",
-          opener: "",
-        }),
-      )
     "895" =>
       Some(
         Msg({
-          signature: "'{'",
-          text: "Expecting '{'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "896" =>
-      Some(
-        Msg({
-          signature: "'type' '}'",
-          text: "Expecting '}' or a type definition.",
+          signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
+          text: "Expecting ';', '}', or a module field.",
           subject: "",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "899" =>
+    "898" =>
       Some(
         Msg({
-          signature: "an identifier",
-          text: "Expecting a type name.",
+          signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
+          text: "Expecting ';', '}', or a module field.",
           subject: "",
           opener: "",
         }),
@@ -3184,7 +3184,7 @@ fn entry_of(key : String) -> Entry? {
     "9" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an attribute expression.",
           subject: "",
           opener: "",
@@ -3193,13 +3193,40 @@ fn entry_of(key : String) -> Entry? {
     "901" =>
       Some(
         Msg({
+          signature: "'{'",
+          text: "Expecting '{'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "902" =>
+      Some(
+        Msg({
+          signature: "'type' '}'",
+          text: "Expecting '}' or a type definition.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "905" =>
+      Some(
+        Msg({
           signature: "an identifier",
           text: "Expecting a type name.",
           subject: "",
           opener: "",
         }),
       )
-    "904" =>
+    "907" =>
+      Some(
+        Msg({
+          signature: "an identifier",
+          text: "Expecting a type name.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "910" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'describes' 'descriptor' 'fn' 'open' '{'",
@@ -3208,7 +3235,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "905" =>
+    "911" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'describes' 'descriptor' 'fn' '{'",
@@ -3217,7 +3244,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "907" =>
+    "913" =>
       Some(
         Msg({
           signature: "'('",
@@ -3226,7 +3253,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "908" =>
+    "914" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -3235,7 +3262,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "910" =>
+    "916" =>
       Some(
         Msg({
           signature: "'->' ';'",
@@ -3244,16 +3271,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "913" =>
-      Some(
-        Msg({
-          signature: "an identifier",
-          text: "Expecting a type name.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "915" =>
+    "919" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -3271,89 +3289,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "926" =>
-      Some(
-        Msg({
-          signature: "'&' 'mut' an identifier",
-          text: "Expecting a field type.",
-          subject: "",
-          opener: "",
-        }),
-      )
     "927" =>
-      Some(
-        Msg({
-          signature: "'&' an identifier",
-          text: "Expecting a storage type.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "933" => Some(Deeper)
-    "934" =>
-      Some(
-        Msg({
-          signature: "'..' '}' an identifier",
-          text: "Expecting '..', '}', or a structure type field.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "939" =>
-      Some(
-        Msg({
-          signature: "'&' 'mut' an identifier",
-          text: "Expecting a field type.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "943" =>
-      Some(
-        Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "944" =>
-      Some(
-        Msg({
-          signature: "',' '}'",
-          text: "Expecting ',' or '}'.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "945" =>
-      Some(
-        Msg({
-          signature: "'}' an identifier",
-          text: "Expecting '}' or a structure type field.",
-          subject: "",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "957" =>
-      Some(
-        Msg({
-          signature: "'[' 'cont' 'describes' 'descriptor' 'fn' 'open' '{'",
-          text: "Expecting 'describes', 'descriptor', 'open', or a composite type (a rec group holds struct, array and function types; a type alias goes outside it).",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "969" =>
-      Some(
-        Msg({
-          signature: "'type' '}'",
-          text: "Expecting '}' or a type definition.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "972" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -3362,7 +3298,98 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "974" =>
+    "932" =>
+      Some(
+        Msg({
+          signature: "'&' 'mut' an identifier",
+          text: "Expecting a field type.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "933" =>
+      Some(
+        Msg({
+          signature: "'&' an identifier",
+          text: "Expecting a storage type.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "939" => Some(Deeper)
+    "940" =>
+      Some(
+        Msg({
+          signature: "'..' '}' an identifier",
+          text: "Expecting '..', '}', or a structure type field.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "945" =>
+      Some(
+        Msg({
+          signature: "'&' 'mut' an identifier",
+          text: "Expecting a field type.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "949" =>
+      Some(
+        Msg({
+          signature: "';'",
+          text: "Expecting ';'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "950" =>
+      Some(
+        Msg({
+          signature: "',' '}'",
+          text: "Expecting ',' or '}'.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "951" =>
+      Some(
+        Msg({
+          signature: "'}' an identifier",
+          text: "Expecting '}' or a structure type field.",
+          subject: "",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "963" =>
+      Some(
+        Msg({
+          signature: "'[' 'cont' 'describes' 'descriptor' 'fn' 'open' '{'",
+          text: "Expecting 'describes', 'descriptor', 'open', or a composite type (a rec group holds struct, array and function types; a type alias goes outside it).",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "975" =>
+      Some(
+        Msg({
+          signature: "'type' '}'",
+          text: "Expecting '}' or a type definition.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "978" =>
+      Some(
+        Msg({
+          signature: "an identifier",
+          text: "Expecting a type name.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "980" =>
       Some(
         Msg({
           signature: "'&' '[' 'cont' 'describes' 'descriptor' 'fn' 'open' '{' an identifier",
@@ -3371,7 +3398,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "980" =>
+    "986" =>
       Some(
         Msg({
           signature: "'('",
@@ -3380,7 +3407,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "981" =>
+    "987" =>
       Some(
         Msg({
           signature: "'as' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'catch' 'const' 'cont' 'data' 'describes' 'descriptor' 'dispatch' 'do' 'elem' 'else' 'fn' 'if' 'import' 'inf' 'is' 'let' 'loop' 'match' 'memory' 'mut' 'nan' 'nop' 'null' 'on' 'open' 'pagesize' 'rec' 'return' 'shared' 'suspend' 'table' 'tag' 'throw' 'throw_ref' 'try' 'try_legacy' 'type' 'unreachable' 'while' an identifier",
@@ -3389,7 +3416,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "982" =>
+    "988" =>
       Some(
         Msg({
           signature: "'!=' '(' ')' '<' '<=' '=' '>' '>='",
@@ -3398,7 +3425,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "983" =>
+    "989" =>
       Some(
         Msg({
           signature: "']'",
@@ -3407,7 +3434,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "984" =>
+    "990" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3416,19 +3443,19 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "10 55" =>
+    "10 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ';'.",
           subject: "",
           opener: "",
         }),
       )
-    "138 55" =>
+    "139 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
@@ -3443,127 +3470,127 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "140 55" =>
+    "141 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "142 55" =>
+    "143 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "144 55" =>
+    "145 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "146 55" =>
+    "147 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "148 55" =>
+    "149 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "150 55" =>
+    "151 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "152 55" =>
+    "153 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "154 55" =>
+    "155 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "156 55" =>
+    "157 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "158 55" =>
+    "159 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "160 55" =>
+    "161 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "162 55" =>
+    "163 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "164 55" =>
+    "165 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "17 55" =>
+    "17 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
@@ -3578,7 +3605,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "201 15" =>
+    "206 15" =>
       Some(
         Msg({
           signature: "'!' 'cont' an identifier",
@@ -3587,7 +3614,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "202 203" =>
+    "207 208" =>
       Some(
         Msg({
           signature: "'cont' an identifier",
@@ -3596,7 +3623,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "208 15" =>
+    "21 56" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "213 15" =>
       Some(
         Msg({
           signature: "'descriptor'",
@@ -3605,34 +3641,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "21 55" =>
+    "217 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "212 55" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "216 55" =>
+    "221 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the argument list is complete, expecting ')'.",
           subject: "this argument list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "224 356" =>
+    "229 361" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3641,70 +3668,70 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "23 55" =>
+    "23 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "246 55" =>
+    "25 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "248 55" =>
+    "251 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "253 56" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the argument list is complete, expecting ')'.",
           subject: "this argument list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "25 55" =>
+    "265 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "260 55" =>
+    "27 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "27 55" =>
+    "286 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "281 55" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "31 336" =>
+    "32 341" =>
       Some(
         Msg({
           signature: "'('",
@@ -3713,7 +3740,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "327 336" =>
+    "332 341" =>
       Some(
         Msg({
           signature: "'('",
@@ -3722,25 +3749,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "329 55" =>
+    "334 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ')'.",
           subject: "this expression list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "33 55" =>
+    "34 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ')'.",
           subject: "this expression list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "353 356" =>
+    "358 361" =>
       Some(
         Msg({
           signature: "'='",
@@ -3749,7 +3776,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "402 356" =>
+    "407 361" =>
       Some(
         Msg({
           signature: "'='",
@@ -3758,7 +3785,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "44 585" =>
+    "45 590" =>
       Some(
         Msg({
           signature: "',' ':' '}'",
@@ -3767,7 +3794,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "459 356" =>
+    "464 361" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -3776,7 +3803,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "471 356" =>
+    "476 361" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -3785,7 +3812,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "480 356" =>
+    "485 361" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3794,16 +3821,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "524 55" =>
+    "529 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '=>' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '=>' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
           text: "Assuming that the condition expression is complete, expecting '=>' or a block.",
           subject: "this condition expression",
           opener: "",
         }),
       )
-    "528 356" =>
+    "533 361" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3812,7 +3839,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "535 356" =>
+    "540 361" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3821,25 +3848,25 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "538 55" =>
+    "543 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
           text: "Assuming that the condition expression is complete, expecting ':' or a block.",
           subject: "this condition expression",
           opener: "",
         }),
       )
-    "541 55" =>
+    "546 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the statement is complete, expecting ')'.",
           subject: "this statement",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "549 356" =>
+    "554 361" =>
       Some(
         Msg({
           signature: "'{'",
@@ -3848,7 +3875,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "558 15" =>
+    "563 15" =>
       Some(
         Msg({
           signature: "'!' 'cont' 'fn' an identifier",
@@ -3857,16 +3884,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "579 55" =>
+    "584 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ')'.",
           subject: "this expression list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "597 585" =>
+    "602 590" =>
       Some(
         Msg({
           signature: "',' ':' '}'",
@@ -3875,7 +3902,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "601 585" =>
+    "606 590" =>
       Some(
         Msg({
           signature: "',' ':' '}'",
@@ -3884,43 +3911,43 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "614 55" =>
+    "619 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "629 55" =>
+    "635 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "63 55" =>
+    "638 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "64 56" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the then-branch is complete, expecting ':'.",
           subject: "this then-branch",
           opener: "",
         }),
       )
-    "632 55" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "654 667" =>
+    "660 673" =>
       Some(
         Msg({
           signature: "'&'",
@@ -3929,17 +3956,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "659 664" => Some(Deeper)
-    "67 55" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the index expression is complete, expecting ']'.",
-          subject: "this index expression",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "670 667" =>
+    "665 670" => Some(Deeper)
+    "676 673" =>
       Some(
         Msg({
           signature: "';' '[' 'pagesize' 'shared'",
@@ -3948,8 +3966,17 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "677 678" => Some(Deeper)
-    "692 336" =>
+    "68 56" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the index expression is complete, expecting ']'.",
+          subject: "this index expression",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "683 684" => Some(Deeper)
+    "698 341" =>
       Some(
         Msg({
           signature: "'(' ':' ';'",
@@ -3958,7 +3985,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "699 701" =>
+    "705 707" =>
       Some(
         Msg({
           signature: "'(' ';'",
@@ -3967,9 +3994,9 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706 715" => Some(Deeper)
-    "707 203" => Some(Deeper)
-    "709 203" =>
+    "712 721" => Some(Deeper)
+    "713 208" => Some(Deeper)
+    "715 208" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -3978,35 +4005,35 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "710 701" => Some(Deeper)
-    "732 55" =>
+    "716 707" => Some(Deeper)
+    "738 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "736 55" =>
+    "742 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ']'.",
           subject: "this expression list",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "742 55" =>
+    "748 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ']'.",
           subject: "this expression list",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "748 667" =>
+    "754 673" =>
       Some(
         Msg({
           signature: "'&'",
@@ -4015,16 +4042,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "751 55" =>
+    "757 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "768 812" =>
+    "774 818" =>
       Some(
         Msg({
           signature: "';' '=' '@'",
@@ -4033,16 +4060,16 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "772 55" =>
+    "778 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "781 787" =>
+    "787 793" =>
       Some(
         Msg({
           signature: "',' ']'",
@@ -4051,7 +4078,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "795 787" =>
+    "801 793" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -4060,7 +4087,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "816 667" =>
+    "822 673" =>
       Some(
         Msg({
           signature: "';' '[' 'pagesize' 'shared' '{'",
@@ -4069,7 +4096,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "824 812" =>
+    "830 818" =>
       Some(
         Msg({
           signature: "'@'",
@@ -4078,52 +4105,61 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "827 55" =>
+    "833 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "863 55" =>
+    "869 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ';'.",
           subject: "this constant expression",
           opener: "",
         }),
       )
-    "866 55" =>
+    "872 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ';'.",
           subject: "this constant expression",
           opener: "",
         }),
       )
-    "871 55" =>
+    "877 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Assuming that the statement is complete, expecting ';' or '}'.",
           subject: "this statement",
           opener: "",
         }),
       )
-    "883 55" =>
+    "889 56" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the attribute expression is complete, expecting ']'.",
           subject: "this attribute expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "899 701" =>
+    "9 56" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the attribute expression is complete, expecting ']' or an attribute guard.",
+          subject: "this attribute expression",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "905 707" =>
       Some(
         Msg({
           signature: "':' '='",
@@ -4132,16 +4168,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "9 55" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the attribute expression is complete, expecting ']' or an attribute guard.",
-          subject: "this attribute expression",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "901 701" =>
+    "907 707" =>
       Some(
         Msg({
           signature: "'='",
@@ -4150,7 +4177,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "913 701" =>
+    "919 707" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'fn' '{'",
@@ -4159,7 +4186,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "915 701" =>
+    "921 707" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'descriptor' 'fn' '{'",
@@ -4168,8 +4195,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "930 933" => Some(Deeper)
-    "934 585" =>
+    "936 939" => Some(Deeper)
+    "940 590" =>
       Some(
         Msg({
           signature: "':'",
@@ -4178,7 +4205,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "972 701" =>
+    "978 707" =>
       Some(
         Msg({
           signature: "':' '='",
@@ -4187,7 +4214,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "974 356" =>
+    "980 361" =>
       Some(
         Msg({
           signature: "';'",
@@ -4196,7 +4223,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "651 706 715" =>
+    "657 712 721" =>
       Some(
         Msg({
           signature: "'!' '(' ':' ';'",
@@ -4205,8 +4232,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "658 659 664" => Some(Deeper)
-    "671 677 678" =>
+    "664 665 670" => Some(Deeper)
+    "677 683 684" =>
       Some(
         Msg({
           signature: "';' 'shared'",
@@ -4215,7 +4242,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "673 677 678" =>
+    "679 683 684" =>
       Some(
         Msg({
           signature: "';' 'shared'",
@@ -4224,9 +4251,9 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706 707 203" => Some(Deeper)
-    "709 710 701" => Some(Deeper)
-    "724 706 715" =>
+    "712 713 208" => Some(Deeper)
+    "715 716 707" => Some(Deeper)
+    "730 712 721" =>
       Some(
         Msg({
           signature: "'!' ''' '(' ':' '{'",
@@ -4235,7 +4262,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "817 677 678" =>
+    "823 683 684" =>
       Some(
         Msg({
           signature: "';' 'shared' '{'",
@@ -4244,7 +4271,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "818 677 678" =>
+    "824 683 684" =>
       Some(
         Msg({
           signature: "';' 'shared' '{'",
@@ -4253,7 +4280,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "926 930 933" =>
+    "932 936 939" =>
       Some(
         Msg({
           signature: "']'",
@@ -4262,7 +4289,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "939 930 933" =>
+    "945 936 939" =>
       Some(
         Msg({
           signature: "',' '}'",
@@ -4271,7 +4298,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "651 706 707 203" =>
+    "657 712 713 208" =>
       Some(
         Msg({
           signature: "'(' ':' ';'",
@@ -4280,7 +4307,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "671 658 659 664" =>
+    "677 664 665 670" =>
       Some(
         Msg({
           signature: "';' 'pagesize' 'shared'",
@@ -4289,8 +4316,8 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "708 709 710 701" => Some(Deeper)
-    "724 706 707 203" =>
+    "714 715 716 707" => Some(Deeper)
+    "730 712 713 208" =>
       Some(
         Msg({
           signature: "''' '(' ':' '{'",
@@ -4299,7 +4326,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "750 658 659 664" =>
+    "756 664 665 670" =>
       Some(
         Msg({
           signature: "';' '='",
@@ -4308,7 +4335,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "760 658 659 664" =>
+    "766 664 665 670" =>
       Some(
         Msg({
           signature: "';' '='",
@@ -4317,7 +4344,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "817 658 659 664" =>
+    "823 664 665 670" =>
       Some(
         Msg({
           signature: "';' 'pagesize' 'shared' '{'",
@@ -4326,9 +4353,9 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "707 708 709 710 701" => Some(Deeper)
-    "706 707 708 709 710 701" => Some(Deeper)
-    "651 706 707 708 709 710 701" =>
+    "713 714 715 716 707" => Some(Deeper)
+    "712 713 714 715 716 707" => Some(Deeper)
+    "657 712 713 714 715 716 707" =>
       Some(
         Msg({
           signature: "'(' ';'",
@@ -4337,7 +4364,7 @@ fn entry_of(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "724 706 707 708 709 710 701" =>
+    "730 712 713 714 715 716 707" =>
       Some(
         Msg({
           signature: "''' '(' '{'",
@@ -4365,7 +4392,7 @@ fn entry_of_reduced(key : String) -> Entry? {
     "17" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
@@ -4380,7 +4407,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "202" =>
+    "207" =>
       Some(
         Msg({
           signature: "'!' 'cont' an identifier",
@@ -4389,7 +4416,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "204" =>
+    "209" =>
       Some(
         Msg({
           signature: "'cont' an identifier",
@@ -4398,7 +4425,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "209" =>
+    "21" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "214" =>
       Some(
         Msg({
           signature: "'descriptor'",
@@ -4407,25 +4443,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "21" =>
+    "220" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "215" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "223" =>
+    "228" =>
       Some(
         Msg({
           signature: "'do' 'if' 'loop' 'try' 'try_legacy' 'while'",
@@ -4434,7 +4461,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "226" =>
+    "23" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "231" =>
       Some(
         Msg({
           signature: "'{'",
@@ -4443,16 +4479,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "23" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "230" =>
+    "235" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -4461,52 +4488,52 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "238" =>
+    "243" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Assuming that the statement is complete, expecting ';' or '}'.",
           subject: "this statement",
-          opener: "",
-        }),
-      )
-    "247" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
           opener: "",
         }),
       )
     "25" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "250" =>
+    "252" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the argument list is complete, expecting ')'.",
-          subject: "this argument list",
-          opener: "This '(' opens the enclosing construct.",
-        }),
-      )
-    "261" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "263" =>
+    "255" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the argument list is complete, expecting ')'.",
+          subject: "this argument list",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "266" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "268" =>
       Some(
         Msg({
           signature: "'&' ';' '_' 'null' an identifier",
@@ -4515,7 +4542,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "267" =>
+    "27" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "272" =>
       Some(
         Msg({
           signature: "'=>'",
@@ -4524,16 +4560,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "27" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "276" =>
+    "281" =>
       Some(
         Msg({
           signature: "'}'",
@@ -4542,16 +4569,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "282" =>
+    "287" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "285" =>
+    "290" =>
       Some(
         Msg({
           signature: "']'",
@@ -4560,7 +4587,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "288" =>
+    "293" =>
       Some(
         Msg({
           signature: "''' ';' '}'",
@@ -4569,7 +4596,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "311" =>
+    "316" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -4578,7 +4605,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "32" =>
+    "33" =>
       Some(
         Msg({
           signature: "'('",
@@ -4587,7 +4614,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "328" =>
+    "333" =>
       Some(
         Msg({
           signature: "'('",
@@ -4596,16 +4623,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "330" =>
+    "335" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ')'.",
           subject: "this expression list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "341" =>
+    "346" =>
       Some(
         Msg({
           signature: "']'",
@@ -4614,16 +4641,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "35" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the expression list is complete, expecting ')'.",
-          subject: "this expression list",
-          opener: "This '(' opens the enclosing construct.",
-        }),
-      )
-    "352" =>
+    "357" =>
       Some(
         Msg({
           signature: "')' ',' ':'",
@@ -4632,7 +4650,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "361" =>
+    "36" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the expression list is complete, expecting ')'.",
+          subject: "this expression list",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "366" =>
       Some(
         Msg({
           signature: "')' '_' an identifier",
@@ -4641,25 +4668,25 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "381" =>
+    "386" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "383" =>
+    "388" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "403" =>
+    "408" =>
       Some(
         Msg({
           signature: "'='",
@@ -4668,7 +4695,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "418" =>
+    "423" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -4677,7 +4704,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "421" =>
+    "426" =>
       Some(
         Msg({
           signature: "'!=' ')' '<' '<=' '=' '>' '>='",
@@ -4686,7 +4713,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "428" =>
+    "433" =>
       Some(
         Msg({
           signature: "'(' a string",
@@ -4695,25 +4722,25 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "446" =>
+    "451" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ';'.",
           subject: "",
           opener: "",
         }),
       )
-    "449" =>
+    "454" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' '~' a character a float a string an identifier an integer",
           text: "Assuming that the statement list is complete, expecting '}'.",
           subject: "this statement list",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "453" =>
+    "458" =>
       Some(
         Msg({
           signature: "'}'",
@@ -4722,7 +4749,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "465" =>
+    "470" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -4731,7 +4758,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "475" =>
+    "480" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -4740,7 +4767,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "481" =>
+    "486" =>
       Some(
         Msg({
           signature: "'{'",
@@ -4749,7 +4776,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "485" =>
+    "490" =>
       Some(
         Msg({
           signature: "';' '_' '}' an identifier",
@@ -4758,7 +4785,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "497" =>
+    "502" =>
       Some(
         Msg({
           signature: "'}'",
@@ -4767,7 +4794,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "506" =>
+    "511" =>
       Some(
         Msg({
           signature: "',' ']'",
@@ -4776,16 +4803,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "526" =>
+    "531" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '=>' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '=>' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
           text: "Assuming that the condition expression is complete, expecting '=>' or a block.",
           subject: "this condition expression",
           opener: "",
         }),
       )
-    "530" =>
+    "535" =>
       Some(
         Msg({
           signature: "'{'",
@@ -4794,7 +4821,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "536" =>
+    "541" =>
       Some(
         Msg({
           signature: "'{'",
@@ -4803,34 +4830,34 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "539" =>
+    "544" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '{' '|' '||'",
           text: "Assuming that the condition expression is complete, expecting ':' or a block.",
           subject: "this condition expression",
           opener: "",
         }),
       )
-    "543" =>
+    "548" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '~' a character a float a string an identifier an integer",
           text: "Expecting a statement or an expression.",
           subject: "",
           opener: "",
         }),
       )
-    "545" =>
+    "550" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the statement is complete, expecting ')'.",
           subject: "this statement",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "550" =>
+    "555" =>
       Some(
         Msg({
           signature: "'{'",
@@ -4839,16 +4866,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "552" =>
+    "557" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the argument list is complete, expecting ')'.",
           subject: "this argument list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "559" =>
+    "564" =>
       Some(
         Msg({
           signature: "'!' 'cont' 'fn' an identifier",
@@ -4857,16 +4884,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "57" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the parenthesized expression is complete, expecting ')'.",
-          subject: "this parenthesized expression",
-          opener: "This '(' opens the enclosing construct.",
-        }),
-      )
-    "570" =>
+    "575" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -4875,34 +4893,25 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "580" =>
+    "58" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the parenthesized expression is complete, expecting ')'.",
+          subject: "this parenthesized expression",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "585" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' ')' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ')'.",
           subject: "this expression list",
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "589" =>
-      Some(
-        Msg({
-          signature: "',' ':' '}'",
-          text: "Assuming that the structure is complete, expecting '}'.",
-          subject: "this structure",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "595" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Assuming that the structure field is complete, expecting ',' or '}'.",
-          subject: "this structure field",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "598" =>
+    "594" =>
       Some(
         Msg({
           signature: "',' ':' '}'",
@@ -4920,7 +4929,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "604" =>
+    "600" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Assuming that the structure field is complete, expecting ',' or '}'.",
+          subject: "this structure field",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "603" =>
       Some(
         Msg({
           signature: "',' ':' '}'",
@@ -4929,91 +4947,46 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "608" =>
+    "609" =>
       Some(
         Msg({
-          signature: "'!' '!=' '#' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "',' ':' '}'",
+          text: "Assuming that the structure is complete, expecting '}'.",
+          subject: "this structure",
+          opener: "This '{' opens the enclosing construct.",
+        }),
+      )
+    "613" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '#' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the array body is complete, expecting ']'.",
           subject: "this array body",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "615" =>
+    "620" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
       )
-    "619" =>
+    "624" =>
       Some(
         Msg({
-          signature: "'!' '!=' '#' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '#' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '::' ':=' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '@' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the array body is complete, expecting ']'.",
           subject: "this array body",
           opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "625" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "626" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "627" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "628" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "629" =>
-      Some(
-        Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "630" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
         }),
       )
     "631" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
@@ -5022,8 +4995,8 @@ fn entry_of_reduced(key : String) -> Entry? {
     "632" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' a character a float a string an identifier an integer",
-          text: "Expecting an expression.",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
         }),
@@ -5031,7 +5004,7 @@ fn entry_of_reduced(key : String) -> Entry? {
     "633" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '}'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
           text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
           subject: "",
           opener: "",
@@ -5040,13 +5013,67 @@ fn entry_of_reduced(key : String) -> Entry? {
     "634" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "635" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "636" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "637" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "638" =>
+      Some(
+        Msg({
+          signature: "'!' '#' ''' '(' '+' '-' '[' '_' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'dispatch' 'do' 'if' 'inf' 'loop' 'match' 'nan' 'null' 'suspend' 'try' 'try_legacy' 'while' '{' '~' a character a float a string an identifier an integer",
+          text: "Expecting an expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "639" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||' '}'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "640" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the attribute expression is complete, expecting ']' or an attribute guard.",
           subject: "this attribute expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "635" =>
+    "641" =>
       Some(
         Msg({
           signature: "']'",
@@ -5055,16 +5082,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "64" =>
+    "65" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ':' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the then-branch is complete, expecting ':'.",
           subject: "this then-branch",
           opener: "",
         }),
       )
-    "651" =>
+    "657" =>
       Some(
         Msg({
           signature: "'#' 'const' 'fn' 'let' 'memory' 'table' 'tag' '{'",
@@ -5073,7 +5100,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "655" =>
+    "661" =>
       Some(
         Msg({
           signature: "'&'",
@@ -5082,7 +5109,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "662" =>
+    "668" =>
       Some(
         Msg({
           signature: "']'",
@@ -5091,7 +5118,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "671" =>
+    "677" =>
       Some(
         Msg({
           signature: "';' '[' 'pagesize' 'shared'",
@@ -5100,7 +5127,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "673" =>
+    "679" =>
       Some(
         Msg({
           signature: "';' 'pagesize' 'shared'",
@@ -5109,7 +5136,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "674" =>
+    "680" =>
       Some(
         Msg({
           signature: "';' 'shared'",
@@ -5118,7 +5145,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "679" =>
+    "685" =>
       Some(
         Msg({
           signature: "';' 'shared'",
@@ -5127,16 +5154,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "68" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the index expression is complete, expecting ']'.",
-          subject: "this index expression",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "683" =>
+    "689" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -5145,7 +5163,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "688" =>
+    "69" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the index expression is complete, expecting ']'.",
+          subject: "this index expression",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "694" =>
       Some(
         Msg({
           signature: "';'",
@@ -5154,22 +5181,13 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "693" =>
+    "699" =>
       Some(
         Msg({
           signature: "'(' ':' ';'",
           text: "Expecting ':', ';', or a function type.",
           subject: "",
           opener: "",
-        }),
-      )
-    "696" =>
-      Some(
-        Msg({
-          signature: "'&' ')' an identifier",
-          text: "Assuming that the parameter list is complete, expecting ')'.",
-          subject: "this parameter list",
-          opener: "This '(' opens the enclosing construct.",
         }),
       )
     "7" =>
@@ -5184,15 +5202,24 @@ fn entry_of_reduced(key : String) -> Entry? {
     "702" =>
       Some(
         Msg({
+          signature: "'&' ')' an identifier",
+          text: "Assuming that the parameter list is complete, expecting ')'.",
+          subject: "this parameter list",
+          opener: "This '(' opens the enclosing construct.",
+        }),
+      )
+    "708" =>
+      Some(
+        Msg({
           signature: "'(' ';'",
           text: "Expecting ';' or a function type.",
           subject: "",
           opener: "",
         }),
       )
-    "707" => Some(Deeper)
-    "708" => Some(Deeper)
-    "710" =>
+    "713" => Some(Deeper)
+    "714" => Some(Deeper)
+    "716" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -5201,8 +5228,8 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "712" => Some(Deeper)
-    "717" =>
+    "718" => Some(Deeper)
+    "723" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'fn' 'let' 'memory' 'table' 'tag' '}'",
@@ -5211,7 +5238,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "724" =>
+    "730" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' end of file",
@@ -5220,28 +5247,19 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "733" =>
+    "739" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
-          opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "737" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
-          text: "Assuming that the expression list is complete, expecting ']'.",
-          subject: "this expression list",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
     "743" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the expression list is complete, expecting ']'.",
           subject: "this expression list",
           opener: "This '[' opens the enclosing construct.",
@@ -5250,13 +5268,40 @@ fn entry_of_reduced(key : String) -> Entry? {
     "749" =>
       Some(
         Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' ',' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Assuming that the expression list is complete, expecting ']'.",
+          subject: "this expression list",
+          opener: "This '[' opens the enclosing construct.",
+        }),
+      )
+    "755" =>
+      Some(
+        Msg({
           signature: "'&'",
           text: "Expecting a reference type.",
           subject: "",
           opener: "",
         }),
       )
-    "75" =>
+    "758" =>
+      Some(
+        Msg({
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
+          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "759" =>
+      Some(
+        Msg({
+          signature: "';' '='",
+          text: "Expecting ';' or '='.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "76" =>
       Some(
         Msg({
           signature: "',' ']'",
@@ -5265,16 +5310,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "752" =>
-      Some(
-        Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
-          text: "Expecting an operator, a postfix operator ('.', '[', '(', '!', 'as', 'is', 'on', or '?'), or the end of the expression.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "753" =>
+    "767" =>
       Some(
         Msg({
           signature: "';' '='",
@@ -5283,16 +5319,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "761" =>
-      Some(
-        Msg({
-          signature: "';' '='",
-          text: "Expecting ';' or '='.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "769" =>
+    "775" =>
       Some(
         Msg({
           signature: "';' '=' '@'",
@@ -5301,16 +5328,16 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "773" =>
+    "779" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "782" =>
+    "788" =>
       Some(
         Msg({
           signature: "',' ']'",
@@ -5319,7 +5346,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "791" =>
+    "797" =>
       Some(
         Msg({
           signature: "'inf' 'nan' a float an integer",
@@ -5328,7 +5355,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "796" =>
+    "802" =>
       Some(
         Msg({
           signature: "')' ','",
@@ -5337,7 +5364,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "807" =>
+    "813" =>
       Some(
         Msg({
           signature: "'++' ';'",
@@ -5346,7 +5373,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "817" =>
+    "823" =>
       Some(
         Msg({
           signature: "';' '[' 'pagesize' 'shared' '{'",
@@ -5355,7 +5382,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "818" =>
+    "824" =>
       Some(
         Msg({
           signature: "';' 'pagesize' 'shared' '{'",
@@ -5364,7 +5391,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "819" =>
+    "825" =>
       Some(
         Msg({
           signature: "';' 'shared' '{'",
@@ -5373,7 +5400,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "820" =>
+    "826" =>
       Some(
         Msg({
           signature: "';' '{'",
@@ -5382,7 +5409,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "822" =>
+    "828" =>
       Some(
         Msg({
           signature: "'data' '}'",
@@ -5391,7 +5418,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "825" =>
+    "831" =>
       Some(
         Msg({
           signature: "'@'",
@@ -5400,31 +5427,13 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "828" =>
+    "834" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ']'.",
           subject: "this constant expression",
           opener: "This '[' opens the enclosing construct.",
-        }),
-      )
-    "835" =>
-      Some(
-        Msg({
-          signature: "';' '{'",
-          text: "Expecting ';' or '{'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "840" =>
-      Some(
-        Msg({
-          signature: "';' 'shared' '{'",
-          text: "Expecting ';', 'shared', or '{'.",
-          subject: "",
-          opener: "",
         }),
       )
     "841" =>
@@ -5439,13 +5448,31 @@ fn entry_of_reduced(key : String) -> Entry? {
     "846" =>
       Some(
         Msg({
+          signature: "';' 'shared' '{'",
+          text: "Expecting ';', 'shared', or '{'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "847" =>
+      Some(
+        Msg({
           signature: "';' '{'",
           text: "Expecting ';' or '{'.",
           subject: "",
           opener: "",
         }),
       )
-    "858" =>
+    "852" =>
+      Some(
+        Msg({
+          signature: "';' '{'",
+          text: "Expecting ';' or '{'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "864" =>
       Some(
         Msg({
           signature: "'->' ';'",
@@ -5454,7 +5481,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "860" =>
+    "866" =>
       Some(
         Msg({
           signature: "an identifier",
@@ -5463,7 +5490,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "862" =>
+    "868" =>
       Some(
         Msg({
           signature: "'='",
@@ -5472,35 +5499,35 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "864" =>
+    "870" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' ';' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the constant expression is complete, expecting ';'.",
           subject: "this constant expression",
           opener: "",
         }),
       )
-    "867" => Some(Deeper)
-    "872" =>
+    "873" => Some(Deeper)
+    "878" =>
       Some(
         Msg({
-          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' a character a float a string an identifier an integer",
+          signature: "'!' '#' ''' '(' '+' '-' ';' '[' '_' 'become' 'br' 'br_if' 'br_on_cast' 'br_on_cast_fail' 'br_on_non_null' 'br_on_null' 'br_table' 'dispatch' 'do' 'if' 'inf' 'let' 'loop' 'match' 'nan' 'nop' 'null' 'return' 'suspend' 'throw' 'throw_ref' 'try' 'try_legacy' 'unreachable' 'while' '{' '}' '~' a character a float a string an identifier an integer",
           text: "Assuming that the statement list is complete, expecting '}'.",
           subject: "this statement list",
           opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "884" =>
+    "890" =>
       Some(
         Msg({
-          signature: "'!' '!=' '%s' '%u' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|'",
+          signature: "'!' '!=' '%s' '%u' '&&' '&' '(' '*' '+' '-' '.' '/' '/s' '/u' '<' '<<' '<=' '<=s' '<=u' '<s' '<u' '==' '>' '>=' '>=s' '>=u' '>>s' '>>u' '>s' '>u' '?' '[' ']' '^' 'as' 'is' 'on' '|' '||'",
           text: "Assuming that the attribute expression is complete, expecting ']'.",
           subject: "this attribute expression",
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "890" =>
+    "896" =>
       Some(
         Msg({
           signature: "'#' ';' 'const' 'data' 'elem' 'fn' 'import' 'let' 'memory' 'rec' 'table' 'tag' 'type' '}'",
@@ -5509,7 +5536,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "897" =>
+    "903" =>
       Some(
         Msg({
           signature: "'type' '}'",
@@ -5518,7 +5545,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "900" =>
+    "906" =>
       Some(
         Msg({
           signature: "':' '='",
@@ -5527,7 +5554,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "903" =>
+    "909" =>
       Some(
         Msg({
           signature: "'='",
@@ -5536,7 +5563,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "906" =>
+    "912" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'describes' 'descriptor' 'fn' '{'",
@@ -5545,7 +5572,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "909" =>
+    "915" =>
       Some(
         Msg({
           signature: "'&' ')' an identifier",
@@ -5554,7 +5581,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '(' opens the enclosing construct.",
         }),
       )
-    "917" =>
+    "923" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'descriptor' 'fn' '{'",
@@ -5563,7 +5590,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "918" =>
+    "924" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'fn' '{'",
@@ -5572,7 +5599,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "919" =>
+    "925" =>
       Some(
         Msg({
           signature: "';'",
@@ -5581,7 +5608,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "928" =>
+    "934" =>
       Some(
         Msg({
           signature: "']'",
@@ -5590,7 +5617,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "This '[' opens the enclosing construct.",
         }),
       )
-    "930" =>
+    "936" =>
       Some(
         Msg({
           signature: "'&' an identifier",
@@ -5599,7 +5626,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "938" =>
+    "944" =>
       Some(
         Msg({
           signature: "':'",
@@ -5608,52 +5635,25 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "942" =>
+    "948" =>
       Some(
         Msg({
           signature: "',' '}'",
           text: "Assuming that the structure type is complete, expecting '}'.",
           subject: "this structure type",
           opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "946" =>
-      Some(
-        Msg({
-          signature: "',' '}'",
-          text: "Assuming that the structure type is complete, expecting '}'.",
-          subject: "this structure type",
-          opener: "This '{' opens the enclosing construct.",
-        }),
-      )
-    "950" =>
-      Some(
-        Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
-          subject: "",
-          opener: "",
         }),
       )
     "952" =>
       Some(
         Msg({
-          signature: "'[' 'cont' 'fn' '{'",
-          text: "Expecting a composite type.",
-          subject: "",
-          opener: "",
+          signature: "',' '}'",
+          text: "Assuming that the structure type is complete, expecting '}'.",
+          subject: "this structure type",
+          opener: "This '{' opens the enclosing construct.",
         }),
       )
-    "953" =>
-      Some(
-        Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "955" =>
+    "956" =>
       Some(
         Msg({
           signature: "';'",
@@ -5665,8 +5665,8 @@ fn entry_of_reduced(key : String) -> Entry? {
     "958" =>
       Some(
         Msg({
-          signature: "'[' 'cont' 'describes' 'descriptor' 'fn' '{'",
-          text: "Expecting 'describes', 'descriptor', or a composite type.",
+          signature: "'[' 'cont' 'fn' '{'",
+          text: "Expecting a composite type.",
           subject: "",
           opener: "",
         }),
@@ -5674,17 +5674,8 @@ fn entry_of_reduced(key : String) -> Entry? {
     "959" =>
       Some(
         Msg({
-          signature: "'[' 'cont' 'descriptor' 'fn' '{'",
-          text: "Expecting 'descriptor' or a composite type.",
-          subject: "",
-          opener: "",
-        }),
-      )
-    "960" =>
-      Some(
-        Msg({
-          signature: "'[' 'cont' 'fn' '{'",
-          text: "Expecting a composite type.",
+          signature: "';'",
+          text: "Expecting ';'.",
           subject: "",
           opener: "",
         }),
@@ -5698,16 +5689,25 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "963" =>
+    "964" =>
       Some(
         Msg({
-          signature: "';'",
-          text: "Expecting ';'.",
+          signature: "'[' 'cont' 'describes' 'descriptor' 'fn' '{'",
+          text: "Expecting 'describes', 'descriptor', or a composite type.",
           subject: "",
           opener: "",
         }),
       )
     "965" =>
+      Some(
+        Msg({
+          signature: "'[' 'cont' 'descriptor' 'fn' '{'",
+          text: "Expecting 'descriptor' or a composite type.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "966" =>
       Some(
         Msg({
           signature: "'[' 'cont' 'fn' '{'",
@@ -5716,7 +5716,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "966" =>
+    "967" =>
       Some(
         Msg({
           signature: "';'",
@@ -5725,7 +5725,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "968" =>
+    "969" =>
       Some(
         Msg({
           signature: "';'",
@@ -5734,7 +5734,34 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "973" =>
+    "971" =>
+      Some(
+        Msg({
+          signature: "'[' 'cont' 'fn' '{'",
+          text: "Expecting a composite type.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "972" =>
+      Some(
+        Msg({
+          signature: "';'",
+          text: "Expecting ';'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "974" =>
+      Some(
+        Msg({
+          signature: "';'",
+          text: "Expecting ';'.",
+          subject: "",
+          opener: "",
+        }),
+      )
+    "979" =>
       Some(
         Msg({
           signature: "':' '='",
@@ -5743,7 +5770,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "975" =>
+    "981" =>
       Some(
         Msg({
           signature: "';'",
@@ -5752,11 +5779,11 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706 707" => Some(Deeper)
-    "707 708" => Some(Deeper)
-    "708 712" => Some(Deeper)
-    "866 867" => Some(Deeper)
-    "651 706 707" =>
+    "712 713" => Some(Deeper)
+    "713 714" => Some(Deeper)
+    "714 718" => Some(Deeper)
+    "872 873" => Some(Deeper)
+    "657 712 713" =>
       Some(
         Msg({
           signature: "'!' '(' ':' ';'",
@@ -5765,9 +5792,9 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706 707 708" => Some(Deeper)
-    "707 708 712" => Some(Deeper)
-    "724 706 707" =>
+    "712 713 714" => Some(Deeper)
+    "713 714 718" => Some(Deeper)
+    "730 712 713" =>
       Some(
         Msg({
           signature: "'!' ''' '(' ':' '{'",
@@ -5776,8 +5803,8 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "861 866 867" => Some(Deeper)
-    "651 706 707 708" =>
+    "867 872 873" => Some(Deeper)
+    "657 712 713 714" =>
       Some(
         Msg({
           signature: "'(' ':' ';'",
@@ -5786,8 +5813,8 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "706 707 708 712" => Some(Deeper)
-    "724 706 707 708" =>
+    "712 713 714 718" => Some(Deeper)
+    "730 712 713 714" =>
       Some(
         Msg({
           signature: "''' '(' ':' '{'",
@@ -5796,8 +5823,8 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "860 861 866 867" => Some(Deeper)
-    "651 706 707 708 712" =>
+    "866 867 872 873" => Some(Deeper)
+    "657 712 713 714 718" =>
       Some(
         Msg({
           signature: "'(' ';'",
@@ -5806,7 +5833,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "724 706 707 708 712" =>
+    "730 712 713 714 718" =>
       Some(
         Msg({
           signature: "''' '(' '{'",
@@ -5815,7 +5842,7 @@ fn entry_of_reduced(key : String) -> Entry? {
           opener: "",
         }),
       )
-    "724 860 861 866 867" => Some(Deeper)
+    "730 866 867 872 873" => Some(Deeper)
     _ => None
   }
 }

@@ -13,5 +13,5 @@ fn f(x: n, y: n, c: i32) -> n {
         do n {
             x;
         };
-    (c?l:y : n);
+    (c ? l : y : n);
 }

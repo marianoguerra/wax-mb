@@ -46,6 +46,7 @@ fn unop_str(op : @ast.UnOp) -> String {
     Neg => "-"
     Pos => "+"
     Not => "!"
+    BitNot => "~"
   }
 }
 
@@ -59,6 +60,8 @@ enum Prec {
   Branch
   Assignement
   Select
+  ShortOr
+  ShortAnd
   Comparison
   LogicalOr
   LogicalXor
@@ -80,18 +83,20 @@ fn Prec::rank(self : Prec) -> Int32 {
     Branch => 1
     Assignement => 2
     Select => 3
-    Comparison => 4
-    LogicalOr => 5
-    LogicalXor => 6
-    LogicalAnd => 7
-    Shift => 8
-    Addition => 9
-    Multiplication => 10
-    Cast => 11
-    UnaryPrefix => 12
-    UnaryPostfix => 13
-    CallAndFieldAccess => 14
-    Atom => 15
+    ShortOr => 4
+    ShortAnd => 5
+    Comparison => 6
+    LogicalOr => 7
+    LogicalXor => 8
+    LogicalAnd => 9
+    Shift => 10
+    Addition => 11
+    Multiplication => 12
+    Cast => 13
+    UnaryPrefix => 14
+    UnaryPostfix => 15
+    CallAndFieldAccess => 16
+    Atom => 17
   }
 }
 
@@ -166,8 +171,7 @@ fn[Info] Ctx::casttype(self : Ctx[Info], ty : @ast.CastType) -> Unit {
       self.punct(if nullable { "&?" } else { "&" })
       self.functype(sign)
     }
-    Signed(typ~, signage~, strict~) =>
-      self.typ(@ast.format_signed_type(typ, signage, strict))
+    Signed(typ~, signage~) => self.typ(@ast.format_signed_type(typ, signage))
     // Printed by the `Cast` case itself: the ascription is the parenthesized
     // `(e : t)` form, not an `as`.
     Ascribed(_) => abort("an ascription is printed by its Cast")

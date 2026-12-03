@@ -220,10 +220,7 @@ fn Lowering::cast(
     Named(n) =>
       match signed_cast(n) {
         Some((nt, signage)) =>
-          return @ast.build(
-            Cast(value, Signed(typ=nt, signage~, strict=false)),
-            at,
-          )
+          return @ast.build(Cast(value, Signed(typ=nt, signage~)), at)
         None => ()
       }
     _ => ()
@@ -237,7 +234,7 @@ fn Lowering::cast(
       I64 | U64 => I64
       _ => I32
     }
-    return @ast.build(Cast(value, Signed(typ=nt, signage~, strict=false)), at)
+    return @ast.build(Cast(value, Signed(typ=nt, signage~)), at)
   }
   @ast.build(Cast(value, Value(self.valtype(t, sp))), at)
 }

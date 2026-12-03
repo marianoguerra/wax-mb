@@ -33,6 +33,7 @@ pub(all) enum MemberReceiver {
 pub(all) enum MethodResult {
   Same
   Reinterpret
+  Fixed(String)
 }
 
 #derive(Eq, @debug.Debug)

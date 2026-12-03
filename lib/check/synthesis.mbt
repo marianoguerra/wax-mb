@@ -57,7 +57,7 @@ pub fn Checker::expression(
         None => self.block_expression_fallback(i, label, typ, block, loop_=true)
       }
     }
-    If(label~, typ~, cond~, if_block~, else_block~) => {
+    If(label~, typ~, cond~, if_block~, else_block~, ..) => {
       let cond_ = self.expression(cond)
       check_subtype(
         self.ctx.type_context.subtyping_info(),
@@ -231,6 +231,7 @@ fn Checker::if_inference(
         cond~,
         if_block={ desc: then_, info: if_block.info, },
         else_block=Some({ desc: else_, info: eb.info, }),
+        logical=logical_of(i),
       )
     }
   })
@@ -437,6 +438,7 @@ fn Checker::if_expression_fallback(
       cond~,
       if_block={ desc: then_, info: if_block.info, },
       else_block=else_,
+      logical=logical_of(i),
     ),
     info: annotate(results, i.info),
     hints: i.hints,
@@ -606,7 +608,16 @@ fn Checker::block_contents_flat(
     } else {
       let c = self.with_holes(s, () => self.statement(s))
       lost_control = self.ops.stack is Unreachable
-      self.ops.push_results(s.info, c.info.0)
+      // Only a value a later statement can take needs the check: a trailing
+      // one meets its consumer (the block's result, or the function's).
+      self.ops.push_results(
+        s.info,
+        if k == n - 1 {
+          c.info.0
+        } else {
+          self.statement_results(s, c)
+        },
+      )
       out.push(c)
     }
     if self.ctx.warn_unused && reachable_before && lost_control && k + 1 < n {
@@ -678,4 +689,40 @@ fn diverging_statement(
     }
   }
   at
+}
+
+///|
+/// The `&&` / `||` marker of an `if`, carried through typing untouched: only
+/// the printer reads it.
+fn[I] logical_of(i : @ast.Instr[I]) -> @ast.Logical? {
+  match i.desc {
+    If(logical~, ..) => logical
+    _ => None
+  }
+}
+
+///|
+/// The results a non-trailing statement leaves on the stack, with a narrow
+/// read (`m.load8(p);`, left for a later hole to take) reported: like a bound
+/// one, it must say whether it is signed where it is made, since the stack
+/// carries no `i8`/`i16` value. It is replaced by an `Error` poison so the
+/// hole that takes it does not report it again.
+fn Checker::statement_results(
+  self : Checker,
+  source : @ast.Instr[@basic.Location],
+  typed : @ast.Instr[@typing_env.InferredAnnotation],
+) -> Array[@infer.Cell[@infer.InferredType]] {
+  typed.info.0.map(ty => {
+    match ty.get() {
+      Int8 | Int16 => {
+        narrow_read_needs_signedness(
+          self.ctx.diagnostics,
+          typed.info.1,
+          is_atomic=atomic_narrow_load_width(self.ctx, source) is Some(_),
+        )
+        @infer.Cell::make(@infer.InferredType::Error)
+      }
+      _ => ty
+    }
+  })
 }

@@ -12,51 +12,51 @@ fn drop_() {
 // comparison: yields i32 whatever the operands' width
 #[export]
 fn cmp() -> i32 {
-    (4096 >>u 40) as i64 == 0;
+    (4096 >>u 40 : i64) == 0;
 }
 // eqz: i64 operand, i32 result
 #[export]
 fn eqz() -> i32 {
-    !((4096 >>u 40) as i64);
+    !(4096 >>u 40 : i64);
 }
 // wrap: the surface `as i32` carries the result width, not the source's
 #[export]
 fn wrap() -> i32 {
-    (1 << 40) as i64 as i32;
+    (1 << 40 : i64) as i32;
 }
 // a truncation's source float width
 #[export]
 fn trunc_src() -> i64 {
-    1.5 as f32 as i64_u_strict;
+    (1.5 : f32).trunc_i64_u();
 }
 // a conversion's source integer width
 #[export]
 fn convert_src() -> f32 {
-    8 as i64 as f32_s;
+    (8 : i64) as f32_s;
 }
 // a narrow i64 store: the method name carries only the access width
 #[export]
 fn narrow_store() {
-    m.store8(0, (4096 >>u 40) as i64);
+    m.store8(0, (4096 >>u 40 : i64));
 }
 // a select arm (the `?:` surface carries no result type)
 #[export]
 fn select_arm(x: i32) -> i32 {
-    (x?4096 >>u 40:1) as i64 as i32;
+    (x ? 4096 >>u 40 : 1) as i64 as i32;
 }
 // a method-form op whose width is baked into the receiver
 #[export]
 fn rotl() -> i32 {
-    !((4096).rotl(40) as i64);
+    !((4096).rotl(40) : i64);
 }
 #[export]
 fn f32_method() -> i32 {
-    (2).sqrt() as f32 as i32_u_strict;
+    ((2).sqrt() : f32).trunc_i32_u();
 }
 // a value an unconditional branch leaves stranded
 #[export]
 fn br_leftover() -> i32 'l: {
-    (4096 >>u 40) as i64;
+    (4096 >>u 40 : i64);
     br 'l 1;
 }
 // a value stranded past a CONDITIONAL branch (no consumer, no push_poly)
@@ -98,8 +98,8 @@ fn blocked_receiver() -> f32 {
 fn dead() -> i32 {
     unreachable;
     _: i64 = 1 /u 0;
-    _ = (_ >>u _) as i64;
-    _ = (_ %u (_?_:_)) as i64;
+    _ = (_ >>u _ : i64);
+    _ = (_ %u (_ ? _ : _) : i64);
     _ = (_ as i64).clz();
     _ = (_ as f32).sqrt();
     0;

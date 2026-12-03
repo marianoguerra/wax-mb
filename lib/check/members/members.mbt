@@ -28,6 +28,8 @@ pub(all) enum MethodResult {
   /// The equal-width opposite numeric family -- i32 <-> f32, i64 <-> f64 --
   /// as `from_bits` and `to_bits` reinterpret.
   Reinterpret
+  /// A fixed type whatever the receiver, as `trunc_i32_s` returns an `i32`.
+  Fixed(String)
 }
 
 ///|
@@ -72,6 +74,10 @@ pub let float_methods : Array[ValueMethod] = [
   meth("nearest"),
   meth("sqrt"),
   meth("to_bits", result=Reinterpret),
+  meth("trunc_i32_s", result=Fixed("i32")),
+  meth("trunc_i32_u", result=Fixed("i32")),
+  meth("trunc_i64_s", result=Fixed("i64")),
+  meth("trunc_i64_u", result=Fixed("i64")),
   meth("min", binary=true),
   meth("max", binary=true),
   meth("copysign", binary=true),

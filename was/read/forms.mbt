@@ -261,6 +261,7 @@ fn Reader::if_form(
         Some(b) => Some(self.blk(b, p.span))
         None => None
       },
+      logical=None,
     ),
     p.span,
   )

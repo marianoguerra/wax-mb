@@ -14,7 +14,7 @@ import "m" {
 }
 #[export = "f"]
 fn f(c: i32, a: n, b: n, x: r) {
-    let s = c?a:b;
+    let s = c ? a : b;
     let t =
         if c {
             a;
@@ -29,5 +29,5 @@ fn f(c: i32, a: n, b: n, x: r) {
             b;
         };
     let v = x as r;
-    let z = c?x:getr();
+    let z = c ? x : getr();
 }

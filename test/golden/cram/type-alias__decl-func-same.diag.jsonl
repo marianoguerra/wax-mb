@@ -1,0 +1,1 @@
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-func-same.wax","startLine":2,"startColumn":3,"endLine":2,"endColumn":4,"startOffset":70,"endOffset":71,"message":"The function 'j' is never used.","warning":"unused-field","hint":null,"related":[]}

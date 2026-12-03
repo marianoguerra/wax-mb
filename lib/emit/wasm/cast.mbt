@@ -13,9 +13,8 @@
 //     is worth emitting nothing for rather than an identity instruction.
 //
 // The float-to-integer direction has two forms the syntax spells differently:
-// `as i32_s` saturates and `as i32_s_strict` traps. They are different
-// instructions, and picking the wrong one is a module that silently computes
-// something else at the edges.
+// the cast `as i32_s` saturates and the method `f.trunc_i32_s()` traps. They
+// are different instructions, and only the saturating one is lowered here.
 
 ///|
 /// The instruction a numeric conversion becomes, or `None` when the pair has no
@@ -60,39 +59,31 @@ fn signed_cast(
   from : @wasm_types.ValType[Int32],
   to : @ast.NumType,
   signage : @wasm_types.Signage,
-  strict : Bool,
 ) -> Array[@wasm_bin.Instruction]? {
-  match (from, to, signage, strict) {
-    (F32, I32, Signed, true) => Some([I32TruncF32S])
-    (F32, I32, Unsigned, true) => Some([I32TruncF32U])
-    (F64, I32, Signed, true) => Some([I32TruncF64S])
-    (F64, I32, Unsigned, true) => Some([I32TruncF64U])
-    (F32, I64, Signed, true) => Some([I64TruncF32S])
-    (F32, I64, Unsigned, true) => Some([I64TruncF32U])
-    (F64, I64, Signed, true) => Some([I64TruncF64S])
-    (F64, I64, Unsigned, true) => Some([I64TruncF64U])
-    (F32, I32, Signed, false) => Some([I32TruncSatF32S])
-    (F32, I32, Unsigned, false) => Some([I32TruncSatF32U])
-    (F64, I32, Signed, false) => Some([I32TruncSatF64S])
-    (F64, I32, Unsigned, false) => Some([I32TruncSatF64U])
-    (F32, I64, Signed, false) => Some([I64TruncSatF32S])
-    (F32, I64, Unsigned, false) => Some([I64TruncSatF32U])
-    (F64, I64, Signed, false) => Some([I64TruncSatF64S])
-    (F64, I64, Unsigned, false) => Some([I64TruncSatF64U])
+  match (from, to, signage) {
+    // Saturating; the trapping `trunc` is the `trunc_i32_s()` method family.
+    (F32, I32, Signed) => Some([I32TruncSatF32S])
+    (F32, I32, Unsigned) => Some([I32TruncSatF32U])
+    (F64, I32, Signed) => Some([I32TruncSatF64S])
+    (F64, I32, Unsigned) => Some([I32TruncSatF64U])
+    (F32, I64, Signed) => Some([I64TruncSatF32S])
+    (F32, I64, Unsigned) => Some([I64TruncSatF32U])
+    (F64, I64, Signed) => Some([I64TruncSatF64S])
+    (F64, I64, Unsigned) => Some([I64TruncSatF64U])
     // An integer widened with its signedness written out.
-    (I32, I64, Signed, _) => Some([I64ExtendI32S])
-    (I32, I64, Unsigned, _) => Some([I64ExtendI32U])
+    (I32, I64, Signed) => Some([I64ExtendI32S])
+    (I32, I64, Unsigned) => Some([I64ExtendI32U])
     // An integer converted to a float with its signedness written out.
-    (I32, F32, Signed, _) => Some([F32ConvertI32S])
-    (I32, F32, Unsigned, _) => Some([F32ConvertI32U])
-    (I32, F64, Signed, _) => Some([F64ConvertI32S])
-    (I32, F64, Unsigned, _) => Some([F64ConvertI32U])
-    (I64, F32, Signed, _) => Some([F32ConvertI64S])
-    (I64, F32, Unsigned, _) => Some([F32ConvertI64U])
-    (I64, F64, Signed, _) => Some([F64ConvertI64S])
-    (I64, F64, Unsigned, _) => Some([F64ConvertI64U])
+    (I32, F32, Signed) => Some([F32ConvertI32S])
+    (I32, F32, Unsigned) => Some([F32ConvertI32U])
+    (I32, F64, Signed) => Some([F64ConvertI32S])
+    (I32, F64, Unsigned) => Some([F64ConvertI32U])
+    (I64, F32, Signed) => Some([F32ConvertI64S])
+    (I64, F32, Unsigned) => Some([F32ConvertI64U])
+    (I64, F64, Signed) => Some([F64ConvertI64S])
+    (I64, F64, Unsigned) => Some([F64ConvertI64U])
     // A narrowing needs no sign: the bits are simply dropped.
-    (I64, I32, _, _) => Some([I32WrapI64])
+    (I64, I32, _) => Some([I32WrapI64])
     _ => None
   }
 }
@@ -123,11 +114,11 @@ fn cast_prologue(
       from
     }
     // `r as i64_s/u`: the same, and then the i32 it yields is widened.
-    (Ref({ typ: I31, .. }), Signed(typ=I64, signage~, ..)) => {
+    (Ref({ typ: I31, .. }), Signed(typ=I64, signage~)) => {
       out.push(i31_get(signage))
       I32
     }
-    (Ref(_), Signed(typ=I64, signage~, ..)) => {
+    (Ref(_), Signed(typ=I64, signage~)) => {
       out.push(RefCast(i31ref))
       out.push(i31_get(signage))
       I32
@@ -199,7 +190,7 @@ fn Lowering::cast_instruction(
     // A type ascription is a static assertion: no instruction.
     (_, Ascribed(_)) => ()
     (I32, Value(Ref({ typ: I31, .. }))) => out.push(RefI31)
-    (Ref(_), Signed(typ=I32, signage~, ..)) => out.push(i31_get(signage))
+    (Ref(_), Signed(typ=I32, signage~)) => out.push(i31_get(signage))
     (
       Ref(
         {
@@ -222,7 +213,7 @@ fn Lowering::cast_instruction(
     (I64, Value(I32)) => out.push(I32WrapI64)
     (F64, Value(F32)) => out.push(F32DemoteF64)
     (F32, Value(F64)) => out.push(F64PromoteF32)
-    (I32, Signed(typ=I64, signage~, ..)) =>
+    (I32, Signed(typ=I64, signage~)) =>
       out.push(
         match signage {
           Signed => I64ExtendI32S
@@ -237,8 +228,8 @@ fn Lowering::cast_instruction(
       }
       out.push(RefCast(r))
     }
-    (_, Signed(typ~, signage~, strict~)) => {
-      guard signed_cast(from, typ, signage, strict) is Some(instrs) else {
+    (_, Signed(typ~, signage~)) => {
+      guard signed_cast(from, typ, signage) is Some(instrs) else {
         raise NotLowered("signed cast between these types", loc)
       }
       for x in instrs {

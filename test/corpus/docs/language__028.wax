@@ -1,9 +1,4 @@
-x as i32        // Wrap i64 to i32
-x as i64_s      // Sign-extend i32 to i64
-x as i64_u      // Zero-extend i32 to i64
-x as f32        // Demote f64 to f32
-x as f64        // Promote f32 to f64
-x as i32_s      // Truncate float to signed int
-x as f32_s      // Convert signed int to float
-x.to_bits()     // Reinterpret float as int
-x.from_bits()   // Reinterpret int as float
+i64::add128(a_lo, a_hi, b_lo, b_hi)   // 128-bit add, returns (lo, hi)
+i64::sub128(a_lo, a_hi, b_lo, b_hi)   // 128-bit subtract
+i64::mul_wide_s(a, b)                 // signed 64×64 → 128-bit product
+i64::mul_wide_u(a, b)                 // unsigned 64×64 → 128-bit product

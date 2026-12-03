@@ -30,6 +30,7 @@ pub(all) enum Token {
   DOT
   DOTDOT
   BANG
+  TILDE
   PLUS
   PLUSPLUS
   PLUSEQUAL
@@ -48,8 +49,10 @@ pub(all) enum Token {
   PERCENTU
   PERCENTUEQUAL
   AMPERSAND
+  AMPERSANDAMPERSAND
   AMPERSANDEQUAL
   PIPE
+  PIPEPIPE
   PIPEEQUAL
   CARET
   CARETEQUAL
@@ -159,6 +162,7 @@ pub fn Token::kind(self : Token) -> TokenKind {
     DOT => TK_DOT
     DOTDOT => TK_DOTDOT
     BANG => TK_BANG
+    TILDE => TK_TILDE
     PLUS => TK_PLUS
     PLUSPLUS => TK_PLUSPLUS
     PLUSEQUAL => TK_PLUSEQUAL
@@ -177,8 +181,10 @@ pub fn Token::kind(self : Token) -> TokenKind {
     PERCENTU => TK_PERCENTU
     PERCENTUEQUAL => TK_PERCENTUEQUAL
     AMPERSAND => TK_AMPERSAND
+    AMPERSANDAMPERSAND => TK_AMPERSANDAMPERSAND
     AMPERSANDEQUAL => TK_AMPERSANDEQUAL
     PIPE => TK_PIPE
+    PIPEPIPE => TK_PIPEPIPE
     PIPEEQUAL => TK_PIPEEQUAL
     CARET => TK_CARET
     CARETEQUAL => TK_CARETEQUAL
@@ -284,6 +290,7 @@ pub(all) enum TokenKind {
   TK_DOT
   TK_DOTDOT
   TK_BANG
+  TK_TILDE
   TK_PLUS
   TK_PLUSPLUS
   TK_PLUSEQUAL
@@ -302,8 +309,10 @@ pub(all) enum TokenKind {
   TK_PERCENTU
   TK_PERCENTUEQUAL
   TK_AMPERSAND
+  TK_AMPERSANDAMPERSAND
   TK_AMPERSANDEQUAL
   TK_PIPE
+  TK_PIPEPIPE
   TK_PIPEEQUAL
   TK_CARET
   TK_CARETEQUAL
@@ -430,6 +439,7 @@ pub impl Show for TokenKind with fn output(self, logger) {
       TK_DOT => "\".\""
       TK_DOTDOT => "\"..\""
       TK_BANG => "\"!\""
+      TK_TILDE => "\"~\""
       TK_PLUS => "\"+\""
       TK_PLUSPLUS => "\"++\""
       TK_PLUSEQUAL => "\"+=\""
@@ -448,8 +458,10 @@ pub impl Show for TokenKind with fn output(self, logger) {
       TK_PERCENTU => "\"%u\""
       TK_PERCENTUEQUAL => "\"%u=\""
       TK_AMPERSAND => "\"&\""
+      TK_AMPERSANDAMPERSAND => "\"&&\""
       TK_AMPERSANDEQUAL => "\"&=\""
       TK_PIPE => "\"|\""
+      TK_PIPEPIPE => "\"||\""
       TK_PIPEEQUAL => "\"|=\""
       TK_CARET => "\"^\""
       TK_CARETEQUAL => "\"^=\""
@@ -561,6 +573,7 @@ pub impl Debug for TokenKind with fn to_repr(self) {
     TK_DOT => Repr(".")
     TK_DOTDOT => Repr("..")
     TK_BANG => Repr("!")
+    TK_TILDE => Repr("~")
     TK_PLUS => Repr("+")
     TK_PLUSPLUS => Repr("++")
     TK_PLUSEQUAL => Repr("+=")
@@ -579,8 +592,10 @@ pub impl Debug for TokenKind with fn to_repr(self) {
     TK_PERCENTU => Repr("%u")
     TK_PERCENTUEQUAL => Repr("%u=")
     TK_AMPERSAND => Repr("&")
+    TK_AMPERSANDAMPERSAND => Repr("&&")
     TK_AMPERSANDEQUAL => Repr("&=")
     TK_PIPE => Repr("|")
+    TK_PIPEPIPE => Repr("||")
     TK_PIPEEQUAL => Repr("|=")
     TK_CARET => Repr("^")
     TK_CARETEQUAL => Repr("^=")

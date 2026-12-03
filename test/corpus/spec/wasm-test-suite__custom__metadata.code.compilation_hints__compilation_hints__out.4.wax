@@ -1,0 +1,13 @@
+type ft = fn() -> i32;
+fn a() -> i32 {
+    0;
+}
+fn b() -> i32 {
+    1;
+}
+#[export]
+fn f() -> i32 {
+    (t[0] as &?ft)();
+}
+table t: &?func [2, 2];
+elem e: &func @ t [0] = [a, b];

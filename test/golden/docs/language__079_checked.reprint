@@ -1,1 +1,8 @@
-type point = { x: i32, y: i32 }; type mutable_point = { x: mut i32, y: mut i32 };
+type point = { x: i32, y: i32 };
+
+fn get_x(p: &?point) -> i32 {
+    if !p {
+        return 0;
+    }
+    p.x;
+}

@@ -1,0 +1,165 @@
+#![feature = "custom-descriptors"]
+rec {
+    type a = open descriptor b { };
+    type b = open describes a { };
+    type c: a = open descriptor d { };
+    type d: b = open describes c { };
+    type e = { };
+}
+rec {
+    type s = open descriptor s' { };
+    type s' = open describes s descriptor s'' { };
+    type s'' = open describes s' { };
+}
+type t = fn(&?a, &?b) -> &?a;
+type t_2 = fn(&?a, &?!b) -> &?!a;
+type t_3 = fn(&?i31, &?b) -> &?a;
+type t_4 = fn(&?i31, &?!b) -> &?!a;
+type t_5 = fn(&?e, &?b) -> &?a;
+type t_6 = fn(&?e, &?!b) -> &?!a;
+type t_7 = fn(&?!e, &?b) -> &?a;
+type t_8 = fn(&?!e, &?!b) -> &?!a;
+type t_9 = fn(&?c, &?b) -> &?a;
+type t_10 = fn(&?c, &?!b) -> &?!a;
+type t_11 = fn(&?!c, &?b) -> &?a;
+type t_12 = fn(&?!c, &?!b) -> &?!a;
+type t_13 = fn(&?a, &?d) -> &?c;
+type t_14 = fn(&?a, &?!d) -> &?!c;
+type t_15 = fn(&?!a, &?d) -> &?c;
+type t_16 = fn(&?!a, &?!d) -> &?!c;
+type t_17 = fn(&?b) -> &?a;
+type t_18 = fn(&?!b) -> &?!a;
+type t_19 = fn(&?any, &?s'') -> &?s';
+type t_20 = fn(&?any, &?!s'') -> &?!s';
+fn f(x: &?a, x_2: &?b) -> &?a 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_2(x: &?a, x_2: &?!b) -> &?!a 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_3(x: &?i31, x_2: &?b) -> &?a 'l: {
+    do &i31 {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_4(x: &?i31, x_2: &?!b) -> &?!a 'l: {
+    do &i31 {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_5(x: &?e, x_2: &?b) -> &?a 'l: {
+    do &e {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_6(x: &?e, x_2: &?!b) -> &?!a 'l: {
+    do &e {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_7(x: &?!e, x_2: &?b) -> &?a 'l: {
+    do &!e {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_8(x: &?!e, x_2: &?!b) -> &?!a 'l: {
+    do &!e {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_9(x: &?c, x_2: &?b) -> &?a 'l: {
+    do &c {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+}
+fn f_10(x: &?c, x_2: &?!b) -> &?!a 'l: {
+    do &c {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_11(x: &?!c, x_2: &?b) -> &?a 'l: {
+    do &!c {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+}
+fn f_12(x: &?!c, x_2: &?!b) -> &?!a 'l: {
+    do &!c {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_13(x: &?a, x_2: &?d) -> &?c 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_14(x: &?a, x_2: &?!d) -> &?!c 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_15(x: &?!a, x_2: &?d) -> &?c 'l: {
+    do &!a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_16(x: &?!a, x_2: &?!d) -> &?!c 'l: {
+    do &!a {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_17(x: &?b) -> &?a 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x) (null : &?none);
+    }
+    unreachable;
+}
+fn f_18(x: &?!b) -> &?!a 'l: {
+    do &a {
+        br_on_cast 'l ?descriptor(x) (null : &?none);
+    }
+    unreachable;
+}
+fn f_19(x: &?b) -> &?a 'l: {
+    do &any {
+        unreachable;
+        br_on_cast 'l ?descriptor(x) _;
+    }
+    unreachable;
+}
+fn f_20(x: &?!b) -> &?!a 'l: {
+    do &any {
+        unreachable;
+        br_on_cast 'l ?descriptor(x) _;
+    }
+    unreachable;
+}
+fn f_21(x: &?any, x_2: &?s'') -> &?s' 'l: {
+    do &any {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}
+fn f_22(x: &?any, x_2: &?!s'') -> &?!s' 'l: {
+    do &any {
+        br_on_cast 'l ?descriptor(x_2) x;
+    }
+    unreachable;
+}

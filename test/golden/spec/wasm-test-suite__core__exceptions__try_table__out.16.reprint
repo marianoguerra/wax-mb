@@ -1,0 +1,22 @@
+type t = fn() -> i32;
+#[export = "as-br-target"]
+fn f() -> i32 {
+    do {
+        'l: try {
+            br 'l;
+            unreachable;
+        } catch []
+        return 111;
+    }
+    222;
+}
+#[export = "as-value-provider"]
+fn f_2() -> i32 {
+    do {
+        return
+            'l: try {
+                br 'l 333;
+            } catch [];
+    }
+    unreachable;
+}

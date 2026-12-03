@@ -65,11 +65,26 @@ pub struct Operands {
   /// code. Its type is whatever its use defaults it to, so a hole holding one
   /// picks no operation's form (`record_configuration_forms`).
   polymorphic_values : Array[@infer.Cell[@infer.InferredType]]
+  /// Where an arm of a `match` or `try` that is not the last one ends, with
+  /// the arm it runs on into: the module context's `arm_exits`, shared, so a
+  /// stack error there is reported as being about the value the arm leaves.
+  arm_exits : Map[(Int32, Int32), @basic.Location]
 }
 
 ///|
-pub fn Operands::new() -> Operands {
-  { stack: Empty, polymorphic_values: [], }
+pub fn Operands::new(
+  arm_exits~ : Map[(Int32, Int32), @basic.Location] = Map([]),
+) -> Operands {
+  { stack: Empty, polymorphic_values: [], arm_exits, }
+}
+
+///|
+/// The arm that the arm ending at `loc` runs on into, if `loc` is such an end.
+fn arm_exit(
+  arm_exits : Map[(Int32, Int32), @basic.Location],
+  loc : @basic.Location,
+) -> @basic.Location? {
+  arm_exits.get((loc.start.cnum, loc.end.cnum))
 }
 
 ///|
@@ -170,6 +185,9 @@ pub fn Operands::pop(
         _ => {
           if !subtype(info, ty_, ty) {
             match loc_opt {
+              Some(loc) if kind is Output &&
+                arm_exit(self.arm_exits, loc) is Some(next) =>
+                arm_exit_mismatch(diagnostics, loc, next, ty_, ty)
               Some(loc) => expression_type_mismatch(diagnostics, loc, ty_, ty)
               None => type_mismatch(diagnostics, location, current, ty_, ty)
             }
@@ -178,19 +196,24 @@ pub fn Operands::pop(
         }
       }
     Empty => {
-      short_stack(
-        diagnostics,
-        kind,
-        // The caret goes where the missing value should have been: before the
-        // instruction for an argument, after it for a result.
-        match kind {
-          Input => loc_first_char(location)
-          Holes => location
-          Output => loc_last_char(location)
-        },
-        expected - current - 1,
-        expected,
-      )
+      match (kind, arm_exit(self.arm_exits, loc_last_char(location))) {
+        (Output, Some(next)) =>
+          arm_exit_missing(diagnostics, loc_last_char(location), next, expected)
+        _ =>
+          short_stack(
+            diagnostics,
+            kind,
+            // The caret goes where the missing value should have been: before
+            // the instruction for an argument, after it for a result.
+            match kind {
+              Input => loc_first_char(location)
+              Holes => location
+              Output => loc_last_char(location)
+            },
+            expected - current - 1,
+            expected,
+          )
+      }
       // As in `pop_any`: an underflow poisons, so one missing value is reported
       // once and not once per remaining pop.
       self.stack = Poisoned
@@ -321,10 +344,15 @@ pub fn report_leftovers(
   diagnostics : @diagnostic.Context,
   location : @basic.Location,
   render : (Stack) -> String,
+  arm_exits~ : Map[(Int32, Int32), @basic.Location] = Map([]),
 ) -> Unit {
   guard st is Cons(_, _, _) else { return }
   let (locs, has_error) = leftovers(st)
   if has_error {
+    return
+  }
+  if locs is [only] && arm_exit(arm_exits, only) is Some(next) {
+    arm_exit_leftover(diagnostics, only, next)
     return
   }
   if locs.is_empty() {

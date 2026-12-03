@@ -175,7 +175,13 @@ pub fn infer_result(
   cs : @infer.Collecting,
   lub : ValLub,
 ) -> @infer.Cell[@infer.InferredType]? {
-  join_collected(ctx.diagnostics, location, cs.collected, lub)
+  join_collected(
+    ctx.diagnostics,
+    location,
+    cs.collected,
+    lub,
+    arm_exit=ctx.arm_exits.contains((location.start.cnum, location.end.cnum)),
+  )
 }
 
 ///|

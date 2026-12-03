@@ -1,0 +1,11 @@
+type t = fn(i32) -> i32;
+type t_2 = fn() -> i32;
+#[export]
+fn grow(x: i32) -> i32 {
+    m.grow(x);
+}
+#[export]
+fn size() -> i32 {
+    m.size();
+}
+memory m: i32 [1];

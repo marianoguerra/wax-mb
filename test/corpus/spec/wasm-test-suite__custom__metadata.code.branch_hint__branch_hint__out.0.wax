@@ -1,0 +1,66 @@
+type t = fn(i32);
+type t_2 = fn();
+type t_3 = fn(i32, i32) -> i32;
+fn dummy() {}
+fn test1(x: i32) {
+    let x_2: i32;
+    #[unlikely]
+    if x_2 == x {
+        return;
+    }
+    return;
+}
+fn test2(x: i32) {
+    let x_2: i32;
+    #[likely]
+    if x_2 == x {
+        return;
+    }
+    return;
+}
+#[export]
+fn nested(x: i32, x_2: i32) -> i32 {
+    #[unlikely]
+    if x {
+        if x_2 {
+            dummy();
+            do {}
+            nop;
+        }
+        if x_2 {
+        } else {
+            dummy();
+            do {}
+            nop;
+        }
+        #[likely]
+        if x_2 {
+            dummy();
+            9;
+        } else {
+            dummy();
+            10;
+        }
+    } else {
+        if x_2 {
+            dummy();
+            do {}
+            nop;
+        }
+        #[unlikely]
+        if x_2 {
+        } else {
+            dummy();
+            do {}
+            nop;
+        }
+        if x_2 {
+            dummy();
+            10;
+        } else {
+            dummy();
+            11;
+        }
+    }
+}
+memory m: i32 [1, 1];

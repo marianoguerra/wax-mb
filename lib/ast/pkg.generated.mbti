@@ -11,7 +11,7 @@ import {
 // Values
 pub fn build(InstrDesc[@basic.Location], @basic.Location) -> Instr[@basic.Location]
 
-pub fn format_signed_type(NumType, @types.Signage, Bool) -> String
+pub fn format_signed_type(NumType, @types.Signage) -> String
 
 pub fn heaptype_json(@types.HeapType[Ident]) -> @json.Json
 
@@ -19,9 +19,11 @@ pub fn import_name(ImportDecl) -> @basic.Annotated[Bytes, @basic.Location]
 
 pub fn is_splice_field(@basic.Annotated[(Ident, @types.MutType[@types.StorageType[Ident]]), @basic.Location]) -> Bool
 
+pub fn[I] logical_shape(Logical, Instr[I]) -> (Instr[I], Instr[I])?
+
 pub fn[I] lower_dispatch(I, index~ : Instr[I], cases~ : Array[Ident], default~ : Ident, arms~ : Array[(Ident, @basic.Annotated[Array[Instr[I]], @basic.Location])]) -> Array[Instr[I]]
 
-pub fn[I] lower_match(I, labels~ : Array[Ident], scrutinee~ : Instr[I], arms~ : Array[(MatchPattern, @basic.Annotated[Array[Instr[I]], @basic.Location])], default~ : @basic.Annotated[Array[Instr[I]], @basic.Location]) -> Array[Instr[I]]
+pub fn[I] lower_match(I, labels~ : Array[Ident], scrutinee~ : Instr[I], arms~ : Array[(MatchPattern, @basic.Annotated[Array[Instr[I]], @basic.Location])], default~ : @basic.Annotated[Array[Instr[I]], @basic.Location], arm_info? : ((@basic.Location) -> I)?) -> Array[Instr[I]]
 
 pub fn[I] lower_trycatch(I, join~ : Ident, arm_labels~ : Array[Ident], typ~ : FuncType, block~ : @basic.Annotated[Array[Instr[I]], @basic.Location], arms~ : Array[TryCatchArm[I]]) -> Instr[I]
 
@@ -76,7 +78,7 @@ pub(all) enum BinOp {
 pub(all) enum CastType {
   Value(@types.ValType[Ident])
   Func(nullable~ : Bool, sign~ : FuncType)
-  Signed(typ~ : NumType, signage~ : @types.Signage, strict~ : Bool)
+  Signed(typ~ : NumType, signage~ : @types.Signage)
   Ascribed(@types.ValType[Ident])
 }
 
@@ -177,7 +179,7 @@ pub(all) enum InstrDesc[Info] {
   Block(label~ : Ident?, typ~ : FuncType, block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location])
   Loop(label~ : Ident?, typ~ : FuncType, block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location])
   While(label~ : Ident?, cond~ : Instr[Info], step~ : Instr[Info]?, block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location])
-  If(label~ : Ident?, typ~ : FuncType, cond~ : Instr[Info], if_block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location], else_block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location]?)
+  If(label~ : Ident?, typ~ : FuncType, cond~ : Instr[Info], if_block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location], else_block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location]?, logical~ : Logical?)
   TryTable(label~ : Ident?, typ~ : FuncType, catches~ : Array[Catch], block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location])
   Try(label~ : Ident?, typ~ : FuncType, block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location], catches~ : Array[(Ident, @basic.Annotated[Array[Instr[Info]], @basic.Location])], catch_all~ : @basic.Annotated[Array[Instr[Info]], @basic.Location]?)
   TryCatch(label~ : Ident?, typ~ : FuncType, block~ : @basic.Annotated[Array[Instr[Info]], @basic.Location], arms~ : Array[TryCatchArm[Info]])
@@ -244,6 +246,12 @@ pub(all) enum InstrDesc[Info] {
 }
 pub fn[A, B] InstrDesc::map_desc(Self[A], instr~ : (Instr[A]) -> Instr[B], block~ : (Array[Instr[A]]) -> Array[Instr[B]]) -> Self[B]
 pub fn[Info] InstrDesc::to_json(Self[Info]) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Logical {
+  LogicalAnd
+  LogicalOr
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum MatchPattern {
@@ -313,6 +321,7 @@ pub(all) enum UnOp {
   Neg
   Pos
   Not
+  BitNot
 }
 
 // Type aliases

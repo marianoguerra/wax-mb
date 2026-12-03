@@ -28,7 +28,13 @@ fn[A] with_empty_stack(
   f : () -> A,
 ) -> A {
   let (result, inner) = ops.with_empty(f)
-  report_leftovers(inner, diagnostics, location, render_stack)
+  report_leftovers(
+    inner,
+    diagnostics,
+    location,
+    render_stack,
+    arm_exits=ops.arm_exits,
+  )
   result
 }
 

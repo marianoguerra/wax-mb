@@ -203,7 +203,22 @@ fn Ctx::instr_desc(
         let after = self.located_block_contents(block)
         self.close_block(after)
       })
-    If(label~, typ~, cond~, if_block~, else_block~) =>
+    If(..) if logical_view(i) is Some((op, a, b)) => {
+      let (symbol, left, right) = match op {
+        LogicalAnd => ("&&", Prec::ShortAnd, Prec::Comparison)
+        LogicalOr => ("||", Prec::ShortOr, Prec::ShortAnd)
+      }
+      // Laid out like a binary operator; the branch blocks and the constant
+      // have no text of their own.
+      self.p.box(indent=indent_level, () => {
+        self.instr(left, a)
+        self.space()
+        self.op(symbol)
+        self.p.string(" ")
+        self.instr(right, b)
+      })
+    }
+    If(label~, typ~, cond~, if_block~, else_block~, ..) =>
       self.p.hvbox(() => {
         self.p.box(() => {
           self.block_label(label)
@@ -521,16 +536,18 @@ fn Ctx::instr_desc(
     // -- misc ----------------------------------------------------------------
     Sequence(items) => self.paren_list(items, x => self.instr(Instruction, x))
     Select(c, a, b) =>
-      // No spaces around `?` and `:`: the separators are zero-width cuts, so a
-      // ternary prints as `x?1:2` when it fits and breaks AT the operators when
-      // it does not. Both branches print at Assignement, not at Select.
+      // Spaced like a binary operator: a break may come before `?` and `:`, a
+      // plain blank after them. Both branches print at Assignement, not at
+      // Select.
       self.p.box(indent=indent_level, () => {
         self.instr(Comparison, c)
-        self.cut()
+        self.space()
         self.op("?")
+        self.p.string(" ")
         self.instr(Assignement, a)
-        self.cut()
+        self.space()
         self.op(":")
+        self.p.string(" ")
         self.instr(Assignement, b)
       })
     On(v, handlers) =>
@@ -615,7 +632,12 @@ fn Ctx::instr_desc(
           self.p.indent(indent_level, () => {
             let last = catches.length() - 1
             for i, c in catches {
-              self.space()
+              // No space after the `[`: only between handlers.
+              if i == 0 {
+                self.cut()
+              } else {
+                self.space()
+              }
               self.p.box(() => {
                 // A `&` handler takes the exception reference as well as the
                 // payload; `_` is the catch-all.

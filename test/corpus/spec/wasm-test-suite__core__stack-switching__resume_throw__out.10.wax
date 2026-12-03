@@ -1,0 +1,14 @@
+type f = fn();
+type k = cont f;
+#[export]
+fn throw_null_ref() {
+    (null : &?k).resume_throw_ref(
+        'h: do {
+            try {
+                throw e0();
+            } catch [e0 & -> 'h]
+            unreachable;
+        },
+    );
+}
+tag e0: f ;

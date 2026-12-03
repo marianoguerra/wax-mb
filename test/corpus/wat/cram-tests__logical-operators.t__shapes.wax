@@ -1,0 +1,35 @@
+fn f(x: i32) -> i32 {
+    x;
+}
+#[export]
+fn and(x: i32, y: i32) -> i32 {
+    x && f(y);
+}
+#[export]
+fn or(x: i32, y: i32) -> i32 {
+    x || y;
+}
+#[export]
+fn consts(x: i32) -> i32 {
+    if x {
+        1;
+    } else {
+        0;
+    }
+}
+#[export]
+fn swapped(x: i32, y: i32) -> i32 {
+    if x {
+        0;
+    } else {
+        y;
+    }
+}
+#[export]
+fn wide(x: i32, y: i64) -> i64 {
+    if x {
+        y;
+    } else {
+        0;
+    }
+}

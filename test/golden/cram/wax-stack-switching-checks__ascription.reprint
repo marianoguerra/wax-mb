@@ -5,21 +5,21 @@ type k1: k0 = cont ft1;
 
 // upcast: the resume goes through the supertype signature (resume $k0)
 fn upcast(c: &k1, x: i32) -> i32 {
-    (c as &k0).resume(x);
+    (c : &k0).resume(x);
 }
 
 // identity ascription
 fn identity(c: &k0, x: i32) -> i32 {
-    (c as &k0).resume(x);
+    (c : &k0).resume(x);
 }
 
-// a null literal cast to a nullable continuation target (ref.null)
+// a null literal given a nullable continuation type (ref.null)
 fn nullc() -> &?k0 {
-    null as &?k0;
+    (null : &?k0);
 }
 
 // a stack-polymorphic operand: the ascription pins the type
 fn dead() {
     unreachable;
-    _ = _ as &?cont;
+    _ = (_ : &?cont);
 }

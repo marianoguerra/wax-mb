@@ -29,10 +29,9 @@
 /// storage or cast type is written: an alias `i8` of `i32` would read back as
 /// the packed `i8`.
 let reserved_type_names : Array[String] = [
-  "i32", "i64", "f32", "f64", "v128", "i8", "i16", "i32_s", "i32_u", "i32_s_strict",
-  "i32_u_strict", "i64_s", "i64_u", "i64_s_strict", "i64_u_strict", "f32_s", "f32_u",
-  "f64_s", "f64_u", "any", "array", "eq", "exn", "extern", "func", "i31", "nocont",
-  "noexn", "noextern", "nofunc", "none", "struct", "atomic",
+  "i32", "i64", "f32", "f64", "v128", "i8", "i16", "i32_s", "i32_u", "i64_s", "i64_u",
+  "f32_s", "f32_u", "f64_s", "f64_u", "any", "array", "eq", "exn", "extern", "func",
+  "i31", "nocont", "noexn", "noextern", "nofunc", "none", "struct", "atomic",
 ]
 
 ///|
@@ -160,34 +159,15 @@ fn expand_splices(
         splice_without_supertype(diagnostics, fields[0].info)
         None
       }
-      Some(sup) => {
-        // Consulting the supertype for its fields IS a use of it, recorded
-        // separately from the lookup -- which is deliberately non-reporting,
-        // since an unbound supertype is reported by `n_subtype` and saying it
-        // twice would be a second complaint about one mistake.
-        ctx.types.mark_reference(sup.name, ctx.types.current.val)
-        match ctx.types.find_no_mark(sup.name) {
-          None => None
-          Some((idx, parent)) => {
-            // An in-group member is a `Rec`, and takes its already-expanded
-            // form. A self or forward reference is reported as unbound by
-            // `n_subtype`, so it is skipped rather than reported here.
-            let parent = match idx {
-              Rec(j) => if j < i { Some(expanded[j].desc.1) } else { None }
-              // As written, so a field declared with an alias keeps it.
-              Def(_) => Some(as_written(ctx, sup.name, parent))
-            }
-            match parent {
-              Some({ typ: Struct(pf), .. }) => Some(pf)
-              Some(_) => {
-                splice_non_struct(diagnostics, sup.loc, sup.name)
-                None
-              }
-              None => None
-            }
+      Some(sup) =>
+        match supertype_definition(ctx, expanded, i, sup) {
+          Some({ typ: Struct(pf), .. }) => Some(pf)
+          Some(_) => {
+            splice_non_struct(diagnostics, sup.loc, sup.name)
+            None
           }
+          None => None
         }
-      }
     }
     let fields_ = match parent_fields {
       Some(pf) => {
@@ -205,6 +185,71 @@ fn expand_splices(
     expanded[i] = { ..elt, desc: (name, { ..sub, typ: Struct(fields_), }), }
   }
   expanded
+}
+
+///|
+/// The definition of `sup`, the supertype of the `i`th member of a rec group
+/// whose earlier members are in `expanded`.
+///
+/// An in-group member is a `Rec`, so its already-expanded form is used; a self
+/// or forward reference is reported as unbound by `n_subtype`, so it gives
+/// `None`, as does an unbound name. An outside definition is taken as written,
+/// aliases included, as the inherited fields are written as the parent writes
+/// them.
+///
+/// Consulting the supertype IS a use of it, recorded separately from the
+/// lookup -- which is deliberately non-reporting, since an unbound supertype
+/// is reported by `n_subtype` and saying it twice would be a second complaint
+/// about one mistake.
+fn supertype_definition(
+  ctx : @typing_env.TypeContext,
+  expanded : Array[
+    @basic.Annotated[(@ast.Ident, @ast.SubType), @basic.Location],
+  ],
+  i : Int32,
+  sup : @ast.Ident,
+) -> @ast.SubType? {
+  ctx.types.mark_reference(sup.name, ctx.types.current.val)
+  match ctx.types.find_no_mark(sup.name) {
+    None => None
+    Some((idx, parent)) =>
+      match idx {
+        Rec(j) => if j < i { Some(expanded[j].desc.1) } else { None }
+        Def(_) => Some(as_written(ctx, sup.name, parent))
+      }
+  }
+}
+
+///|
+/// A subtype's fields at the positions of its supertype's keep the names the
+/// supertype gives them: a field has one name across a type hierarchy, so an
+/// access `v.x` means the same field whatever the static type of `v`. Checked
+/// on the expanded group, where a `..` splice has inherited the names.
+fn check_inherited_field_names(
+  ctx : @typing_env.TypeContext,
+  diagnostics : @diagnostic.Context,
+  expanded : Array[
+    @basic.Annotated[(@ast.Ident, @ast.SubType), @basic.Location],
+  ],
+) -> Unit {
+  for i, elt in expanded {
+    let sub = elt.desc.1
+    guard sub.typ is Struct(fields) else { continue }
+    guard sub.supertype is Some(sup) else { continue }
+    guard supertype_definition(ctx, expanded, i, sup)
+      is Some({ typ: Struct(parent_fields), .. }) else {
+      continue
+    }
+    for k, parent_field in parent_fields {
+      if k < fields.length() {
+        let own = fields[k].desc.0
+        let inherited = parent_field.desc.0
+        if own.name != inherited.name {
+          renamed_field(diagnostics, own.loc, inherited, sup)
+        }
+      }
+    }
+  }
 }
 
 ///|
@@ -235,6 +280,7 @@ pub fn add_type(
   // Expanded before the group is resolved AND before the override below, so
   // both see the supertype's fields rather than the `..` sentinel.
   let group = expand_splices(ctx, diagnostics, group)
+  check_inherited_field_names(ctx, diagnostics, group)
   guard n_rectype(ctx, diagnostics, group) is Some(resolved) else {
     for elt in group {
       ctx.types.remove(elt.desc.0.name)

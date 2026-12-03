@@ -52,7 +52,7 @@ fn caml_md5_chan(ch: &eq, vlen: &eq) -> &eq {
         }
     } else {
         while len : (len -= read) {
-            read = caml_getblock(ch, buf, 0, len <=u 4096?len:4096);
+            read = caml_getblock(ch, buf, 0, len <=u 4096 ? len : 4096);
             if !read {
                 caml_raise_end_of_file();
             }
@@ -79,7 +79,7 @@ fn hh(a: i32, b: i32, c: i32, d: i32, x: i32, s: i32, t: i32) -> i32 {
 }
 
 fn ii(a: i32, b: i32, c: i32, d: i32, x: i32, s: i32, t: i32) -> i32 {
-    xx(c ^ (b | d ^ -1), a, b, x, s, t);
+    xx(c ^ (b | ~d), a, b, x, s, t);
 }
 
 fn get_32(s: &bytes, p: i32) -> i32 {

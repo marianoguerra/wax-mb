@@ -170,7 +170,7 @@ fn Out::stmt(
       )
       self.body(block)
     }
-    If(label~, typ~, cond~, if_block~, else_block~) => {
+    If(label~, typ~, cond~, if_block~, else_block~, ..) => {
       self.line(
         prefix +
         "if" +

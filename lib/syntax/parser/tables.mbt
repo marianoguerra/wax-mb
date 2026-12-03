@@ -35,32 +35,27 @@ let valtype_tbl : Map[String, @wasm_types.ValType[Ident]] = {
 }
 
 ///|
-/// Cast types that state a signedness, e.g. `i32_s`, `f64_u`, `i64_s_strict`.
+/// Cast types that state a signedness, e.g. `i32_s`, `f64_u`.
 ///
 /// Built from the same `format_signed_type` the printer uses, so the accepted
-/// spellings and the emitted ones cannot drift apart. `strict` (the trapping
-/// form) exists only for the integer targets: a float target never traps.
+/// spellings and the emitted ones cannot drift apart.
 let casttype_tbl : Map[String, @ast.CastType] = build_casttype_tbl()
 
 ///|
 fn build_casttype_tbl() -> Map[String, @ast.CastType] {
   let m : Map[String, @ast.CastType] = Map([])
-  fn add(t : @ast.NumType, s : @wasm_types.Signage, strict : Bool) -> Unit {
-    m[@ast.format_signed_type(t, s, strict)] = Signed(typ=t, signage=s, strict~)
+  fn add(t : @ast.NumType, s : @wasm_types.Signage) -> Unit {
+    m[@ast.format_signed_type(t, s)] = Signed(typ=t, signage=s)
   }
 
-  add(I32, Signed, false)
-  add(I32, Signed, true)
-  add(I32, Unsigned, false)
-  add(I32, Unsigned, true)
-  add(I64, Signed, false)
-  add(I64, Signed, true)
-  add(I64, Unsigned, false)
-  add(I64, Unsigned, true)
-  add(F32, Signed, false)
-  add(F32, Unsigned, false)
-  add(F64, Signed, false)
-  add(F64, Unsigned, false)
+  add(I32, Signed)
+  add(I32, Unsigned)
+  add(I64, Signed)
+  add(I64, Unsigned)
+  add(F32, Signed)
+  add(F32, Unsigned)
+  add(F64, Signed)
+  add(F64, Unsigned)
   m
 }
 

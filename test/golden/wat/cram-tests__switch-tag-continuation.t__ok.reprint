@@ -4,5 +4,5 @@ type tag_ft = fn() -> i32;
 tag t: tag_ft ;
 #[export]
 fn f() -> i32 {
-    (null as &?ct).resume() on [t -> switch];
+    (null : &?ct).resume() on [t -> switch];
 }

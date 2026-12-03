@@ -64,7 +64,12 @@ test "the replay stops on the token the parse rejected" {
   }
   // Not zero: the count is the coverage, and it dropping would mean the
   // corpus stopped exercising this.
-  inspect(checked, content="118")
+  inspect(
+    checked,
+    content=(
+      #|120
+    ),
+  )
 }
 
 ///|
@@ -136,5 +141,10 @@ test "recovery leaves a clean parse alone" {
     let joined = sample.join("\n  ")
     fail("\{differing.length()} of \{checked} differ:\n  \{joined}")
   }
-  inspect(checked, content="1922")
+  inspect(
+    checked,
+    content=(
+      #|1992
+    ),
+  )
 }

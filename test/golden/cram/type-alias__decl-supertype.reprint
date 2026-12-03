@@ -21,6 +21,6 @@ fn get(c: i32) -> i32 {
         do {
             make();
         };
-    _ = c?make():y;
+    _ = c ? make() : y;
     y.f;
 }

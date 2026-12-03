@@ -1,0 +1,13 @@
+type t = fn(i32) -> i32;
+type t_2 = fn(&?t, i32) -> i32;
+fn f(x: i32) -> i32 {
+    x;
+}
+#[priority = 5]
+#[run_once]
+#[export]
+fn go(x: &?t, x_2: i32) -> i32 {
+    #[freq = 8]
+    #[targets(f: 0.73)]
+    x(x_2);
+}

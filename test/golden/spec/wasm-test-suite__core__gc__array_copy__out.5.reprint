@@ -1,0 +1,18 @@
+type arrref = [mut &?i31];
+type t = fn(i32) -> i32;
+type t_2 = fn(i32, i32, i32);
+type t_3 = fn();
+#[export]
+fn array_get_nth(x: i32) -> i32 {
+    g_dst[x] as i32_u;
+}
+#[export]
+fn array_copy(x: i32, x_2: i32, x_3: i32) {
+    g_dst.copy(x, g_src, x_2, x_3);
+}
+#[export]
+fn array_copy_overlap() {
+    g_dst.copy(1, g_dst, 0, 2);
+}
+const g_src: &arrref = [1 as &i31, 2 as &i31, 3 as &i31];
+const g_dst: &arrref = [0 as &i31; 3];

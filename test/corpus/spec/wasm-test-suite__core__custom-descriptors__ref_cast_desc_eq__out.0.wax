@@ -1,0 +1,207 @@
+#![feature = "custom-descriptors"]
+rec {
+    type a = open descriptor b { };
+    type b = open describes a { };
+    type c: a = open descriptor d { };
+    type d: b = open describes c { };
+}
+type t = fn(&?any, &?b) -> &?a;
+type t_2 = fn(&?any, &?b) -> &a;
+type t_3 = fn(&?any, &b) -> &?a;
+type t_4 = fn(&?any, &b) -> &a;
+type t_5 = fn(&any, &?b) -> &?a;
+type t_6 = fn(&any, &?b) -> &a;
+type t_7 = fn(&any, &b) -> &?a;
+type t_8 = fn(&any, &b) -> &a;
+type t_9 = fn(&?any, &?d) -> &?a;
+type t_10 = fn(&?any, &?d) -> &a;
+type t_11 = fn(&?any, &d) -> &?a;
+type t_12 = fn(&?any, &d) -> &a;
+type t_13 = fn(&any, &?d) -> &?a;
+type t_14 = fn(&any, &?d) -> &a;
+type t_15 = fn(&any, &d) -> &?a;
+type t_16 = fn(&any, &d) -> &a;
+type t_17 = fn(&?any, &?!d) -> &?a;
+type t_18 = fn(&?any, &?!d) -> &a;
+type t_19 = fn(&?any, &!d) -> &?a;
+type t_20 = fn(&?any, &!d) -> &a;
+type t_21 = fn(&any, &?!d) -> &?a;
+type t_22 = fn(&any, &?!d) -> &a;
+type t_23 = fn(&any, &!d) -> &?a;
+type t_24 = fn(&any, &!d) -> &a;
+type t_25 = fn(&?any, &?!b) -> &?!a;
+type t_26 = fn(&?any, &?!b) -> &!a;
+type t_27 = fn(&?any, &!b) -> &?!a;
+type t_28 = fn(&?any, &!b) -> &!a;
+type t_29 = fn(&any, &?!b) -> &?!a;
+type t_30 = fn(&any, &?!b) -> &!a;
+type t_31 = fn(&any, &!b) -> &?!a;
+type t_32 = fn(&any, &!b) -> &!a;
+type t_33 = fn(&?any) -> &?a;
+type t_34 = fn(&?any) -> &a;
+type t_35 = fn(&any) -> &?a;
+type t_36 = fn(&any) -> &a;
+type t_37 = fn(&?any) -> &?!a;
+type t_38 = fn(&?any) -> &!a;
+type t_39 = fn(&any) -> &?!a;
+type t_40 = fn(&any) -> &!a;
+fn f(x: &?any, x_2: &?b) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_2(x: &?any, x_2: &?b) -> &a {
+    x as descriptor(x_2);
+}
+fn f_3(x: &?any, x_2: &b) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_4(x: &?any, x_2: &b) -> &a {
+    x as descriptor(x_2);
+}
+fn f_5(x: &any, x_2: &?b) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_6(x: &any, x_2: &?b) -> &a {
+    x as descriptor(x_2);
+}
+fn f_7(x: &any, x_2: &b) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_8(x: &any, x_2: &b) -> &a {
+    x as descriptor(x_2);
+}
+fn f_9(x: &?any, x_2: &?d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_10(x: &?any, x_2: &?d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_11(x: &?any, x_2: &d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_12(x: &?any, x_2: &d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_13(x: &any, x_2: &?d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_14(x: &any, x_2: &?d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_15(x: &any, x_2: &d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_16(x: &any, x_2: &d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_17(x: &?any, x_2: &?!d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_18(x: &?any, x_2: &?!d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_19(x: &?any, x_2: &!d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_20(x: &?any, x_2: &!d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_21(x: &any, x_2: &?!d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_22(x: &any, x_2: &?!d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_23(x: &any, x_2: &!d) -> &?a {
+    x as ?descriptor(x_2);
+}
+fn f_24(x: &any, x_2: &!d) -> &a {
+    x as descriptor(x_2);
+}
+fn f_25(x: &?any, x_2: &?!b) -> &?!a {
+    x as ?descriptor(x_2);
+}
+fn f_26(x: &?any, x_2: &?!b) -> &!a {
+    x as descriptor(x_2);
+}
+fn f_27(x: &?any, x_2: &!b) -> &?!a {
+    x as ?descriptor(x_2);
+}
+fn f_28(x: &?any, x_2: &!b) -> &!a {
+    x as descriptor(x_2);
+}
+fn f_29(x: &any, x_2: &?!b) -> &?!a {
+    x as ?descriptor(x_2);
+}
+fn f_30(x: &any, x_2: &?!b) -> &!a {
+    x as descriptor(x_2);
+}
+fn f_31(x: &any, x_2: &!b) -> &?!a {
+    x as ?descriptor(x_2);
+}
+fn f_32(x: &any, x_2: &!b) -> &!a {
+    x as descriptor(x_2);
+}
+fn f_33(x: &?any) -> &?a {
+    x;
+    unreachable;
+    _ as ?descriptor(_ as &?b);
+}
+fn f_34(x: &?any) -> &a {
+    x;
+    unreachable;
+    _ as descriptor(_ as &?b);
+}
+fn f_35(x: &any) -> &?a {
+    x;
+    unreachable;
+    _ as ?descriptor(_ as &?b);
+}
+fn f_36(x: &any) -> &a {
+    x;
+    unreachable;
+    _ as descriptor(_ as &?b);
+}
+fn f_37(x: &?any) -> &?!a {
+    x;
+    unreachable;
+    _ as ?descriptor(_ as &?!b);
+}
+fn f_38(x: &?any) -> &!a {
+    x;
+    unreachable;
+    _ as descriptor(_ as &?!b);
+}
+fn f_39(x: &any) -> &?!a {
+    x;
+    unreachable;
+    _ as ?descriptor(_ as &?!b);
+}
+fn f_40(x: &any) -> &!a {
+    x;
+    unreachable;
+    _ as descriptor(_ as &?!b);
+}
+fn f_41(x: &?any) -> &?a {
+    x as ?descriptor((null : &?b));
+}
+fn f_42(x: &?any) -> &a {
+    x as descriptor((null : &?b));
+}
+fn f_43(x: &any) -> &?a {
+    x as ?descriptor((null : &?b));
+}
+fn f_44(x: &any) -> &a {
+    x as descriptor((null : &?b));
+}
+fn f_45(x: &?any) -> &?!a {
+    x as ?descriptor((null : &?!b));
+}
+fn f_46(x: &?any) -> &!a {
+    x as descriptor((null : &?!b));
+}
+fn f_47(x: &any) -> &?!a {
+    x as ?descriptor((null : &?!b));
+}
+fn f_48(x: &any) -> &!a {
+    x as descriptor((null : &?!b));
+}

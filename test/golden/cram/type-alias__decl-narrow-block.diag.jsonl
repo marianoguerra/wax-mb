@@ -1,0 +1,2 @@
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-narrow-block.wax","startLine":2,"startColumn":5,"endLine":2,"endColumn":7,"startOffset":32,"endOffset":34,"message":"The type 's2' is never used.","warning":"unused-field","hint":null,"related":[]}
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-narrow-block.wax","startLine":5,"startColumn":3,"endLine":5,"endColumn":4,"startOffset":211,"endOffset":212,"message":"The function 'f' is never used.","warning":"unused-field","hint":null,"related":[]}

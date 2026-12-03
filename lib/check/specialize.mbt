@@ -675,7 +675,7 @@ fn check_configurations(
       record_conditional_aliases(ctx.conditional_alias_names, fields, false)
       declare_fields(ctx, cfg)
       check_attributes(ctx, cfg)
-      let ops = Operands::new()
+      let ops = Operands::new(arm_exits=ctx.arm_exits)
       let typed = check_fields(ctx, ops, cfg)
       if forms is Some(tbl) {
         record_configuration_forms(ctx, tbl, typed, ops.polymorphic_values)

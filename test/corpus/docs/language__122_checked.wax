@@ -1,3 +1,5 @@
-fn example() -> i32 {
-    1; 2; _ + _;    // Equivalent to: let a = 1; let b = 2; a + b
+tag yield(i32) -> i32;
+
+fn worker(x: i32) -> i32 {
+    suspend yield(x);          // yield `x`; the result is what resumes it
 }

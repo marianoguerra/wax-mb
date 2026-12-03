@@ -9,30 +9,30 @@
 /// `error_reduction`.
 fn on_error_reduce(symbol : Int32) -> Bool {
   match symbol {
-    145 => true // attribute_expression
-    181 => true // structure_field
-    188 => true // blockinstr
-    191 => true // parenthesized_expression
-    193 => true // index_expression
-    194 => true // then_branch
-    195 => true // condition_expression
-    196 => true // length_expression
-    198 => true // argument
-    200 => true // plaininstr
-    209 => true // statement
-    212 => true // raw_statement_list
-    216 => true // constant_expression
-    250 => true // separated_nonempty_list_trailing(",",value_type)
-    281 => true // list(attribute)
-    282 => true // semi_list(import_item)
-    283 => true // semi_list(module_field)
-    285 => true // separated_nonempty_list_trailing(",",structure_type_field)
-    287 => true // separated_nonempty_list_trailing(",",function_parameter)
-    288 => true // separated_nonempty_list_trailing(",",block_param_type)
-    290 => true // separated_nonempty_list_trailing(",",structure_field)
-    292 => true // separated_nonempty_list_trailing(",",expression)
-    293 => true // separated_nonempty_list_trailing(",",argument)
-    294 => true // separated_nonempty_list_trailing(",",let_pattern)
+    148 => true // attribute_expression
+    184 => true // structure_field
+    191 => true // blockinstr
+    194 => true // parenthesized_expression
+    196 => true // index_expression
+    197 => true // then_branch
+    198 => true // condition_expression
+    199 => true // length_expression
+    201 => true // argument
+    203 => true // plaininstr
+    212 => true // statement
+    215 => true // raw_statement_list
+    219 => true // constant_expression
+    253 => true // separated_nonempty_list_trailing(",",value_type)
+    284 => true // list(attribute)
+    285 => true // semi_list(import_item)
+    286 => true // semi_list(module_field)
+    288 => true // separated_nonempty_list_trailing(",",structure_type_field)
+    290 => true // separated_nonempty_list_trailing(",",function_parameter)
+    291 => true // separated_nonempty_list_trailing(",",block_param_type)
+    293 => true // separated_nonempty_list_trailing(",",structure_field)
+    295 => true // separated_nonempty_list_trailing(",",expression)
+    296 => true // separated_nonempty_list_trailing(",",argument)
+    297 => true // separated_nonempty_list_trailing(",",let_pattern)
     _ => false
   }
 }

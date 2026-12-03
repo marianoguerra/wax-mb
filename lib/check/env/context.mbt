@@ -270,6 +270,16 @@ pub struct ModuleContext {
   /// offset for the same shadowing reason as `read_locals`; the wasm validator
   /// likewise tracks usage per control frame.
   used_labels : Array[Int32]
+  /// The offsets of the labels of the `loop`s in the current function's body,
+  /// recorded by the source lint walk, so an unused one is reported as a loop
+  /// that runs once rather than as an unused label. Reset per function.
+  loop_labels : Array[Int32]
+  /// Where an arm of a `match` or `try` that is not the last one ends, keyed
+  /// by span (its closing brace, its last statement, and its whole body), with
+  /// the location of the arm it runs on into. A stack error at one of these
+  /// spans is about the value the arm leaves for that next arm, and is
+  /// reported as such.
+  arm_exits : Map[(Int32, Int32), @basic.Location]
   /// Lints that must read a result cell only once checking has pinned it -- the
   /// shift-count lint reads the shifted operand's width, which a later context
   /// can widen. Flushed when every cell is final.
@@ -348,6 +358,7 @@ pub fn ModuleContext::enter_function(
   self.read_locals.clear()
   self.local_decls.clear()
   self.used_labels.clear()
+  self.loop_labels.clear()
   self.label_decls = label_decls
   self.assigned_locals = assigned_locals
   self.control_types = []
@@ -516,6 +527,8 @@ pub fn ModuleContext::new(
     read_locals: [],
     local_decls: [],
     used_labels: [],
+    loop_labels: [],
+    arm_exits: Map([]),
     deferred_lints: [],
     preserved_bodies: Map([]),
     conditional_alias_names: Set([]),

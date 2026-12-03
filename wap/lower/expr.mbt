@@ -293,6 +293,7 @@ fn Lowering::expr(
             cond=self.expr(a, None),
             if_block={ desc: [self.expr(b, None)], info: at, },
             else_block=Some({ desc: [@ast.build(Int("0"), at)], info: at, }),
+            logical=None,
           ),
           at,
         )
@@ -308,6 +309,7 @@ fn Lowering::expr(
             cond=self.expr(a, None),
             if_block={ desc: [@ast.build(Int("1"), at)], info: at, },
             else_block=Some({ desc: [self.expr(b, None)], info: at, }),
+            logical=None,
           ),
           at,
         )
@@ -533,10 +535,7 @@ fn Lowering::widen(
           Some(s) => s
           None => @wasm_types.Signage::Unsigned
         }
-        @ast.build(
-          Cast(base, Signed(typ=I32, signage~, strict=false)),
-          self.loc(sp),
-        )
+        @ast.build(Cast(base, Signed(typ=I32, signage~)), self.loc(sp))
       } else {
         base
       }

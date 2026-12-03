@@ -258,7 +258,7 @@ fn Reader::cast_type(
           match signed_cast(name) {
             Some((typ, signage)) => {
               c.i += 1
-              return Signed(typ~, signage~, strict=false)
+              return Signed(typ~, signage~)
             }
             None => ()
           }

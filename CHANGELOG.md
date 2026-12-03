@@ -8,6 +8,69 @@ a release note here covers both unless it says otherwise. `was` and `wap` are
 separate packages on their own version lines: each depends on a published `wax`
 rather than on this tree, and neither release implies a wax one.
 
+## Unreleased
+
+Covers `wax` and `wax-cli`. Tracks the reference implementation from `b5f9953`
+to `eb2e3ac`. Source-breaking for Wax programs (see Removed) and for code that
+builds or matches the AST (see Changed).
+
+### Added
+
+- **`&&` and `||`**, which evaluate their right side only when the left one
+  decides nothing, and **`~e`**, the bitwise complement. `a && b` is the
+  `if a { b } else { 0 }` it prints back from, recorded on the node as
+  `If(logical=Some(LogicalAnd))`; `if a && b { .. }` with no `else` compiles
+  to nested `if`s.
+- **`f.trunc_i32_s()`, `trunc_i32_u`, `trunc_i64_s` and `trunc_i64_u`**: the
+  float-to-integer conversion that traps out of range, as a method.
+- Six warnings: `arm-fallthrough` (an arm of a `match` or `try` that can
+  finish runs on into the next one), `loop-runs-once`, `call-order` (a callee,
+  table index or continuation with a side effect, evaluated after arguments
+  written after it), `upcast` (a reference cast that always succeeds, with the
+  ascription to write instead), and, hidden by default, `bitwise-condition`
+  and `nullable-access`.
+- An arm that leaves the wrong values for the arm it runs on into is reported
+  as that, at the arm, naming the next one.
+- A subtype's field at a position its supertype has must keep the
+  supertype's name for it.
+- An active element segment's type must fit its table's element type.
+- `let x;` with neither a type nor a value, and `let _;`, are errors.
+- An ascription is a constant expression when its operand is, so
+  `(null : &?k)` initializes a global or a segment.
+- Hints: the integer forms of `/`, `<`, `<=`, `>` and `>=` applied to
+  integers; the space missing in `x /scale`; the signed spelling a numeric
+  cast lacks; the method to write for a removed `as i32_s_strict`; and, for
+  an expression evaluated before a hole in a callee, a continuation or a
+  descriptor, which operand that is and why it is taken late.
+
+### Changed
+
+- **Every 8- or 16-bit read says whether it is signed** where it is made:
+  bound by a `let`, left on the stack, as a block's value or as a branch of
+  `?:`, for a memory load as for a packed field or element.
+- **`as` on a continuation is always an error**; the ascription `(e : &k)`
+  states the type.
+- Function, type and tag indices in the import, function, tag, export and
+  start sections are unsigned LEB128, as the reference now writes them. The
+  bytes of a module with 64 or more of them change; what they decode to does
+  not.
+- A misplaced chain of `on` clauses is reported once.
+- An operator with an operand that already failed to type reports nothing
+  more.
+- `If` has a `logical` field, `UnOp` has `BitNot`, `Signed` lost `strict`
+  and `format_signed_type` its third argument, `Operands` has `arm_exits`,
+  `ModuleContext` has `loop_labels` and `arm_exits`, `lower_match` takes
+  `arm_info`, `join_collected` takes `arm_exit`, `lint_ref_cast` takes
+  `upcast_fixable`, `check_float_bin_op` takes `integer_forms`, and the token
+  type has `TILDE`, `AMPERSANDAMPERSAND` and `PIPEPIPE`.
+
+### Removed
+
+- **The `_strict` cast targets** (`as i32_s_strict` and its three siblings).
+  Write the `trunc_*` methods above.
+- **A narrow memory load without a cast** no longer defaults to the unsigned
+  read.
+
 ## [0.6.0] — 2026-11-12
 
 Covers `wax` and `wax-cli`. Tracks the reference implementation from `004d19e`

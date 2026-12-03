@@ -61,10 +61,8 @@
                    );
         string_builtins_available =
             0 != compare_strings(fromCharCodeArray([0], 0, 1), fromCharCodeArray([1], 0, 1));
-        if !text_converters_available {
-            if string_builtins_available {
-                buffer = [0; utf16_buffer_size];
-            }
+        if !text_converters_available && string_builtins_available {
+            buffer = [0; utf16_buffer_size];
         }
     }
 
@@ -150,8 +148,8 @@
             len -= buffer_size;
             pos += buffer_size;
             let continued = len >u buffer_size;
-            write_to_buffer(s, pos, continued?buffer_size:len);
-            s' = append_string(s', read_string_stream(continued?buffer_size:len, continued));
+            write_to_buffer(s, pos, continued ? buffer_size : len);
+            s' = append_string(s', read_string_stream(continued ? buffer_size : len, continued));
             br_if 'loop continued;
         }
         s';

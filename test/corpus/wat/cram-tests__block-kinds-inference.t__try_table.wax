@@ -5,7 +5,7 @@ fn f() -> i32 {
         return
             try {
                 5;
-            } catch [ _ -> 'h];
+            } catch [_ -> 'h];
     }
     7;
 }

@@ -102,6 +102,7 @@ pub fn check_float_bin_op(
   location : @basic.Location,
   typ1 : @infer.Cell[@infer.InferredType],
   typ2 : @infer.Cell[@infer.InferredType],
+  integer_forms~ : IntegerForms? = None,
 ) -> @infer.Cell[@infer.InferredType] {
   let a = typ1.get()
   let b = typ2.get()
@@ -115,7 +116,7 @@ pub fn check_float_bin_op(
     (Number | Float | LargeInt, Valtype({ internal: F32 | F64, .. })) =>
       typ1.merge(typ2, b)
     (Number | LargeInt, Number | Float | LargeInt) => typ1.merge(typ2, Float)
-    _ => binop_type_mismatch(diagnostics, location, typ1, typ2)
+    _ => binop_type_mismatch(diagnostics, location, typ1, typ2, integer_forms~)
   }
   typ1
 }
@@ -250,6 +251,54 @@ fn type_binop(
       }
     }
   }
+  if a is Error || b is Error {
+    // An operand that already failed to type was reported where it failed;
+    // checking the operator against the other operand would only add a
+    // consequence of that error. A flexible operand is still settled as the
+    // checks below would settle it.
+    let typ = if a is Error { b } else { a }
+    ty1.merge(ty2, typ)
+    let settle = (float : Bool) => {
+      match typ {
+        Number => ty1.set(if float { Float } else { Int })
+        LargeInt =>
+          ty1.set(if float { Float } else { Valtype(@infer.i64_valtype) })
+        _ => ()
+      }
+    }
+    return match op.desc {
+      Eq | Ne => {
+        if typ is Null {
+          ty1.set(
+            Valtype({
+              typ: Ref({ nullable: true, typ: Eq, }),
+              internal: eqref(),
+              anon_comptype: None,
+              type_alias: None,
+            }),
+          )
+        }
+        i32_cell
+      }
+      Lt(Some(_)) | Gt(Some(_)) | Le(Some(_)) | Ge(Some(_)) => {
+        settle(false)
+        i32_cell
+      }
+      Lt(None) | Gt(None) | Le(None) | Ge(None) => {
+        settle(true)
+        i32_cell
+      }
+      Div(Some(_)) | Rem(_) | And | Or | Xor | Shl | Shr(_) => {
+        settle(false)
+        ty1
+      }
+      Div(None) => {
+        settle(true)
+        ty1
+      }
+      Add | Sub | Mul => ty1
+    }
+  }
   if abstract1 || abstract2 {
     let typ = if abstract1 { b } else { a }
     ty1.merge(ty2, typ)
@@ -283,7 +332,14 @@ fn type_binop(
       }
       Div(Some(_)) | Rem(_) | And | Or | Xor | Shl | Shr(_) =>
         check_int_bin_op(diagnostics, location, ty1, ty2)
-      Div(None) => check_float_bin_op(diagnostics, location, ty1, ty2)
+      Div(None) =>
+        check_float_bin_op(
+          diagnostics,
+          location,
+          ty1,
+          ty2,
+          integer_forms=integer_operator_forms(op, ty1, ty2),
+        )
       Lt(Some(_)) | Gt(Some(_)) | Le(Some(_)) | Ge(Some(_)) => {
         match typ {
           Valtype({ internal: I32 | I64, .. }) | Int => ()
@@ -301,7 +357,14 @@ fn type_binop(
           // A float comparison takes a large literal AS a float: it is a
           // numeric literal, so it is float-capable.
           Number | LargeInt => ty1.set(Float)
-          _ => mismatch()
+          _ =>
+            binop_type_mismatch(
+              diagnostics,
+              location,
+              ty1,
+              ty2,
+              integer_forms=integer_operator_forms(op, ty1, ty2),
+            )
         }
         i32_cell
       }
@@ -350,13 +413,26 @@ fn type_binop(
     }
     Div(Some(_)) | Rem(_) | And | Or | Xor | Shl | Shr(_) =>
       check_int_bin_op(diagnostics, location, ty1, ty2)
-    Div(None) => check_float_bin_op(diagnostics, location, ty1, ty2)
+    Div(None) =>
+      check_float_bin_op(
+        diagnostics,
+        location,
+        ty1,
+        ty2,
+        integer_forms=integer_operator_forms(op, ty1, ty2),
+      )
     Lt(Some(_)) | Gt(Some(_)) | Le(Some(_)) | Ge(Some(_)) => {
       let _ = check_int_bin_op(diagnostics, location, ty1, ty2)
       i32_cell
     }
     Lt(None) | Gt(None) | Le(None) | Ge(None) => {
-      let _ = check_float_bin_op(diagnostics, location, ty1, ty2)
+      let _ = check_float_bin_op(
+        diagnostics,
+        location,
+        ty1,
+        ty2,
+        integer_forms=integer_operator_forms(op, ty1, ty2),
+      )
       i32_cell
     }
   }
@@ -385,12 +461,18 @@ fn type_unop(
       match op.desc {
         Not => i32_cell
         Neg | Pos => @infer.Cell::make(Number)
+        BitNot => @infer.Cell::make(Int)
       }
     Unknown =>
       match op.desc {
         Not => i32_cell
         Neg | Pos => {
           typ.set(Number)
+          typ
+        }
+        // Width-preserving like `-e`, but integers only.
+        BitNot => {
+          typ.set(Int)
           typ
         }
       }
@@ -436,6 +518,63 @@ fn type_unop(
           }
           typ
         }
+        // `~e` is `e ^ -1`: an integer of `e`'s own width.
+        BitNot => {
+          match typ.get() {
+            Valtype({ internal: I32 | I64, .. }) | Int | LargeInt => ()
+            Number => typ.set(Int)
+            _ =>
+              expression_type_mismatch(
+                diagnostics,
+                location,
+                typ,
+                @infer.Cell::make(Int),
+              )
+          }
+          typ
+        }
       }
+  }
+}
+
+///|
+/// The integer forms of a float-only operator (`/`, `<`, `<=`, `>`, `>=`)
+/// applied to integers, for the hint of `binop_type_mismatch`: only when such
+/// a form would type-check, both operands being integers of one width or
+/// flexible literals. A compound `/=` spans two characters.
+fn integer_operator_forms(
+  op : @basic.Annotated[@ast.BinOp, @basic.Location],
+  ty1 : @infer.Cell[@infer.InferredType],
+  ty2 : @infer.Cell[@infer.InferredType],
+) -> IntegerForms? {
+  // `Some(0)` for a flexible literal, else the width.
+  fn width(c : @infer.Cell[@infer.InferredType]) -> Int32? {
+    match c.get() {
+      Valtype({ internal: I32, .. }) => Some(32)
+      Valtype({ internal: I64, .. }) | LargeInt => Some(64)
+      Int | Number => Some(0)
+      _ => None
+    }
+  }
+
+  guard width(ty1) is Some(w1) && width(ty2) is Some(w2) else { return None }
+  guard w1 == 0 || w2 == 0 || w1 == w2 else { return None }
+  let span = op.info.end.cnum - op.info.start.cnum
+  match op.desc {
+    Div(None) =>
+      Some({
+        base: "/",
+        tail: if span == 2 {
+          "="
+        } else {
+          ""
+        },
+        division: true,
+      })
+    Lt(None) => Some({ base: "<", tail: "", division: false, })
+    Le(None) => Some({ base: "<=", tail: "", division: false, })
+    Gt(None) => Some({ base: ">", tail: "", division: false, })
+    Ge(None) => Some({ base: ">=", tail: "", division: false, })
+    _ => None
   }
 }

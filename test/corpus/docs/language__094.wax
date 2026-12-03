@@ -1,1 +1,2 @@
-"hello";                    // a new [mut i8] holding the 5 bytes
+&!point         // a non-null reference to exactly point
+&?!point        // nullable, exactly point

@@ -124,7 +124,9 @@ test "the checker annotates every node it reaches" {
   }
   inspect(
     "nodes \{seen[0]} poisoned \{seen[1]} files \{files} clean \{clean}",
-    content="nodes 181250 poisoned 0 files 1922 clean 1734",
+    content=(
+      #|nodes 182662 poisoned 0 files 1992 clean 1789
+    ),
   )
   let top : Array[(String, Int32)] = []
   for m, n in messages {
@@ -138,14 +140,14 @@ test "the checker annotates every node it reaches" {
   inspect(
     top[0:n].map(e => e.1.to_string() + " " + e.0).join("\n"),
     content=(
-      #|43 This uses the custom-descriptors feature, which is not enabled; pass --feature custom-descriptors.
+      #|56 This uses the custom-descriptors feature, which is not enabled; pass --feature custom-descriptors.
       #|24 This cast always traps: the value can never have this type.
       #|17 This type test is always true: the value already has this type.
-      #|7 This expression occurs before a hole '_'.
-      #|6 This value remains on the stack.
+      #|12 This cast always succeeds, since the value already has this type or a subtype of it, yet it still runs a check.
+      #|6 This expression occurs before a hole '_'.
       #|6 Expecting 1 returned value(s) from the stack, but there are 0.
-      #|5 Expecting 1 value(s) from the stack, but there are 0.
-      #|5 A block, loop or if used as an expression cannot take parameters.
+      #|6 This expression is evaluated before the hole '_', although it is written after it.
+      #|5 This value remains on the stack.
     ),
   )
 }

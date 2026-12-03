@@ -331,6 +331,26 @@ fn Lowering::hinted(
             _ => raise NotLowered("logical not at this type", loc)
           }
         }
+        // `~a` is `a ^ -1`, with the constant on the right. The constant is
+        // a leaf of its own in the folded text, so it records its own span:
+        // without one it would read as the head of the operand before it.
+        BitNot => {
+          self.instr(out, a)
+          let at = out.length()
+          let xor : @wasm_bin.Instruction = match node_valtype(i) {
+            Some(I64) => {
+              out.push(I64Const(-1L))
+              I64Xor
+            }
+            Some(I32) | None => {
+              out.push(I32Const(-1))
+              I32Xor
+            }
+            _ => raise NotLowered("bitwise complement at this type", loc)
+          }
+          self.spans.push({ start: at, head: at, end: at + 1, loc, })
+          out.push(xor)
+        }
       }
     Sequence(l) =>
       for s in l {
@@ -433,7 +453,33 @@ fn Lowering::hinted(
       self.note_block_alias(typ)
       out.push(Loop(self.block_type(typ, loc), self.body(label, block.desc)))
     }
-    If(label~, typ~, cond~, if_block~, else_block~) => {
+    // `if a && b { e }`, with no `else`, is `if a { if b { e } }`: the second
+    // test runs only when the first passes, with no 0/1 value built in
+    // between. The label names the inner `if`, which ends where the outer one
+    // does. A branch hint has no single `if` to go on, so a hinted `if` keeps
+    // the value form.
+    If(label~, typ~, cond~, if_block~, else_block=None, ..) if typ.params.is_empty() &&
+      typ.results.is_empty() &&
+      i.hints.is_empty() &&
+      cond.desc is If(logical=Some(LogicalAnd), ..) &&
+      @ast.logical_shape(LogicalAnd, cond) is Some((a, b)) => {
+      let inner : @ast.Instr[@typing_env.InferredAnnotation] = {
+        ..i,
+        desc: If(label~, typ~, cond=b, if_block~, else_block=None, logical=None),
+      }
+      self.instr(out, {
+        ..i,
+        desc: If(
+          label=None,
+          typ~,
+          cond=a,
+          if_block={ ..if_block, desc: [inner], },
+          else_block=None,
+          logical=None,
+        ),
+      })
+    }
+    If(label~, typ~, cond~, if_block~, else_block~, ..) => {
       let typ = self.declared_block_typ(typ, loc)
       self.instr(out, cond)
       // An `if`/`else` is ONE block in the label space -- a `br` inside either
@@ -1099,18 +1145,18 @@ fn Lowering::hinted(
       // A narrow load and a following sign cast are ONE instruction: wax splits
       // the width and the signedness across two constructs, and the binary has
       // no separate sign-extension to emit afterwards.
-      if target is Signed(typ~, signage~, ..) &&
+      if target is Signed(typ~, signage~) &&
         self.fused_load(out, operand, typ, signage, loc) {
         return
       }
-      if target is Signed(typ~, signage~, ..) &&
+      if target is Signed(typ~, signage~) &&
         self.fused_atomic_load(out, operand, typ, signage, loc) {
         return
       }
       // A PACKED field or element reads the same way: the width is written on
       // the declaration and the sign on the cast, and the binary has one
       // instruction for the pair.
-      if target is Signed(typ~, signage~, ..) &&
+      if target is Signed(typ~, signage~) &&
         self.fused_packed_read(out, operand, typ, signage, loc) {
         return
       }
@@ -1132,7 +1178,7 @@ fn Lowering::hinted(
       // the wrap-then-widen pair; re-fuse it. Only a SIGNED widening of a
       // genuinely wrapped i64 is that instruction -- an unsigned widen, or an
       // i32 source where the inner cast is the identity, is something else.
-      if target is Signed(typ=I64, signage=Signed, ..) &&
+      if target is Signed(typ=I64, signage=Signed) &&
         operand.desc is Cast(inner, Value(I32)) &&
         node_valtype(inner) is Some(I64) {
         self.instr(out, inner)
@@ -1297,7 +1343,7 @@ fn Lowering::hinted(
     BrOnCastDescEq(label, nullable, value, descriptor) => {
       self.instr(out, value)
       self.instr(out, descriptor)
-      let to = self.descriptor_target(i, nullable, loc)
+      let to = self.descriptor_target(descriptor, nullable, loc)
       out.push(
         BrOnCastDescEq(self.depth(label, loc), br_on_cast_source(value, to), to),
       )
@@ -1305,7 +1351,7 @@ fn Lowering::hinted(
     BrOnCastDescEqFail(label, nullable, value, descriptor) => {
       self.instr(out, value)
       self.instr(out, descriptor)
-      let to = self.descriptor_target(i, nullable, loc)
+      let to = self.descriptor_target(descriptor, nullable, loc)
       out.push(
         BrOnCastDescEqFail(
           self.depth(label, loc),
@@ -1941,21 +1987,32 @@ fn lane_immediate(
 }
 
 ///|
-/// The target reference type of a descriptor branch.
+/// The target reference type `(ref nullable (exact_1 X))` of a descriptor
+/// branch, where `X` is the type the descriptor operand's type describes:
+/// exact when the descriptor is.
 ///
-/// The node's own type is the RESIDUAL -- what is left when the test fails --
-/// so the target is recovered from it and the nullability the branch wrote.
+/// Read from the DESCRIPTOR, not from the node: the node's own type is the
+/// residual, which keeps the operand's heap type rather than the target's.
 fn Lowering::descriptor_target(
   self : Lowering,
-  i : @ast.Instr[@typing_env.InferredAnnotation],
+  descriptor : @ast.Instr[@typing_env.InferredAnnotation],
   nullable : Bool,
   loc : @basic.Location,
 ) -> @wasm_types.RefType[Int32] raise LowerError {
-  ignore(self)
-  guard node_last_reftype(i) is Some(r) else {
+  guard node_valtype(descriptor)
+    is Some(Ref({ typ: Type(t) | Exact(t) as h, .. })) else {
     raise Unresolved("descriptor branch type", loc)
   }
-  { ..r, nullable, }
+  let sub = self.store
+    .subtyping_info()
+    .get_subtype(index_id(self.store, t, loc))
+  guard sub.describes is Some(x) else {
+    raise Unresolved("descriptor branch type", loc)
+  }
+  guard lower_heaptype(Type(x)) is Type(x) else {
+    raise Unresolved("descriptor branch type", loc)
+  }
+  { nullable, typ: if h is Exact(_) { Exact(x) } else { Type(x) }, }
 }
 
 ///|

@@ -24,10 +24,12 @@ test "the integer methods are the eight the typer accepts" {
 }
 
 ///|
-test "the float methods are the ten the typer accepts" {
+test "the float methods are the fourteen the typer accepts" {
   inspect(
     @members.float_methods.map(m => m.name).join(" "),
-    content="abs ceil floor trunc nearest sqrt to_bits min max copysign",
+    content=(
+      #|abs ceil floor trunc nearest sqrt to_bits trunc_i32_s trunc_i32_u trunc_i64_s trunc_i64_u min max copysign
+    ),
   )
   inspect(
     @members.float_methods.filter(m => m.binary).map(m => m.name).join(" "),

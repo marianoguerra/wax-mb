@@ -1,0 +1,8 @@
+type t = fn();
+#[export]
+fn test() {
+    d.drop();
+    m.init(d, 65537, 0, 0);
+}
+memory m: i64 [1];
+data d = "7";

@@ -1,0 +1,63 @@
+type arrref_mut = [mut &?func];
+type t = fn() -> i32;
+type t_2 = fn(i32) -> i32;
+type t_3 = fn();
+type t_4 = fn(i32, i32, i32);
+fn zero() -> i32 {
+    0;
+}
+fn one() -> i32 {
+    1;
+}
+fn two() -> i32 {
+    2;
+}
+fn three() -> i32 {
+    3;
+}
+fn four() -> i32 {
+    4;
+}
+fn five() -> i32 {
+    5;
+}
+fn six() -> i32 {
+    6;
+}
+fn seven() -> i32 {
+    7;
+}
+fn eight() -> i32 {
+    8;
+}
+fn nine() -> i32 {
+    9;
+}
+fn ten() -> i32 {
+    10;
+}
+fn eleven() -> i32 {
+    11;
+}
+#[export]
+fn array_call_nth(n: i32) -> i32 {
+    t[0] = g_arrref_mut[n];
+    (t[0] as &?t)();
+}
+#[export = "array_init_elem-null"]
+fn f() {
+    (null : &?arrref_mut).init(e1, 0, 0, 0);
+}
+#[export]
+fn array_init_elem(x: i32, x_2: i32, x_3: i32) {
+    g_arrref_mut.init(e1, x, x_2, x_3);
+}
+#[export]
+fn drop_segs() {
+    e1.drop();
+}
+table t: &?func [1];
+const g_arrref_mut: &arrref_mut = [..; 12];
+elem e1: &func = [
+        zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven
+    ];

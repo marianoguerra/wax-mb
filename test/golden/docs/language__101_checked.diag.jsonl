@@ -1,2 +1,1 @@
-{"severity":"warning","file":"test/corpus/docs/language__101_checked.wax","startLine":1,"startColumn":7,"endLine":1,"endColumn":12,"startOffset":7,"endOffset":12,"message":"The memory 'small' is never used.","warning":"unused-field","hint":null,"related":[]}
-{"severity":"warning","file":"test/corpus/docs/language__101_checked.wax","startLine":2,"startColumn":7,"endLine":2,"endColumn":11,"startOffset":73,"endOffset":77,"message":"The memory 'mem3' is never used.","warning":"unused-field","hint":null,"related":[]}
+{"severity":"warning","file":"test/corpus/docs/language__101_checked.wax","startLine":1,"startColumn":6,"endLine":1,"endColumn":10,"startOffset":6,"endOffset":10,"message":"The global 'ones' is never used.","warning":"unused-field","hint":null,"related":[]}

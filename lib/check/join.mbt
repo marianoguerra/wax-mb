@@ -213,6 +213,7 @@ pub fn join_collected(
   location : @basic.Location,
   collected : Array[(@basic.Location?, @infer.Cell[@infer.InferredType])],
   lub : ValLub,
+  arm_exit~ : Bool = false,
 ) -> @infer.Cell[@infer.InferredType]? {
   if collected.is_empty() {
     return None
@@ -221,24 +222,36 @@ pub fn join_collected(
   // The first value's span is the one a mismatch is measured against, and it
   // does not move as the fold proceeds: every later value is compared with what
   // the fold has accumulated, which started there.
-  let acc_loc = first_loc
+  let mut acc_loc = first_loc
   let mut acc = first
   for i in 1..<collected.length() {
     let (loc, ty) = collected[i]
-    match join_value_types(acc, ty, lub) {
-      Some(r) => acc = r
-      None => {
-        block_exit_type_mismatch(
-          diagnostics,
-          location,
-          acc_loc.unwrap_or(location),
-          loc.unwrap_or(location),
-          acc,
-          ty,
-        )
-        // Keep the accumulator rather than adopting the odd value: see above.
-        ()
+    match (acc.get(), ty.get()) {
+      // A narrow read keeps the join: `finalize_inferred` reports it as the
+      // block's value, the failed join being only a consequence of its missing
+      // cast.
+      (Int8 | Int16, _) => ()
+      (_, Int8 | Int16) => {
+        acc_loc = loc
+        acc = ty
       }
+      _ =>
+        match join_value_types(acc, ty, lub) {
+          Some(r) => acc = r
+          None =>
+            // At the end of an arm, only the arm's own value can fail to
+            // join, and it is reported where the arm leaves it.
+            if !arm_exit {
+              block_exit_type_mismatch(
+                diagnostics,
+                location,
+                acc_loc.unwrap_or(location),
+                loc.unwrap_or(location),
+                acc,
+                ty,
+              )
+            }
+        }
     }
   }
   Some(acc)

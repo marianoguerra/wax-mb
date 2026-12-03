@@ -1,0 +1,1 @@
+{"severity":"warning","file":"test/corpus/wat/cram-tests__nested-if-and.t__shapes.wax","startLine":46,"startColumn":7,"endLine":46,"endColumn":8,"startOffset":817,"endOffset":818,"message":"This condition is always true.","warning":"constant-condition","hint":null,"related":[]}

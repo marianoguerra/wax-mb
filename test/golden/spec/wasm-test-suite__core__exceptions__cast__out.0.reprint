@@ -1,0 +1,30 @@
+type t = fn();
+type t_2 = fn() -> &?exn;
+type t_3 = fn() -> i32;
+fn mkexn() -> &?exn {
+    'h: do {
+        try {
+            throw e();
+        } catch [_ & -> 'h]
+        unreachable;
+    }
+}
+#[export]
+fn test() -> i32 {
+    mkexn() is &exn;
+}
+#[export]
+fn cast() -> i32 {
+    !(mkexn() as &exn);
+}
+#[export = "global.set"]
+fn f() {
+    g = mkexn();
+}
+#[export = "table.set"]
+fn f_2() {
+    t[0] = mkexn();
+}
+table t: &?exn [1];
+let g: &?exn = null;
+tag e: t ;

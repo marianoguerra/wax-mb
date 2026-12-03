@@ -168,6 +168,15 @@ fn unary_instruction(
     ("to_bits", F64) => Some(I64ReinterpretF64)
     ("from_bits", I32) => Some(F32ReinterpretI32)
     ("from_bits", I64) => Some(F64ReinterpretI64)
+    // Trapping float-to-integer truncation.
+    ("trunc_i32_s", F32) => Some(I32TruncF32S)
+    ("trunc_i32_u", F32) => Some(I32TruncF32U)
+    ("trunc_i64_s", F32) => Some(I64TruncF32S)
+    ("trunc_i64_u", F32) => Some(I64TruncF32U)
+    ("trunc_i32_s", F64) => Some(I32TruncF64S)
+    ("trunc_i32_u", F64) => Some(I32TruncF64U)
+    ("trunc_i64_s", F64) => Some(I64TruncF64S)
+    ("trunc_i64_u", F64) => Some(I64TruncF64U)
     _ => None
   }
 }

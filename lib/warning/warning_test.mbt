@@ -8,7 +8,7 @@ test "every warning has a distinct name" {
     assert_false(seen.contains(n))
     seen.push(n)
   }
-  assert_eq(@warning.all.length(), 23)
+  assert_eq(@warning.all.length(), 29)
   // The one name that does not track its constructor.
   assert_eq((ShiftOverflow : @warning.Warning).name(), "shift-count-overflow")
 }

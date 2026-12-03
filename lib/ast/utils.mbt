@@ -49,7 +49,7 @@ pub fn[A, B] InstrDesc::map_desc(
     Loop(label~, typ~, block~) => Loop(label~, typ~, block=body(block))
     While(label~, cond~, step~, block~) =>
       While(label~, cond=instr(cond), step=opt(step), block=body(block))
-    If(label~, typ~, cond~, if_block~, else_block~) =>
+    If(label~, typ~, cond~, if_block~, else_block~, logical~) =>
       If(
         label~,
         typ~,
@@ -59,6 +59,7 @@ pub fn[A, B] InstrDesc::map_desc(
           Some(b) => Some(body(b))
           None => None
         },
+        logical~,
       )
     TryTable(label~, typ~, catches~, block~) =>
       TryTable(label~, typ~, catches~, block=body(block))
@@ -296,6 +297,82 @@ pub fn[I] lower_dispatch(
 }
 
 ///|
+/// The value of an integer literal when it is 0 or 1, the only two
+/// `logical_shape` asks about. Underscores are separators; a `0x` prefix is
+/// hexadecimal and anything else is read as decimal.
+fn zero_or_one(s : String) -> Int32? {
+  let digits = StringBuilder()
+  for c in s {
+    if c != '_' {
+      digits.write_char(c)
+    }
+  }
+  let t = digits.to_string()
+  let (body, hex) = if t.has_prefix("0x") {
+    (t.clamped_view(start=2).to_owned(), true)
+  } else {
+    (t, false)
+  }
+  if body == "" {
+    return None
+  }
+  let mut value = 0
+  let last = body.length() - 1
+  for i, c in body {
+    let ok = (c >= '0' && c <= '9') ||
+      (hex && ((c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')))
+    if !ok {
+      return None
+    }
+    if c != '0' {
+      if i == last && c == '1' {
+        value = 1
+      } else {
+        value = 2
+      }
+    }
+  }
+  if value == 2 {
+    None
+  } else {
+    Some(value)
+  }
+}
+
+///|
+/// `Some((a, b))` when `i` is an `if` that `a && b` (or `a || b`, depending on
+/// `op`) stands for, whatever its marker: no label, no parameter, an `i32`
+/// result or none (a check may drop it as redundant), and the branches `{ b }`
+/// and `{ 0 }` (or `{ 1 }` and `{ b }`).
+pub fn[I] logical_shape(op : Logical, i : Instr[I]) -> (Instr[I], Instr[I])? {
+  fn value(e : Instr[I]) -> Int32? {
+    match e.desc {
+      Int(s) => zero_or_one(s)
+      _ => None
+    }
+  }
+
+  match i.desc {
+    If(label=None, typ~, cond~, if_block~, else_block=Some(else_block), ..) => {
+      if typ.params.length() != 0 {
+        return None
+      }
+      match typ.results {
+        [] | [I32] => ()
+        _ => return None
+      }
+      guard if_block.desc is [t] && else_block.desc is [e] else { return None }
+      match (op, value(t), value(e)) {
+        (LogicalAnd, _, Some(0)) => Some((cond, t))
+        (LogicalOr, Some(1), _) => Some((cond, e))
+        _ => None
+      }
+    }
+    _ => None
+  }
+}
+
+///|
 /// Lower a leading-test `while C { B }` to `'L: loop { if C { B; br 'L; } }`.
 ///
 /// A continue-expression `step` has to run at the end of EVERY iteration,
@@ -324,6 +401,7 @@ pub fn[I] lower_while(
         cond=c,
         if_block=@basic.no_loc(body),
         else_block=None,
+        logical=None,
       ),
     )
   }
@@ -386,9 +464,21 @@ pub fn[I] lower_match(
   scrutinee~ : Instr[I],
   arms~ : Array[(MatchPattern, Body[I])],
   default~ : Body[I],
+  arm_info~ : ((Location) -> I)? = None,
 ) -> Array[Instr[I]] {
   fn mk(desc : InstrDesc[I]) -> Instr[I] {
     { desc, info: block_info, hints: no_hints, expected: None, }
+  }
+
+  // The block a body ends: it carries that body's location when asked.
+  fn mk_after(prev : Location, desc : InstrDesc[I]) -> Instr[I] {
+    {
+      ..mk(desc),
+      info: match arm_info {
+        Some(f) => f(prev)
+        None => block_info
+      },
+    }
   }
 
   fn res(p : MatchPattern) -> FuncType {
@@ -439,10 +529,12 @@ pub fn[I] lower_match(
   )
   let mut prev_pat = arms[0].0
   let mut prev_body = arms[0].1.desc
+  let mut prev_loc = arms[0].1.info
   // Wrap outward: each block holds the previous block -- its result consumed
   // for the previous arm -- followed by that arm's body.
   for i in 1..<arms.length() {
-    prev = mk(
+    prev = mk_after(
+      prev_loc,
       Block(
         label=Some(arm_labels[i]),
         typ=res(arms[i].0),
@@ -451,9 +543,11 @@ pub fn[I] lower_match(
     )
     prev_pat = arms[i].0
     prev_body = arms[i].1.desc
+    prev_loc = arms[i].1.info
   }
   let out = [
-    mk(
+    mk_after(
+      prev_loc,
       Block(
         label=Some(escape),
         typ=void_type(),

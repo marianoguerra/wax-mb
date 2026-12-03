@@ -6,7 +6,7 @@ fn divzero(x: i32) -> i32 {
     x /s 0;
 }
 fn trunc() -> i32 {
-    1e30 as i32_s_strict;
+    (1e30).trunc_i32_s();
 }
 fn taut(x: i32) -> i32 {
     x >=u 0;

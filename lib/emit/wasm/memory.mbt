@@ -95,12 +95,10 @@ fn load_instruction(
   as_ : (@ast.NumType, @wasm_types.Signage)?,
 ) -> @wasm_bin.Instruction? {
   match (meth, as_) {
-    ("load8", None) => Some(I32Load8U(mem, align, offset))
     ("load8", Some((I32, Signed))) => Some(I32Load8S(mem, align, offset))
     ("load8", Some((I32, Unsigned))) => Some(I32Load8U(mem, align, offset))
     ("load8", Some((I64, Signed))) => Some(I64Load8S(mem, align, offset))
     ("load8", Some((I64, Unsigned))) => Some(I64Load8U(mem, align, offset))
-    ("load16", None) => Some(I32Load16U(mem, align, offset))
     ("load16", Some((I32, Signed))) => Some(I32Load16S(mem, align, offset))
     ("load16", Some((I32, Unsigned))) => Some(I32Load16U(mem, align, offset))
     ("load16", Some((I64, Signed))) => Some(I64Load16S(mem, align, offset))

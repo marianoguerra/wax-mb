@@ -1,0 +1,17 @@
+type f = fn();
+type k = cont f;
+type t = fn(i32);
+type t_2 = fn() -> i32;
+fn never() {
+    unreachable;
+}
+#[export]
+fn throw_never_i32() -> i32 {
+    'h: do {
+        try i32 {
+            k::new(never).resume_throw(exn_i32(42));
+            unreachable;
+        } catch [exn_i32 -> 'h]
+    }
+}
+tag exn_i32: t ;

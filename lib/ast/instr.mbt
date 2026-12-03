@@ -33,6 +33,9 @@ pub(all) enum InstrDesc[Info] {
     cond~ : Instr[Info],
     if_block~ : Body[Info],
     else_block~ : Body[Info]?,
+    /// Print as `&&` or `||`; set only on an `if` of that shape. Nothing else
+    /// reads it.
+    logical~ : Logical?,
   )
   TryTable(
     label~ : Label?,

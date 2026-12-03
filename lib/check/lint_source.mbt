@@ -46,9 +46,9 @@ fn int_literal_value(s : String) -> Int64? {
 ///|
 /// Whether a cast never traps, so discarding its result is pointless.
 ///
-/// A STRICT float-to-integer conversion lowers to `trunc`, which traps out of
-/// range; its saturating form and every numeric widen, narrow and convert are
-/// total. A reference cast may trap and is conservatively treated as partial.
+/// A float-to-integer conversion written with `as` saturates, and every
+/// numeric widen, narrow and convert is total; the trapping `trunc` is a method
+/// (`f.trunc_i32_s()`), not a cast. A reference cast may trap and is conservatively treated as partial.
 fn cast_is_total(
   c : @ast.CastType,
   unalias~ : (@wasm_types.ValType[@ast.Ident]) -> @wasm_types.ValType[
@@ -56,11 +56,7 @@ fn cast_is_total(
   ],
 ) -> Bool {
   match c {
-    Signed(typ~, strict~, ..) =>
-      match typ {
-        F32 | F64 => true
-        I32 | I64 => !strict
-      }
+    Signed(..) => true
     Value(I32 | I64 | F32 | F64) => true
     Value(V128 | Ref(_)) | Func(..) => false
     // An alias, as the type it stands for; one that stands for none (an error,
@@ -194,11 +190,13 @@ fn lint_condition(
   cond : @ast.Instr[@basic.Location],
   is_while~ : Bool = false,
 ) -> Unit {
-  guard int_operand_value(cond) is Some(n) else { return }
-  let value = n != 0
-  if !(is_while && value) {
-    constant_condition(ctx.diagnostics, cond.info, value)
+  if int_operand_value(cond) is Some(n) {
+    let value = n != 0
+    if !(is_while && value) {
+      constant_condition(ctx.diagnostics, cond.info, value)
+    }
   }
+  lint_bitwise_condition(ctx, cond)
 }
 
 ///|
@@ -222,8 +220,14 @@ fn lint_source(
   }
 
   match i.desc {
-    If(cond~, if_block~, else_block~, ..) => {
+    If(typ~, cond~, if_block~, else_block~, ..) => {
       lint_condition(ctx, cond)
+      if else_block is None &&
+        typ.params.is_empty() &&
+        typ.results.is_empty() &&
+        i.hints.is_empty() {
+        lint_and_operands(ctx, cond)
+      }
       go(cond)
       list(if_block.desc)
       if else_block is Some(b) {
@@ -232,6 +236,7 @@ fn lint_source(
     }
     While(cond~, step~, block~, ..) => {
       lint_condition(ctx, cond, is_while=true)
+      lint_and_operands(ctx, cond)
       go(cond)
       if step is Some(s) {
         go(s)
@@ -291,8 +296,23 @@ fn lint_source(
       go(t)
       go(e)
     }
-    Block(block~, ..) | Loop(block~, ..) | TryTable(block~, ..) =>
+    Loop(label~, block~, ..) => {
+      // An unlabelled loop can never be a branch target; a labelled one is
+      // checked once the body is typed, with the unused labels.
+      match label {
+        None => {
+          let start = i.info.start
+          loop_runs_once(
+            ctx.diagnostics,
+            { start, end: { ..start, cnum: start.cnum + 4, }, },
+            labelled=false,
+          )
+        }
+        Some(l) => ctx.loop_labels.push(l.loc.start.cnum)
+      }
       list(block.desc)
+    }
+    Block(block~, ..) | TryTable(block~, ..) => list(block.desc)
     Try(block~, catches~, catch_all~, ..) => {
       list(block.desc)
       for c in catches {
@@ -304,6 +324,7 @@ fn lint_source(
     }
     TryCatch(block~, arms~, ..) => {
       list(block.desc)
+      lint_try_arms(ctx, arms)
       for a in arms {
         list(a.arm_body.desc)
       }
@@ -320,6 +341,7 @@ fn lint_source(
     }
     Match(scrutinee~, arms~, default~) => {
       go(scrutinee)
+      lint_match_arms(ctx, arms.map(a => a.1), default)
       for a in arms {
         list(a.1.desc)
       }
@@ -592,18 +614,17 @@ fn float_operand_value(e : @ast.Instr[@basic.Location]) -> Double? {
 /// Report a trapping float-to-integer conversion of a constant that is out of
 /// the target's range.
 ///
-/// Only the STRICT forms: those lower to `trunc`, which traps, where the
-/// saturating forms clamp. The bounds are exact powers of two, so a value is
+/// Only `f.trunc_i32_s()` and the like: those lower to `trunc`, which traps,
+/// where the saturating `as i32_s` clamps. The bounds are exact powers of two, so a value is
 /// flagged only when it is definitely outside -- never one the float type
 /// cannot represent exactly enough to be sure about.
 fn lint_conversion(
   ctx : @typing_env.ModuleContext,
   location : @basic.Location,
-  target : @ast.CastType,
+  typ : @ast.NumType,
+  signage : @wasm_types.Signage,
   operand : @ast.Instr[@basic.Location],
 ) -> Unit {
-  guard target is Signed(typ~, signage~, strict=true) else { return }
-  guard typ is (I32 | I64) else { return }
   guard float_operand_value(operand) is Some(f) else { return }
   let traps = if f.is_nan() || f.is_inf() {
     true
@@ -757,6 +778,15 @@ fn lint_redundant_unop(
     !is_float_operand(e) &&
     int_operand_value(e_src) is Some(0) &&
     !(e_src.desc is Int(_)) {
+    redundant_operation(
+      ctx.diagnostics,
+      op.info,
+      @message.text("This operation has no effect on its result."),
+    )
+  }
+  // `~e` lowers to `e ^ -1`, so the validator sees the `0 ^ x` identity when
+  // `e` is a constant zero. Nothing folds here, so a bare `~0` counts too.
+  if op.desc is BitNot && int_operand_value(e_src) is Some(0) {
     redundant_operation(
       ctx.diagnostics,
       op.info,

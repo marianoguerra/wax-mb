@@ -48,6 +48,25 @@ pub(all) enum Warning {
   /// Operators whose relative precedence is easy to misremember, mixed without
   /// parentheses. The code is correct; a reader may misread the grouping.
   Precedence
+  /// A non-last arm of a `match` or `try` can complete normally, so its body
+  /// runs on into the code of the next arm. Wax only.
+  ArmFallthrough
+  /// A `loop` that no branch targets: its body runs once, as a block's would.
+  /// Reported in place of `UnusedLabel` for a labelled loop.
+  LoopRunsOnce
+  /// A call through a function reference, a table or a continuation where the
+  /// reference, table index or continuation has a side effect and an argument
+  /// has one or may trap: the arguments run first. Wax only.
+  CallOrder
+  /// A condition `a & b` where one operand is a test and the other is neither
+  /// a test nor a constant. Wax only.
+  BitwiseCondition
+  /// A reference cast `e as t` whose operand's type is already a subtype of
+  /// `t`: it always succeeds, yet still runs a `ref.cast`.
+  Upcast
+  /// A field or array access through a nullable reference: it traps if the
+  /// reference is null. Hidden by default.
+  NullableAccess
   /// An operation with no effect on its result.
   RedundantOperation
   /// Path-sensitive validation gave up after too many configurations.
@@ -87,6 +106,12 @@ pub let all : Array[Warning] = [
   CastAlwaysFails,
   EagerSelect,
   Precedence,
+  ArmFallthrough,
+  LoopRunsOnce,
+  CallOrder,
+  BitwiseCondition,
+  Upcast,
+  NullableAccess,
   RedundantOperation,
   TruncatedCoverage,
   NamingConflict,
@@ -117,6 +142,12 @@ pub fn Warning::name(self : Warning) -> String {
     CastAlwaysFails => "cast-always-fails"
     EagerSelect => "eager-select"
     Precedence => "precedence"
+    ArmFallthrough => "arm-fallthrough"
+    LoopRunsOnce => "loop-runs-once"
+    CallOrder => "call-order"
+    BitwiseCondition => "bitwise-condition"
+    Upcast => "upcast"
+    NullableAccess => "nullable-access"
     RedundantOperation => "redundant-operation"
     TruncatedCoverage => "truncated-coverage"
     NamingConflict => "naming-conflict"
@@ -157,6 +188,18 @@ pub fn Warning::description(self : Warning) -> String {
       "A trapping or effectful operation in a branch of a '?:' (which compiles to a 'select', evaluating both branches unconditionally)."
     Precedence =>
       "Operators whose relative precedence is easy to misread are mixed without parentheses (a shift with arithmetic, or a comparison with a bitwise operator)."
+    ArmFallthrough =>
+      "An arm of a 'match' or 'try' can finish and run on into the next arm's code."
+    LoopRunsOnce =>
+      "A loop that nothing branches back to, so its body runs only once."
+    CallOrder =>
+      "A call through a function reference, a table or a continuation, whose arguments are evaluated before the reference, index or continuation, where that has a side effect and an argument has one or may trap."
+    BitwiseCondition =>
+      "A condition that combines a test with another value using '&', which is false when the two have no bit in common."
+    Upcast =>
+      "A reference cast written with 'as' that always succeeds, since the value's type is already a subtype of the target; it still runs a check, where an ascription '(e : t)' would not."
+    NullableAccess =>
+      "A field or array access through a nullable reference, which traps if the reference is null."
     RedundantOperation =>
       "An operation with no effect on its result (an arithmetic identity, an absorbing operand, identical operands, a self-assignment, or a superfluous cast)."
     TruncatedCoverage =>

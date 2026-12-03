@@ -131,7 +131,7 @@ pub fn Checker::check(
       self.check_block(expected, i, label, typ, block, loop_=false)
     Loop(label~, typ~, block~) =>
       self.check_block(expected, i, label, typ, block, loop_=true)
-    If(label~, typ~, cond~, if_block~, else_block~) =>
+    If(label~, typ~, cond~, if_block~, else_block~, ..) =>
       self.check_if(expected, i, label, typ, cond, if_block, else_block)
     Select(cond, a, b) => self.check_select(expected, i, cond, a, b)
     // The try family takes its result the same way, but has no arm of its own:
@@ -422,6 +422,7 @@ fn Checker::check_if(
       cond=cond_,
       if_block={ desc: then_, info: if_block.info, },
       else_block=else_,
+      logical=logical_of(i),
     ),
     info: annotate(results, i.info),
     hints: i.hints,

@@ -7,7 +7,7 @@ fn arg() {
         'h: do {
             try {
                 throw e();
-            } catch [ e & -> 'h]
+            } catch [e & -> 'h]
         },
     );
 }
@@ -16,7 +16,7 @@ fn binding() -> &exn {
         'h: do &exn {
             try {
                 throw e();
-            } catch [ e & -> 'h]
+            } catch [e & -> 'h]
         };
     x;
 }
@@ -24,7 +24,7 @@ fn value() -> i32 {
     'h: do {
         try {
             throw e1(1);
-        } catch [ e1 -> 'h]
+        } catch [e1 -> 'h]
     }
 }
 fn nested() {

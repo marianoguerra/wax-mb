@@ -1,0 +1,1 @@
+{"severity":"warning","file":"test/corpus/cram/type-alias__decl-func-global.wax","startLine":2,"startColumn":4,"endLine":2,"endColumn":5,"startOffset":71,"endOffset":72,"message":"The global 'g' is never used.","warning":"unused-field","hint":null,"related":[]}

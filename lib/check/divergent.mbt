@@ -51,13 +51,14 @@ fn fill_tails(
   match desc {
     Block(label~, typ~, block~) => Block(label~, typ~, block=tail(block))
     Loop(label~, typ~, block~) => Loop(label~, typ~, block=tail(block))
-    If(label~, typ~, cond~, if_block~, else_block~) =>
+    If(label~, typ~, cond~, if_block~, else_block~, logical~) =>
       If(
         label~,
         typ~,
         cond~,
         if_block=tail(if_block),
         else_block=else_block.map(tail),
+        logical~,
       )
     TryTable(label~, typ~, catches~, block~) =>
       TryTable(label~, typ~, catches~, block=tail(block))
@@ -124,8 +125,8 @@ fn fill_omitted_block_result(
       Try(label~, typ=fill(typ), block~, catches~, catch_all~)
     TryCatch(label~, typ~, block~, arms~) =>
       TryCatch(label~, typ=fill(typ), block~, arms~)
-    If(label~, typ~, cond~, if_block~, else_block~) =>
-      If(label~, typ=fill(typ), cond~, if_block~, else_block~)
+    If(label~, typ~, cond~, if_block~, else_block~, logical~) =>
+      If(label~, typ=fill(typ), cond~, if_block~, else_block~, logical~)
     d => d
   }
 }

@@ -1,0 +1,13 @@
+#![feature = "custom-descriptors"]
+rec {
+    type a = open descriptor b { };
+    type b = open describes a { };
+    type c: a = open descriptor d { };
+    type d: b = open describes c { };
+}
+type t = fn(&c, &d) -> &?any;
+fn f(x: &c, x_2: &d) -> &?any 'l: {
+    do &?c {
+        br_on_cast_fail 'l descriptor(x_2) x;
+    }
+}

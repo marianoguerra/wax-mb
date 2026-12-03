@@ -29,7 +29,7 @@ pub fn block_signature(@env.TypeContext, @diagnostic.Context, @ast.FuncType) -> 
 
 pub fn branch_target(@env.ModuleContext, @ast.Ident) -> Array[@infer.Cell[@infer.InferredType]]
 
-pub fn check_float_bin_op(@diagnostic.Context, @basic.Location, @infer.Cell[@infer.InferredType], @infer.Cell[@infer.InferredType]) -> @infer.Cell[@infer.InferredType]
+pub fn check_float_bin_op(@diagnostic.Context, @basic.Location, @infer.Cell[@infer.InferredType], @infer.Cell[@infer.InferredType], integer_forms? : IntegerForms?) -> @infer.Cell[@infer.InferredType]
 
 pub fn check_int_bin_op(@diagnostic.Context, @basic.Location, @infer.Cell[@infer.InferredType], @infer.Cell[@infer.InferredType]) -> @infer.Cell[@infer.InferredType]
 
@@ -109,7 +109,7 @@ pub fn is_defaultable(@types.ValType[@ast.Ident]) -> Bool
 
 pub fn is_effectless(@ast.Instr[@basic.Location], unalias? : (@types.ValType[@ast.Ident]) -> @types.ValType[@ast.Ident]) -> Bool
 
-pub fn join_collected(@diagnostic.Context, @basic.Location, Array[(@basic.Location?, @infer.Cell[@infer.InferredType])], (@infer.InferredValType, @infer.InferredValType) -> @infer.InferredValType?) -> @infer.Cell[@infer.InferredType]?
+pub fn join_collected(@diagnostic.Context, @basic.Location, Array[(@basic.Location?, @infer.Cell[@infer.InferredType])], (@infer.InferredValType, @infer.InferredValType) -> @infer.InferredValType?, arm_exit? : Bool) -> @infer.Cell[@infer.InferredType]?
 
 pub fn join_value_types(@infer.Cell[@infer.InferredType], @infer.Cell[@infer.InferredType], (@infer.InferredValType, @infer.InferredValType) -> @infer.InferredValType?) -> @infer.Cell[@infer.InferredType]?
 
@@ -121,7 +121,7 @@ pub fn leave_function_scope(@env.ModuleContext) -> Unit
 
 pub fn leftovers(Stack) -> (Array[@basic.Location], Bool)
 
-pub fn lint_ref_cast(@env.ModuleContext, @basic.Location, is_test~ : Bool, @infer.InferredType, @infer.InferredType, operand_location? : @basic.Location?) -> Unit
+pub fn lint_ref_cast(@env.ModuleContext, @basic.Location, is_test~ : Bool, @infer.InferredType, @infer.InferredType, operand_location? : @basic.Location?, upcast_fixable? : Bool) -> Unit
 
 pub fn literal_type(@ast.InstrDesc[@basic.Location]) -> @infer.InferredType?
 
@@ -159,7 +159,7 @@ pub fn report_exact_mismatches(@diagnostic.Context, @basic.Location, @infer.Cell
 
 pub fn report_hole_underflow(@diagnostic.Context, @basic.Location, @ref.Ref[MissingBatch?]) -> Unit
 
-pub fn report_leftovers(Stack, @diagnostic.Context, @basic.Location, (Stack) -> String) -> Unit
+pub fn report_leftovers(Stack, @diagnostic.Context, @basic.Location, (Stack) -> String, arm_exits? : Map[(Int32, Int32), @basic.Location]) -> Unit
 
 pub fn report_uninitialized(@env.ModuleContext, @ast.Ident) -> Unit
 
@@ -224,6 +224,12 @@ pub(all) enum Define {
 
 type HoleRun
 
+pub struct IntegerForms {
+  base : String
+  tail : String
+  division : Bool
+}
+
 #derive(Eq)
 pub(all) enum MethodCall {
   Atomic(@atomics.Family)
@@ -240,8 +246,9 @@ type MissingBatch
 pub struct Operands {
   mut stack : Stack
   polymorphic_values : Array[@infer.Cell[@infer.InferredType]]
+  arm_exits : Map[(Int32, Int32), @basic.Location]
 }
-pub fn Operands::new() -> Self
+pub fn Operands::new(arm_exits? : Map[(Int32, Int32), @basic.Location]) -> Self
 pub fn Operands::pop(Self, @store.SubtypingInfo, @diagnostic.Context, StackKind, @basic.Location, Int32, Int32, @infer.Cell[@infer.InferredType]) -> Unit
 pub fn Operands::pop_any(Self, @ref.Ref[MissingBatch?], Int32, Int32) -> @infer.Cell[@infer.InferredType]
 pub fn Operands::pop_args(Self, @store.SubtypingInfo, @diagnostic.Context, StackKind, @basic.Location, Array[@infer.Cell[@infer.InferredType]]) -> Unit

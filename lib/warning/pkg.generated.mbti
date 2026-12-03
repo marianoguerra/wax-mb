@@ -46,6 +46,12 @@ pub(all) enum Warning {
   CastAlwaysFails
   EagerSelect
   Precedence
+  ArmFallthrough
+  LoopRunsOnce
+  CallOrder
+  BitwiseCondition
+  Upcast
+  NullableAccess
   RedundantOperation
   TruncatedCoverage
   NamingConflict

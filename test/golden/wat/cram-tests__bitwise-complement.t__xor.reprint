@@ -1,0 +1,21 @@
+#[export]
+fn right(x: i32) -> i32 {
+    ~x;
+}
+#[export]
+fn hex(x: i64) -> i64 {
+    ~x;
+}
+#[export]
+fn left(x: i32) -> i32 {
+    -1 ^ x;
+}
+#[export]
+fn low(x: i64) -> i64 {
+    x ^ 0xffffffff;
+}
+#[export]
+fn dead() -> i32 {
+    unreachable;
+    !(~_ : i64);
+}
