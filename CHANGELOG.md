@@ -8,11 +8,11 @@ a release note here covers both unless it says otherwise. `was` and `wap` are
 separate packages on their own version lines: each depends on a published `wax`
 rather than on this tree, and neither release implies a wax one.
 
-## Unreleased
+## [0.7.0] — 2026-12-03
 
 Covers `wax` and `wax-cli`. Tracks the reference implementation from `b5f9953`
-to `eb2e3ac`. Source-breaking for Wax programs (see Removed) and for code that
-builds or matches the AST (see Changed).
+to `eb2e3ac`. A minor release, and a breaking one both for Wax programs (see
+Removed) and for code that builds or matches the AST (see Changed).
 
 ### Added
 
@@ -70,6 +70,21 @@ builds or matches the AST (see Changed).
   Write the `trunc_*` methods above.
 - **A narrow memory load without a cast** no longer defaults to the unsigned
   read.
+
+## [wap 0.7.0] — 2026-12-03
+
+### Changed
+
+- Depends on `marianoguerra/wax@0.7.0`. No behaviour change of its own beyond
+  what it compiles through; a minor release because its API names `wax` types,
+  whose definitions changed.
+
+## [was 0.5.0] — 2026-12-03
+
+### Changed
+
+- Depends on `marianoguerra/wax@0.7.0`, for the same reason and with the same
+  scope as `wap 0.7.0`. The printer writes `~e`; the reader does not parse it.
 
 ## [0.6.0] — 2026-11-12
 
